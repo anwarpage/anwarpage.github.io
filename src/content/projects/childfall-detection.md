@@ -83,4 +83,4 @@ if is_falling and not self.previous_fall_status:
 
 ## Impact
 
-Delivered a working IoT + Computer Vision safety prototype that turns a low-cost **ESP32-CAM** into an automated fall monitor—combining multi-criteria pose kinematics, temporal frame debouncing, and non-blocking `aiohttp` Telegram alerts with 6-frame chronological photo evidence.
+Delivered a working IoT + Computer Vision safety prototype that turns a low-cost **ESP32-CAM** into an automated fall monitor, combining multi-criteria pose kinematics, temporal frame debouncing, and non-blocking `aiohttp` Telegram alerts with 6-frame chronological photo evidence.

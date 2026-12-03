@@ -1,11 +1,8 @@
 export const profile = {
   name: 'M. Kaspul Anwar',
   handle: 'anwarpage',
-  domain: 'anwar.dev',
-  role: 'Machine Learning & Software',
   timezone: 'UTC+8',
-  email: 'mkaspulanwar2002@gmail.com',
-  githubHandle: 'anwarpage'
+  email: 'mkaspulanwar2002@gmail.com'
 } as const;
 
 export const contentNavLinks = [
@@ -18,10 +15,6 @@ export const contentNavLinks = [
 ] as const;
 
 export const bioCopy = {
-  shortParagraphs: [
-    'I am an Information Technology student at Universitas Islam Negeri Antasari Banjarmasin, working at the intersection of machine learning, data systems, and practical software.',
-    'Most of my work starts from concrete local problems — assistive computer vision for Indonesian Rupiah banknotes, medical MRI segmentation, public-service portals, and resilient mobile apps.'
-  ],
   longParagraphs: [
     'I am M. Kaspul Anwar, a final-year Information Technology student (GPA 3.90 / 4.00) focused on turning machine learning experiments into reliable software people can actually use.',
     'Alongside academic research in computer vision and NLP for low-resource regional languages, I intern as a Data Analyst & Scientist at Badan Pusat Statistik (BPS) Martapura and previously served as a Google Cloud Arcade Facilitator guiding 30+ learners through Vertex AI, BigQuery ML, and MLOps.',
@@ -34,17 +27,19 @@ export const bioCopy = {
   ]
 } as const;
 
+export const mediumProfileUrl = 'https://medium.com/@mkaspulanwar';
+
 export const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/anwarpage', handle: 'github.com/anwarpage' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/mkaspulanwar', handle: 'in/mkaspulanwar' },
-  { label: 'Medium', href: 'https://medium.com/@mkaspulanwar', handle: '@mkaspulanwar' },
+  { label: 'Medium', href: mediumProfileUrl, handle: '@mkaspulanwar' },
   { label: 'YouTube', href: 'https://www.youtube.com/@mkaspulanwar', handle: '@mkaspulanwar' },
   { label: 'Instagram', href: 'https://instagram.com/mkaspulanwar', handle: '@mkaspulanwar' }
 ] as const;
 
 export const experiences = [
   {
-    period: 'Aug 2026 – Jan 2027',
+    period: 'Aug 2026 to Jan 2027',
     role: 'Data Analyst / Scientist Intern',
     org: 'Badan Pusat Statistik (BPS)',
     location: 'Martapura, Indonesia',
@@ -53,7 +48,7 @@ export const experiences = [
     ]
   },
   {
-    period: 'Jun 2025 – Dec 2025',
+    period: 'Jun 2025 to Dec 2025',
     role: 'Google Cloud Arcade Facilitator',
     org: 'Google Cloud Skills Boost',
     location: 'Remote',
@@ -85,7 +80,7 @@ export const honors: readonly HonorEntry[] = [];
 
 export const education = [
   {
-    period: 'Sep 2023 – Present',
+    period: 'Sep 2023 to Present',
     degree: 'B.Sc. in Information Technology (S.Kom)',
     school: 'Universitas Islam Negeri Antasari Banjarmasin',
     meta: 'GPA 3.90 / 4.00',
@@ -93,7 +88,7 @@ export const education = [
       'Focus on machine learning, natural language processing for low-resource regional languages, database systems, and software engineering.'
   },
   {
-    period: 'Jun 2018 – Jun 2021',
+    period: 'Jun 2018 to Jun 2021',
     degree: 'Science & Mathematics (MIPA)',
     school: 'SMA Islam Al Mazaya Banjarmasin',
     meta: 'GPA 3.80 / 4.00',
@@ -132,20 +127,5 @@ export const toolkitGroups = [
   {
     label: 'Web & Systems',
     items: ['Next.js', 'SvelteKit', 'FastAPI', 'PostgreSQL', 'Supabase', 'Tailwind CSS', 'Vercel']
-  }
-] as const;
-
-export const technicalNotes = [
-  {
-    title: 'Dataset quality beats model size',
-    note: 'In our Rupiah detection work, photographing crumpled and dim-lit notes by hand moved accuracy far more than swapping architectures.'
-  },
-  {
-    title: 'Offline-first matters outside capital cities',
-    note: 'When building HafalQ for students on unstable mobile connections, 30-day cache fallback mattered more than any animation.'
-  },
-  {
-    title: 'Measure cloud cost against real traffic',
-    note: 'Comparing on-premise, hybrid, and public cloud across three Banjarmasin campuses showed default cloud assumptions often miss local scale.'
   }
 ] as const;

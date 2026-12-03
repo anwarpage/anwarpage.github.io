@@ -66,7 +66,7 @@ export default function AboutPage() {
               <span className="font-body text-[13px] text-[var(--text-nav)]">{item.period}</span>
             </div>
             <p className="font-body text-[13.5px] text-[var(--text-nav)]">
-              {item.degree} · {item.meta}
+              {item.degree}, {item.meta}
             </p>
             {item.notes && (
               <p className="mt-1.5 text-[15.5px] leading-[1.7] text-[var(--text-copy)]">

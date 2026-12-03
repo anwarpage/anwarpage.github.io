@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { coerceFrontmatter, sanitizeSafeUrl, type CoercedFrontmatter } from '@/lib/frontmatter';
+import { asString, coerceFrontmatter, sanitizeSafeUrl } from '@/lib/frontmatter';
 import {
   extractDescription,
   formatMonthYear,
@@ -31,10 +31,6 @@ export type BlogEntry = {
   mediumUrl: string | null;
   draft: boolean;
 };
-
-function asString(value: CoercedFrontmatter[keyof CoercedFrontmatter]) {
-  return typeof value === 'string' ? value.trim() : '';
-}
 
 function formatShortBlogType(category: string): string {
   const lower = category.toLowerCase();

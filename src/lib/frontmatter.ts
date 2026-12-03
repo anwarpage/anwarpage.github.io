@@ -13,58 +13,6 @@ export function stripQuotes(value: string) {
   return value;
 }
 
-const KNOWN_TITLE_ACRONYMS = new Set([
-  'sp',
-  'mt',
-  'st',
-  'se',
-  'mm',
-  'mp',
-  'sh',
-  'mh',
-  'ssi',
-  'msi',
-  'spd',
-  'mpd',
-  'skom',
-  'mkom',
-  'phd',
-  'bsc',
-  'msc',
-  'dr',
-  'ir',
-  'prof',
-  'strkom',
-  'mtrkom'
-]);
-
-function isSingleAcademicTitle(rawToken: string): boolean {
-  const token = rawToken.trim();
-  if (!token) return false;
-
-  const normalized = token.replace(/[\s.]/g, '').toLowerCase();
-  if (KNOWN_TITLE_ACRONYMS.has(normalized)) return true;
-
-  if (/^(s|m|d|b|dr|prof|ir|sp|str|mtr)[a-z]{1,6}$/i.test(normalized)) {
-    if (token.includes('.')) return true;
-    if (/^[A-Z]{2,6}$/.test(token)) return true;
-  }
-
-  return false;
-}
-
-function isAcademicTitle(rawToken: string): boolean {
-  const token = rawToken.trim();
-  if (!token) return false;
-  if (token.includes(' ')) {
-    const subTokens = token.split(/\s+/).filter(Boolean);
-    if (subTokens.length > 1 && subTokens.every(isSingleAcademicTitle)) {
-      return true;
-    }
-  }
-  return isSingleAcademicTitle(token);
-}
-
 export function splitRespectingQuotes(input: string): string[] {
   const trimmed = input.trim().replace(/^\[(.*)]$/, '$1');
 
@@ -129,27 +77,6 @@ export function parseCommaSeparatedList(value: string) {
   });
 }
 
-export function parseTeamList(value: string): string[] {
-  const rawTokens = splitRespectingQuotes(value);
-  const merged: string[] = [];
-
-  for (const token of rawTokens) {
-    if (merged.length > 0 && isAcademicTitle(token.split('|')[0])) {
-      merged[merged.length - 1] += `, ${token}`;
-    } else {
-      merged.push(token);
-    }
-  }
-
-  const seen = new Set<string>();
-  return merged.filter((item) => {
-    const key = item.toLowerCase();
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
 export function parseFrontmatter(rawMarkdown: string): ParsedFrontmatter {
   const markdown = rawMarkdown.replace(/^\uFEFF/, '');
   const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -172,8 +99,16 @@ export function parseFrontmatter(rawMarkdown: string): ParsedFrontmatter {
   return { attributes, content: markdown.slice(match[0].length) };
 }
 
-export type FrontmatterFieldType = 'string' | 'list' | 'team' | 'boolean';
+export type FrontmatterFieldType = 'string' | 'list' | 'boolean';
 export type CoercedFrontmatter = Record<string, string | string[] | boolean | undefined>;
+
+export function asString(value: CoercedFrontmatter[keyof CoercedFrontmatter]): string {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+export function asList(value: CoercedFrontmatter[keyof CoercedFrontmatter]): string[] {
+  return Array.isArray(value) ? value.filter((item) => item && item !== '-') : [];
+}
 
 export function coerceFrontmatter(
   attributes: Record<string, string>,
@@ -187,8 +122,6 @@ export function coerceFrontmatter(
 
     if (type === 'list') {
       result[key] = parseCommaSeparatedList(value);
-    } else if (type === 'team') {
-      result[key] = parseTeamList(value);
     } else if (type === 'boolean') {
       result[key] = !['false', '0', 'no'].includes(value.toLowerCase());
     } else {

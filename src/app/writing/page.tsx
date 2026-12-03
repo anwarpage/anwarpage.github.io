@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 import { BackBar } from '@/components/back-bar';
-import { profile, technicalNotes } from '@/content/site';
+import { mediumProfileUrl, profile } from '@/content/site';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getLastUpdated } from '@/lib/git-dates';
 
 export const metadata: Metadata = {
   title: "What I've written",
-  description: `Essays and technical notes by ${profile.name}.`
+  description: `Essays by ${profile.name}.`
 };
 
 export default function WritingPage() {
   const posts = getPublishedBlogPosts();
-  const updated = getLastUpdated(['src/content/blog', 'src/content/site.ts']);
+  const updated = getLastUpdated(['src/content/blog']);
 
   return (
     <article className="reading-column">
@@ -21,7 +21,8 @@ export default function WritingPage() {
           What I&apos;ve written
         </h1>
         <p className="mt-2 text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
-          Longer stories published on Medium and shorter field notes from building things.
+          Essays published on Medium covering machine learning, computer vision, and engineering
+          trade-offs.
         </p>
       </header>
 
@@ -33,7 +34,7 @@ export default function WritingPage() {
             return (
               <li key={post.slug} className="group">
                 <a
-                  href={post.mediumUrl ?? 'https://medium.com/@mkaspulanwar'}
+                  href={post.mediumUrl ?? mediumProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`flex items-start py-2.5 no-underline ${
@@ -64,22 +65,6 @@ export default function WritingPage() {
             );
           })}
         </ul>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="section-heading mb-4">Short field notes</h2>
-        <div className="space-y-5">
-          {technicalNotes.map((item) => (
-            <div key={item.title}>
-              <h3 className="text-[16.5px] font-semibold text-[var(--text-heading)]">
-                {item.title}
-              </h3>
-              <p className="mt-1 text-[15.5px] leading-[1.7] text-[var(--text-copy)]">
-                {item.note}
-              </p>
-            </div>
-          ))}
-        </div>
       </section>
     </article>
   );

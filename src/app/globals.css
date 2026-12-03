@@ -11,12 +11,10 @@
 
 :root {
   --font-heading-stack: var(--font-schibsted-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body-stack: var(--font-atkinson-hyperlegible-next), ui-sans-serif, system-ui, sans-serif;
+  --font-body-stack: var(--font-atkinson-hyperlegible), ui-sans-serif, system-ui, sans-serif;
   --font-accent-stack: var(--font-la-belle-aurore), cursive;
   --font-code-stack: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
-  --font-heading: var(--font-heading-stack);
-  --font-body: var(--font-body-stack);
   --font-accent: var(--font-accent-stack);
   --font-code: var(--font-code-stack);
 
@@ -32,6 +30,11 @@
   --code-background: #fafafa;
   --code-inline: #171717;
   --accent: #171717;
+  --accent-fg: #ffffff;
+
+  /* Motion tokens (design-taste-frontend curves) */
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* sugar-high light syntax palette (Geist-inspired) */
   --sh-class: #0070f3;
@@ -58,6 +61,7 @@
   --code-background: #0a0a0a;
   --code-inline: #ededed;
   --accent: #ededed;
+  --accent-fg: #0a0a0a;
 
   /* sugar-high dark syntax palette (Geist-inspired) */
   --sh-class: #52a8ff;
@@ -94,9 +98,9 @@ body {
 
 .site-shell {
   width: 100%;
-  max-width: 42rem; /* 672px — rauchg.com max-w-2xl */
+  max-width: 42rem; /* 672px outer -> 624px inner editorial column */
   margin-inline: auto;
-  padding: clamp(1.5rem, 4vw, 2.75rem) 1.5rem 4rem;
+  padding: clamp(1.25rem, 3.5vw, 2.25rem) 1.5rem 1.75rem;
 }
 
 .reading-column {
@@ -105,21 +109,77 @@ body {
   margin-inline: auto;
 }
 
-.site-title {
-  color: var(--text-heading);
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 3.5vw, 1.875rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+/* Tactile micro-interactions (design-taste-frontend) */
+.tactile-btn {
+  transition:
+    transform 150ms var(--ease-ui),
+    background-color 150ms var(--ease-ui),
+    border-color 150ms var(--ease-ui),
+    color 150ms var(--ease-ui);
 }
 
-.site-title-at {
-  display: inline-block;
-  position: relative;
-  top: 0.01em;
-  margin-right: 0.02em;
-  color: var(--text-nav);
+.tactile-btn:focus-visible,
+.tactile-card:focus-visible {
+  outline: 2px solid var(--text-heading);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tactile-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .tactile-btn:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 90ms;
+  }
+
+  .tactile-card {
+    transition:
+      transform 180ms var(--ease-ui),
+      border-color 180ms var(--ease-ui),
+      background-color 180ms var(--ease-ui),
+      box-shadow 180ms var(--ease-ui);
+  }
+
+  .tactile-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.16);
+  }
+
+  .dark .tactile-card:hover {
+    box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.75);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-rise 620ms var(--ease-enter) var(--enter-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .tactile-btn,
+  .tactile-card {
+    transition-property: background-color, border-color, color !important;
+    transform: none !important;
+  }
 }
 
 .section-heading {

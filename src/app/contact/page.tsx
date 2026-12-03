@@ -23,7 +23,7 @@ export default function ContactPage() {
         </h1>
         <p className="mt-3 text-[16.5px] leading-[1.72] text-[var(--text-copy)]">
           Have a project in mind, a question about my work, or an opportunity in machine learning
-          and software engineering? Feel free to write directly — a short note with a bit of context
+          and software engineering? Feel free to write directly. A short note with a bit of context
           is always welcome.
         </p>
       </header>

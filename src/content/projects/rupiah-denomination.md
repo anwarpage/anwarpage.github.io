@@ -19,7 +19,7 @@ Rupiah Currency Denomination & Sum Detection is an assistive computer vision pro
 Recognizing paper money in daily transactions is challenging for visually impaired individuals once tactile markings wear down from circulation:
 
 - **Physical Degradation & Lighting**: Circulated banknotes are frequently folded, crumpled, faded, or held under dim lighting where simple color-thresholding fails.
-- **Multi-Note Summation**: In real transactions, users often hold multiple banknotes of different denominations simultaneously—requiring multi-object localization and arithmetic summation rather than single-image classification.
+- **Multi-Note Summation**: In real transactions, users often hold multiple banknotes of different denominations simultaneously, requiring multi-object localization and arithmetic summation rather than single-image classification.
 - **False-Positive Cost in Counting**: A single misclassified background object or low-confidence detection directly corrupts the total Rupiah sum.
 
 ## Solution Approach
@@ -83,4 +83,4 @@ Evaluated across the 7 Rupiah classes (100 epochs) and stress-tested under three
 
 ## Impact
 
-Delivered a functional assistive computer vision prototype achieving **95.2% mAP@0.5** and **0.92 F1-score** across all seven Rupiah denominations—maintaining over **90% accuracy in both normal and low-light scenes** while publishing the open **2,877-image Rupiah Banknotes Dataset** for future Indonesian currency recognition research.
+Delivered a functional assistive computer vision prototype achieving **95.2% mAP@0.5** and **0.92 F1-score** across all seven Rupiah denominations, maintaining over **90% accuracy in both normal and low-light scenes** while publishing the open **2,877-image Rupiah Banknotes Dataset** for future Indonesian currency recognition research.

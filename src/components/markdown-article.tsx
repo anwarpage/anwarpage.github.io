@@ -8,6 +8,7 @@ export function MarkdownArticle({ html }: { html: string }) {
   useEffect(() => {
     const root = containerRef.current;
     if (!root) return;
+    const timers = new Map<HTMLButtonElement, number>();
 
     function handleClick(event: MouseEvent) {
       const target = event.target as HTMLElement | null;
@@ -18,17 +19,27 @@ export function MarkdownArticle({ html }: { html: string }) {
       const code = block?.querySelector('pre code')?.textContent ?? '';
       if (!code) return;
 
-      navigator.clipboard?.writeText(code).then(() => {
-        const previous = button.textContent;
-        button.textContent = 'Copied';
-        window.setTimeout(() => {
-          button.textContent = previous || 'Copy';
-        }, 1600);
-      });
+      navigator.clipboard
+        ?.writeText(code)
+        .then(() => {
+          button.textContent = 'Copied';
+          const prevTimer = timers.get(button);
+          if (prevTimer) window.clearTimeout(prevTimer);
+          const id = window.setTimeout(() => {
+            button.textContent = 'Copy';
+            timers.delete(button);
+          }, 1600);
+          timers.set(button, id);
+        })
+        .catch(() => {});
     }
 
     root.addEventListener('click', handleClick);
-    return () => root.removeEventListener('click', handleClick);
+    return () => {
+      root.removeEventListener('click', handleClick);
+      timers.forEach((id) => window.clearTimeout(id));
+      timers.clear();
+    };
   }, []);
 
   return (

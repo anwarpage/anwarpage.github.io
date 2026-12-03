@@ -34,7 +34,7 @@ export default function BeliefsPage() {
 
           {(beliefs.quoteAuthor || beliefs.quoteSource) && (
             <figcaption className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-body text-[11.5px] text-[var(--text-nav)]">
-              {beliefs.quoteAuthor && <span>— {beliefs.quoteAuthor}</span>}
+              {beliefs.quoteAuthor && <span>{beliefs.quoteAuthor}</span>}
               {beliefs.quoteSource && (
                 <span className="text-[var(--text-nav)]/70">{beliefs.quoteSource}</span>
               )}
@@ -43,7 +43,7 @@ export default function BeliefsPage() {
         </figure>
       )}
 
-      <MarkdownArticle html={beliefs.contentHtml} />
+      {beliefs.contentHtml.trim() && <MarkdownArticle html={beliefs.contentHtml} />}
     </article>
   );
 }

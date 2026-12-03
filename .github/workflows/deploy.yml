@@ -32,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Typecheck, validate content, and lint
+        run: npm run check && npm run lint
+
       - name: Build static site
         run: npm run build
 

@@ -14,6 +14,16 @@ const RESERVED_SLUGS = new Set([
   'robots.txt'
 ]);
 
+function stripQuotes(value) {
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
+    return value.slice(1, -1);
+  }
+  return value;
+}
+
 function parseFrontmatter(raw) {
   const normalized = raw.replace(/^\uFEFF/, '');
   const match = normalized.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -26,10 +36,7 @@ function parseFrontmatter(raw) {
     const idx = trimmed.indexOf(':');
     if (idx < 0) continue;
     const key = trimmed.slice(0, idx).trim();
-    const val = trimmed
-      .slice(idx + 1)
-      .trim()
-      .replace(/^["'](.*)["']$/, '$1');
+    const val = stripQuotes(trimmed.slice(idx + 1).trim());
     if (key && val) attributes[key] = val;
   }
 

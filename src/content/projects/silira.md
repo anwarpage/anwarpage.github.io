@@ -8,7 +8,7 @@ tags: Civic Tech, Public Service, Student Government, Laravel, Full-Stack
 projectType: Personal
 team: M. Kaspul Anwar | https://github.com/anwarpage
 institution: DPM Fakultas Dakwah dan Ilmu Komunikasi
-image: /projects/silira/cover.png
+image: /projects/silira/cover.avif
 githubUrl: https://github.com/anwarpage/silira
 techStack: PHP, Laravel, Blade, Tailwind CSS, SQLite, MySQL, JavaScript, PHPUnit
 ---

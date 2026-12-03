@@ -1,6 +1,8 @@
 import 'server-only';
 
 import {
+  asList,
+  asString,
   coerceFrontmatter,
   sanitizeSafeUrl,
   type CoercedFrontmatter,
@@ -24,25 +26,16 @@ const PROJECT_SCHEMA = {
   date: 'string',
   category: 'string',
   tags: 'list',
-  projectType: 'string',
-  team: 'team',
   image: 'string',
   liveUrl: 'string',
   githubUrl: 'list',
   techStack: 'list',
-  featured: 'boolean',
-  draft: 'boolean',
-  institution: 'list'
+  draft: 'boolean'
 } as const satisfies Record<string, FrontmatterFieldType>;
 
 export type ProjectGithubLink = {
   url: string;
   label: string | null;
-};
-
-export type ProjectMember = {
-  name: string;
-  githubUrl: string | null;
 };
 
 export type ProjectSummary = {
@@ -55,14 +48,11 @@ export type ProjectSummary = {
   category: string;
   shortType: string;
   tags: string[];
-  projectType: string;
-  team: ProjectMember[];
   imageUrl: string | null;
   liveUrl: string | null;
   githubLinks: ProjectGithubLink[];
   techStack: string[];
   description: string;
-  institution: string[];
   draft: boolean;
 };
 
@@ -70,13 +60,9 @@ export type ProjectDetail = ProjectSummary & {
   contentHtml: string;
 };
 
-function asString(value: CoercedFrontmatter[keyof CoercedFrontmatter]) {
-  return typeof value === 'string' ? value.trim() : '';
-}
-
-function asList(value: CoercedFrontmatter[keyof CoercedFrontmatter]) {
-  return Array.isArray(value) ? value.filter((item) => item && item !== '-') : [];
-}
+type StoredProject = ProjectSummary & {
+  body: string;
+};
 
 function deriveShortTitle(title: string, explicitShortTitle: string): string {
   if (explicitShortTitle) return explicitShortTitle;
@@ -94,18 +80,7 @@ function asGithubLinks(value: CoercedFrontmatter[keyof CoercedFrontmatter]): Pro
   });
 }
 
-function asTeam(value: CoercedFrontmatter[keyof CoercedFrontmatter]): ProjectMember[] {
-  return asList(value).map((entry) => {
-    const pipeIndex = entry.indexOf('|');
-    if (pipeIndex < 0) return { name: entry.trim(), githubUrl: null };
-    return {
-      name: entry.slice(0, pipeIndex).trim(),
-      githubUrl: sanitizeSafeUrl(entry.slice(pipeIndex + 1))
-    };
-  });
-}
-
-const getAllProjects = loadContent((): ProjectDetail[] =>
+const getAllProjects = loadContent((): StoredProject[] =>
   readContentFiles('projects')
     .map((file) => {
       const fm = coerceFrontmatter(file.attributes, PROJECT_SCHEMA);
@@ -127,16 +102,13 @@ const getAllProjects = loadContent((): ProjectDetail[] =>
         category,
         shortType: formatShortType(category, tags),
         tags,
-        projectType: asString(fm.projectType) || 'Personal',
-        team: asTeam(fm.team),
         imageUrl: sanitizeSafeUrl(fm.image),
         liveUrl: sanitizeSafeUrl(fm.liveUrl),
         githubLinks: asGithubLinks(fm.githubUrl),
         techStack: asList(fm.techStack),
         description,
-        institution: asList(fm.institution),
         draft: fm.draft === true,
-        contentHtml: renderMarkdownToHtml(file.body)
+        body: file.body
       };
     })
     .filter((project) => process.env.NODE_ENV !== 'production' || !project.draft)
@@ -156,7 +128,7 @@ export function formatShortType(category: string, tags: string[] = []): string {
 }
 
 export function getPublishedProjects(): ProjectSummary[] {
-  return getAllProjects().map(({ contentHtml: _omit, ...summary }) => {
+  return getAllProjects().map(({ body: _omit, ...summary }) => {
     void _omit;
     return summary;
   });
@@ -164,15 +136,8 @@ export function getPublishedProjects(): ProjectSummary[] {
 
 export function getProjectBySlug(slug: string): ProjectDetail | null {
   const normalized = normalizeSlug(slug);
-  return getAllProjects().find((project) => project.slug === normalized) ?? null;
-}
-
-export function getAdjacentProjects(slug: string) {
-  const all = getPublishedProjects();
-  const index = all.findIndex((item) => item.slug === slug);
-  if (index < 0) return { prev: null, next: null };
-  return {
-    prev: index > 0 ? all[index - 1] : null,
-    next: index < all.length - 1 ? all[index + 1] : null
-  };
+  const project = getAllProjects().find((item) => item.slug === normalized);
+  if (!project) return null;
+  const { body, ...summary } = project;
+  return { ...summary, contentHtml: renderMarkdownToHtml(body) };
 }

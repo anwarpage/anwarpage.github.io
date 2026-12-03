@@ -19,7 +19,7 @@ export default function ContributionsPage() {
           Where I&apos;ve contributed
         </h1>
         <p className="mt-2 text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
-          Work experience, organizations, and honors — small ways I refuse to sit still and try to
+          Work experience, organizations, and honors. Small ways I refuse to sit still and try to
           leave things a little brighter.
         </p>
       </header>
@@ -33,7 +33,7 @@ export default function ContributionsPage() {
         </blockquote>
 
         <figcaption className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-body text-[11.5px] text-[var(--text-nav)]">
-          <span>— Dylan Thomas</span>
+          <span>Dylan Thomas</span>
           <span className="text-[var(--text-nav)]/70">Do Not Go Gentle into That Good Night</span>
         </figcaption>
       </figure>
@@ -47,7 +47,7 @@ export default function ContributionsPage() {
               <span className="font-body text-[13px] text-[var(--text-nav)]">{item.period}</span>
             </div>
             <p className="font-body text-[13.5px] text-[var(--text-nav)]">
-              {item.org} · {item.location}
+              {item.org}, {item.location}
             </p>
             <ul className="square-list mt-2 space-y-1 text-[15.5px] leading-[1.7] text-[var(--text-copy)]">
               {item.points.map((point) => (
@@ -70,7 +70,7 @@ export default function ContributionsPage() {
                 <span className="font-body text-[13px] text-[var(--text-nav)]">{item.period}</span>
               </div>
               <p className="font-body text-[13.5px] text-[var(--text-nav)]">
-                {item.location ? `${item.org} · ${item.location}` : item.org}
+                {item.location ? `${item.org}, ${item.location}` : item.org}
               </p>
               {item.points.length > 0 && (
                 <ul className="square-list mt-2 space-y-1 text-[15.5px] leading-[1.7] text-[var(--text-copy)]">

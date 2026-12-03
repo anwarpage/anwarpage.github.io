@@ -1,166 +1,225 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { LighthousePainting } from '@/components/lighthouse-painting';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { bioCopy, contentNavLinks, profile } from '@/content/site';
+import { SocialIcon } from '@/components/social-icon';
+import { ThemeSwitch } from '@/components/theme-switch';
+import { WorkShowcase } from '@/components/work-showcase';
+import { bioCopy, contentNavLinks, mediumProfileUrl, profile, socialLinks } from '@/content/site';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getPublishedProjects } from '@/lib/projects';
 
 export default function HomePage() {
   const projects = getPublishedProjects();
   const posts = getPublishedBlogPosts();
-  const recentProjects = projects.slice(0, 7);
+  const avatar = bioCopy.portraits[0];
 
   return (
     <article className="w-full">
-      <div className="reading-column">
-        {/* Unified minimalist hero card: Gouache Banner + Content index */}
-        <section
-          aria-labelledby="content-heading"
-          className="overflow-hidden rounded-2xl border border-[var(--line-subtle)] bg-[var(--bg)]"
+      {/* Minimal top utility bar */}
+      <header className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-baseline gap-3 font-body text-[13px] text-[var(--text-nav)]">
+          <span className="font-medium text-[var(--text-heading)]">@{profile.handle}</span>
+          <span className="tabular-nums">
+            Indonesia<span className="hidden sm:inline"> ({profile.timezone})</span>
+          </span>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeSwitch />
+        </div>
+      </header>
+
+      {/* Hero: Builder identity, factual bio, affiliations & social pills */}
+      <section aria-labelledby="hero-heading" className="mt-10 sm:mt-14">
+        <div
+          className="hero-enter flex items-center gap-4"
+          style={{ ['--enter-delay' as string]: '0ms' }}
         >
-          <div className="border-b border-[var(--line-subtle)]">
-            <LighthousePainting />
-          </div>
+          <Link
+            href="/about"
+            aria-label={`About ${profile.name}`}
+            className="group relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] sm:h-16 sm:w-16"
+          >
+            <Image
+              src={avatar.src}
+              alt={avatar.alt}
+              fill
+              preload
+              sizes="64px"
+              className="object-cover transition-transform duration-500 ease-[var(--ease-ui)] group-hover:scale-[1.04]"
+            />
+          </Link>
 
-          <div className="px-5 py-3.5">
-            <h2 id="content-heading" className="section-heading mb-1.5">
-              Contents
-            </h2>
-            <ul className="square-list grid grid-cols-1 gap-x-6 gap-y-1 min-[460px]:grid-cols-2 sm:grid-cols-3 sm:gap-x-5">
-              {contentNavLinks.map((item) => (
-                <li key={item.slug} className="pl-0.5 leading-[1.45]">
-                  <Link href={`/${item.slug}`} className="soft-link text-[15.5px]">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Identity header */}
-        <header className="mt-8 flex items-start justify-between gap-4">
-          <div>
-            <h1 className="site-title">
-              <span className="site-title-at">@</span>
-              {profile.handle}
-            </h1>
-            <p className="mt-1 font-script text-[21px] leading-[1.3] text-[var(--text-secondary)]">
+          <div className="min-w-0">
+            <h1
+              id="hero-heading"
+              className="font-heading text-[24px] leading-[1.16] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[28px]"
+            >
               {profile.name}
+            </h1>
+            <p className="mt-0.5 font-body text-[14px] leading-[1.45] text-[var(--text-secondary)] sm:text-[14.5px]">
+              Machine Learning &amp; Software Engineer
             </p>
           </div>
-          <ThemeToggle />
-        </header>
+        </div>
 
-        {/* Story */}
-        <section aria-label="About" className="mt-6">
-          <div className="space-y-4 text-[15.5px] leading-[1.7] text-[var(--text-copy)]">
-            {bioCopy.shortParagraphs.map((text, index) => (
-              <p key={index} className="text-pretty">
-                {text}
-              </p>
+        <div
+          className="hero-enter mt-6 space-y-4 text-[15.5px] leading-[1.72] text-[var(--text-copy)]"
+          style={{ ['--enter-delay' as string]: '70ms' }}
+        >
+          <p className="text-pretty">
+            I build computer vision models, data pipelines, and practical software for concrete
+            local problems. I am a final-year{' '}
+            <Link href="/about" className="soft-link font-medium text-[var(--text-heading)]">
+              Information Technology student
+            </Link>{' '}
+            (GPA 3.90 / 4.00) at Universitas Islam Negeri Antasari Banjarmasin, guided by{' '}
+            <Link href="/beliefs" className="soft-link font-medium text-[var(--text-heading)]">
+              what I believe
+            </Link>{' '}
+            about keeping systems small and reliable.
+          </p>
+
+          <p className="text-pretty">
+            My{' '}
+            <Link href="/work" className="soft-link font-medium text-[var(--text-heading)]">
+              shipped projects
+            </Link>{' '}
+            include a 2,877-image Indonesian Rupiah banknote detector for visually impaired users,
+            brain MRI tumor segmentation, provincial permitting portals, and offline-ready mobile
+            apps. I also publish{' '}
+            <Link href="/writing" className="soft-link font-medium text-[var(--text-heading)]">
+              field notes
+            </Link>{' '}
+            on machine learning and infrastructure trade-offs.
+          </p>
+        </div>
+
+        {/* Quick section links */}
+        <nav
+          aria-label="Explore"
+          className="hero-enter mt-5 flex flex-wrap items-center gap-2"
+          style={{ ['--enter-delay' as string]: '110ms' }}
+        >
+          {contentNavLinks
+            .filter((item) => item.slug !== 'contact')
+            .map((item) => (
+              <Link
+                key={item.slug}
+                href={`/${item.slug}`}
+                className="tactile-btn group inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-subtle)] bg-[var(--bg)] px-3 py-1.5 font-body text-[13px] font-medium text-[var(--text-copy)] no-underline hover:border-[var(--line-strong)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-heading)]"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--text-nav)] transition-colors group-hover:text-[var(--text-heading)]"
+                  aria-hidden="true"
+                >
+                  <polyline points="15 10 20 15 15 20" />
+                  <path d="M4 4v7a4 4 0 0 0 4 4h12" />
+                </svg>
+                <span>{item.label}</span>
+              </Link>
             ))}
-          </div>
-        </section>
+        </nav>
 
-        {/* Selected work */}
-        <section aria-labelledby="project-heading" className="mt-11">
-          <div className="mb-3 flex items-baseline justify-between">
-            <h2 id="project-heading" className="section-heading">
-              Selected work
-            </h2>
-            <Link
-              href="/work"
-              className="font-body text-xs text-[var(--text-nav)] transition-colors hover:text-[var(--text-heading)]"
-            >
-              All {projects.length}
-            </Link>
-          </div>
-          <ul>
-            {recentProjects.map((project, index) => {
-              const showYear = index === 0 || recentProjects[index - 1].year !== project.year;
-              return (
-                <li key={project.slug} className="group">
-                  <Link
-                    href={`/${project.slug}`}
-                    className={`flex items-center py-2 no-underline ${
-                      showYear ? '' : 'ml-10 md:ml-14'
-                    }`}
-                  >
-                    {showYear && (
-                      <time
-                        dateTime={project.date}
-                        className="mt-1 inline-block w-10 shrink-0 self-start font-body text-xs tabular-nums text-[var(--text-nav)] md:w-14"
-                      >
-                        {project.year}
-                      </time>
-                    )}
-                    <span className="grow pr-3 text-[15.5px] leading-[1.45] text-[var(--text-heading)]">
-                      <span className="soft-link transition-colors">{project.shortTitle}</span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 shrink-0 self-start font-body text-xs text-[var(--text-nav)] transition-colors group-hover:text-[var(--text-heading)]"
-                    >
-                      ↗
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        {/* Compact tactile action & social pills */}
+        <div
+          className="hero-enter mt-5 flex flex-wrap items-center gap-1.5"
+          style={{ ['--enter-delay' as string]: '160ms' }}
+        >
+          <a
+            href={`mailto:${profile.email}`}
+            className="tactile-btn inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1.5 font-body text-[12.5px] font-medium text-[var(--accent-fg)] no-underline"
+          >
+            <span>Send an email</span>
+          </a>
 
-        {/* Recent writing */}
-        <section aria-labelledby="writing-heading" className="mt-11">
-          <div className="mb-3 flex items-baseline justify-between">
-            <h2 id="writing-heading" className="section-heading">
-              Recent writing
-            </h2>
-            <Link
-              href="/writing"
-              className="font-body text-xs text-[var(--text-nav)] transition-colors hover:text-[var(--text-heading)]"
+          {socialLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tactile-btn group inline-flex items-center gap-1.5 rounded-full border border-[var(--line-subtle)] bg-[var(--bg)] px-3 py-1.5 font-body text-[12.5px] font-medium text-[var(--text-copy)] no-underline hover:border-[var(--line-strong)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-heading)]"
             >
-              More
-            </Link>
-          </div>
-          <ul>
-            {posts.map((post, index) => {
-              const showYear = index === 0 || posts[index - 1].year !== post.year;
-              return (
-                <li key={post.slug} className="group">
-                  <a
-                    href={post.mediumUrl ?? 'https://medium.com/@mkaspulanwar'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center py-2 no-underline ${
-                      showYear ? '' : 'ml-10 md:ml-14'
-                    }`}
-                  >
-                    {showYear && (
-                      <time
-                        dateTime={post.date}
-                        className="mt-1 inline-block w-10 shrink-0 self-start font-body text-xs tabular-nums text-[var(--text-nav)] md:w-14"
-                      >
-                        {post.year}
-                      </time>
-                    )}
-                    <span className="grow pr-3 text-[15.5px] leading-[1.45] text-[var(--text-heading)]">
-                      <span className="soft-link transition-colors">{post.title}</span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 shrink-0 self-start font-body text-xs text-[var(--text-nav)] transition-colors group-hover:text-[var(--text-heading)]"
-                    >
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      </div>
+              <SocialIcon label={link.label} />
+              <span>{link.label}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Selected Work: 2x2 visual case studies */}
+      <section aria-labelledby="project-heading" className="mt-16 sm:mt-20">
+        <WorkShowcase projects={projects} />
+      </section>
+
+      {/* Writing */}
+      <section aria-labelledby="writing-heading" className="mt-16 sm:mt-20">
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="writing-heading" className="section-heading">
+            Writing
+          </h2>
+          <Link
+            href="/writing"
+            className="group inline-flex shrink-0 items-center gap-1 font-body text-[13px] text-[var(--text-nav)] no-underline transition-colors hover:text-[var(--text-heading)]"
+          >
+            <span>All writing</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-150 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </Link>
+        </div>
+
+        <div className="space-y-3">
+          {posts.map((post) => (
+            <a
+              key={post.slug}
+              href={post.mediumUrl ?? mediumProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tactile-card group grid grid-cols-1 gap-2 rounded-2xl border border-[var(--line-subtle)] bg-[var(--bg)] p-4 no-underline hover:bg-[var(--surface-subtle)] sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:items-start sm:gap-6 sm:p-5"
+            >
+              <div className="flex items-center gap-2 sm:flex-col sm:items-start sm:gap-1.5">
+                <time
+                  dateTime={post.date}
+                  className="font-body text-[12.5px] tabular-nums text-[var(--text-nav)]"
+                >
+                  {post.dateLabel}
+                </time>
+                <span className="rounded-md border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-2 py-0.5 font-body text-[11px] font-medium text-[var(--text-secondary)]">
+                  {post.shortType}
+                </span>
+              </div>
+
+              <div className="min-w-0">
+                <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)] sm:text-[17.5px]">
+                  {post.title}
+                </h3>
+                <p className="mt-1.5 line-clamp-2 text-pretty font-body text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+                  {post.description}
+                </p>
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="hidden pt-0.5 font-body text-[13px] text-[var(--text-nav)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-heading)] sm:inline-block"
+              >
+                ↗
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
     </article>
   );
 }

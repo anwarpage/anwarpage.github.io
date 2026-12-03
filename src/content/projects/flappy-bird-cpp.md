@@ -11,7 +11,7 @@ team: M. Kaspul Anwar | https://github.com/anwarpage
 techStack: C++, Windows API (windows.h), conio.h, C Standard Library (stdlib.h)
 ---
 
-Flappy Bird (C++ Console Edition) is a lightweight 2D arcade clone built to run directly inside the Windows command prompt without external graphics libraries or game engines. Written as a single-file C++ program, it implements a complete real-time game loop—handling keyboard polling, gravity, procedural pipe generation, collision checks, and live score updates within a fixed `118×29` character grid.
+Flappy Bird (C++ Console Edition) is a lightweight 2D arcade clone built to run directly inside the Windows command prompt without external graphics libraries or game engines. Written as a single-file C++ program, it implements a complete real-time game loop handling keyboard polling, gravity, procedural pipe generation, collision checks, and live score updates within a fixed `118×29` character grid.
 
 ## Problem to Solve
 
@@ -78,4 +78,4 @@ if (pipepos[0] > 95) {
 
 ## Impact
 
-Delivered a playable, dependency-free console game in ~320 lines of C++ that puts fundamental programming concepts into practice—translating raw terminal buffer coordinates, non-blocking I/O polling, state recycling, and bounding-box checks into a responsive interactive loop.
+Delivered a playable, dependency-free console game in ~320 lines of C++ that puts fundamental programming concepts into practice, translating raw terminal buffer coordinates, non-blocking I/O polling, state recycling, and bounding-box checks into a responsive interactive loop.

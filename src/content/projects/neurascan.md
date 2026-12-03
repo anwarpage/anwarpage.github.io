@@ -27,7 +27,7 @@ Manual inspection of brain MRI slices is time-intensive and requires clear visua
 
 The system is architected as a decoupled two-tier web application (`backend/` and `frontend/`) built around a three-branch instance segmentation pipeline:
 
-- **Instance Segmentation Architecture (Mask R-CNN & YOLOv11-seg)**: Extracts multi-scale feature maps (`640×640` input resolution) and predicts three parallel outputs per region of interest—**Tumor Category** (`Glioma`, `Meningioma`, `Pituitary`, `No Tumor`), **Bounding Box Coordinates** (`[x1, y1, x2, y2]`), and a binary **Pixel Segmentation Mask** (`mask > 0.5`).
+- **Instance Segmentation Architecture (Mask R-CNN & YOLOv11-seg)**: Extracts multi-scale feature maps (`640×640` input resolution) and predicts three parallel outputs per region of interest: **Tumor Category** (`Glioma`, `Meningioma`, `Pituitary`, `No Tumor`), **Bounding Box Coordinates** (`[x1, y1, x2, y2]`), and a binary **Pixel Segmentation Mask** (`mask > 0.5`).
 - **FastAPI & OpenCV Inference Endpoint (`POST /predict/`)**: Decodes uploaded MRI bytes directly in memory via `np.frombuffer` and `cv2.imdecode`, runs model inference (`conf=0.5`, `iou=0.5`), resizes the predicted binary mask to the original scan dimensions, and renders class-specific BGR color overlays (`Glioma` in green, `Meningioma` in red, `Pituitary` in blue) while filtering out `No Tumor` regions from mask drawing.
 - **Split-Pane Web Interface (Vanilla HTML/CSS/JS)**: Implements drag-and-drop file upload, remote image URL fetching (`Blob` conversion), and four built-in sample MRI scans on the left panel, paired with a side-by-side **Original vs. Segmented Scan** viewer, animated confidence progress bar, inference latency readout, and `localStorage` session persistence on the right panel.
 
@@ -87,8 +87,8 @@ Evaluated on the 4-class labeled brain MRI segmentation validation set (`imgsz=6
 | **Recall**                    | `93.3%`            | `93.5%`                 | Peak validation recall (Epoch 87)               |
 | **mAP@50**                    | `95.9%`            | `96.1%`                 | IoU threshold `0.50` across all 4 classes       |
 | **mAP@50–95**                 | `70.2%`            | `71.3%`                 | Strict multi-threshold IoU (`0.50:0.95`)        |
-| **Class Normalized Accuracy** | —                  | —                       | `No Tumor` 98%, `Pituitary` 97%, `Glioma` 93%, `Meningioma` 91% |
+| **Class Normalized Accuracy** | N/A | N/A | `No Tumor` 98%, `Pituitary` 97%, `Glioma` 93%, `Meningioma` 91% |
 
 ## Impact
 
-Delivered a working end-to-end medical imaging web prototype that bridges trained PyTorch segmentation weights with an interactive browser workflow—achieving **96.1% mask mAP@50** across four MRI diagnostic categories and returning color-coded lesion masks, confidence scores, and processing times in sub-second local inference.
+Delivered a working end-to-end medical imaging web prototype that bridges trained PyTorch segmentation weights with an interactive browser workflow, achieving **96.1% mask mAP@50** across four MRI diagnostic categories and returning color-coded lesion masks, confidence scores, and processing times in sub-second local inference.

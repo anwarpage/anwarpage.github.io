@@ -13,14 +13,18 @@ function escapeHtml(value: string): string {
     .replaceAll("'", '&#39;');
 }
 
-function autoEmbedYouTube(content: string): string {
-  return content.replace(
-    /^[ \t]*(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})(?:\S*)?[ \t\r]*$/gm,
-    '<div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/$1" title="Project demonstration video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
-  );
-}
+const YOUTUBE_URL_RE =
+  /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})(?:\S*)?$/;
 
 const renderer = new Renderer();
+
+renderer.paragraph = function ({ text, tokens }) {
+  const match = text.trim().match(YOUTUBE_URL_RE);
+  if (match) {
+    return `<div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/${match[1]}" title="Project demonstration video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+  }
+  return `<p>${this.parser.parseInline(tokens)}</p>\n`;
+};
 
 renderer.code = ({ text, lang }) => {
   const safeLang = (lang ?? '').trim().replace(/[^a-zA-Z0-9_+#.-]/g, '').toLowerCase();
@@ -107,7 +111,7 @@ function wrapTables(html: string): string {
 }
 
 export function renderMarkdownToHtml(content: string): string {
-  const rawHtml = markdown.parse(autoEmbedYouTube(content));
+  const rawHtml = markdown.parse(content);
   const html = typeof rawHtml === 'string' ? rawHtml : '';
 
   const sanitized = sanitizeHtml(html, {

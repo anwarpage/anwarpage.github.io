@@ -1,16 +1,11 @@
 import 'server-only';
 import { execFileSync } from 'node:child_process';
+import { formatMonthYear } from '@/lib/md-content';
 
 export interface LastUpdatedInfo {
   iso: string;
   label: string;
 }
-
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC'
-});
 
 const cache = new Map<string, LastUpdatedInfo | null>();
 
@@ -40,7 +35,7 @@ export function getLastUpdated(paths: readonly string[]): LastUpdatedInfo | null
 
     const info: LastUpdatedInfo = {
       iso: output,
-      label: dateFormatter.format(parsed)
+      label: formatMonthYear(output)
     };
     cache.set(key, info);
     return info;

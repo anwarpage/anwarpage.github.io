@@ -11,7 +11,7 @@ team: M. Kaspul Anwar | https://github.com/anwarpage
 techStack: C++, C++ Standard Library (iostream & string), Struct & 2D Array, Flowgorithm
 ---
 
-Mobile Banking CLI is a command-line transaction simulation written in C++ to model core retail banking workflows—card-and-PIN authentication, balance inquiries, cash deposits, balance-checked withdrawals, and statement mutation logs—using fundamental in-memory data structures and control-flow algorithms without an external database.
+Mobile Banking CLI is a command-line transaction simulation written in C++ to model core retail banking workflows (card-and-PIN authentication, balance inquiries, cash deposits, balance-checked withdrawals, and statement mutation logs) using fundamental in-memory data structures and control-flow algorithms without an external database.
 
 https://youtu.be/-okEDTQCMsQ?si=LRvHrMOpqRUrJWM9
 
@@ -67,4 +67,4 @@ if (tarikan > saldo_sekarang) {
 
 ## Impact
 
-Demonstrated how foundational data structures (`2D arrays` and `structs`) and linear search algorithms work together to maintain consistent state across multi-step user sessions—bridging visual flowchart design in Flowgorithm with working C++ implementation.
+Demonstrated how foundational data structures (`2D arrays` and `structs`) and linear search algorithms work together to maintain consistent state across multi-step user sessions, bridging visual flowchart design in Flowgorithm with working C++ implementation.

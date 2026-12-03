@@ -37,35 +37,31 @@ export default async function ProjectPage({
         <h1 className="font-heading text-[34px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
           {project.title}
         </h1>
-        <p className="mt-1.5 font-body text-[13px] text-[var(--text-nav)]">
-          <time dateTime={project.date}>{project.dateLabel}</time> · {project.category}
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-[13px] text-[var(--text-nav)]">
+          <time dateTime={project.date}>{project.dateLabel}</time>
+          <span>{project.category}</span>
           {project.liveUrl && (
-            <>
-              {' · '}
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="soft-link"
-              >
-                Live ↗
-              </a>
-            </>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="soft-link"
+            >
+              Live ↗
+            </a>
           )}
           {project.githubLinks.map((link) => (
-            <span key={link.url}>
-              {' · '}
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="soft-link"
-              >
-                {link.label ?? 'GitHub'} ↗
-              </a>
-            </span>
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="soft-link"
+            >
+              {link.label ?? 'GitHub'} ↗
+            </a>
           ))}
-        </p>
+        </div>
       </header>
 
       {project.imageUrl && (
@@ -74,7 +70,7 @@ export default async function ProjectPage({
             src={project.imageUrl}
             alt={project.title}
             fill
-            priority
+            preload
             sizes="(max-width: 768px) 100vw, 600px"
             className="object-cover"
           />

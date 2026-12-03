@@ -6,7 +6,7 @@ category: Machine Learning
 tags: AI, NLP, Speech Recognition, Summarization, Android
 projectType: Personal
 team: M. Kaspul Anwar | https://github.com/anwarpage, Andri Rahmadani | https://github.com/AndriRahmadani12, Henny Kartika | https://github.com/hennykartika
-image: /projects/sumify/cover.png
+image: /projects/sumify/cover.avif
 githubUrl: GitHub (Backend) | https://github.com/hennykartika/sumify-ai, GitHub (Android App) | https://github.com/anwarpage/sumify-ai-fe
 techStack: Kotlin, Jetpack Compose, Retrofit & OkHttp, DataStore, Python, FastAPI, faster-whisper, DeepSeek LLM, Celery & Redis, PostgreSQL, SQLAlchemy & Alembic, MinIO, Playwright
 ---

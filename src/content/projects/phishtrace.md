@@ -6,7 +6,7 @@ category: Machine Learning
 tags: Cybersecurity, URL Classification, LightGBM, TF-IDF, FastAPI, React
 projectType: Personal
 team: M. Kaspul Anwar | https://github.com/anwarpage
-image: /projects/phishtrace/cover.png
+image: /projects/phishtrace/cover.avif
 githubUrl: https://github.com/anwarpage/phishtrace
 techStack: Python, scikit-learn, LightGBM, TF-IDF, FastAPI, Pydantic, Pytest, React, TypeScript, Tailwind CSS
 ---

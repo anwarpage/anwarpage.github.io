@@ -6,7 +6,7 @@ Panduan identitas visual (tipografi dan warna) untuk website personal dan karya 
 
 ## 1. Karakter Visual
 
-- **Arah desain:** *Scandinavian Minimalist / Builder* — jujur, tajam, fokus pada keterbacaan tulisan panjang, dengan sentuhan manusiawi melalui aksen tulisan tangan dan tekstur ilustrasi gouache.
+- **Arah desain:** *Scandinavian Minimalist / Builder* — jujur, tajam, fokus pada keterbacaan tulisan panjang, dengan sentuhan manusiawi melalui aksen tulisan tangan.
 - **Prinsip utama:** Disiplin menggunakan **3 font utama** yang punya peran jelas tanpa font generik/template.
 
 ---
@@ -51,7 +51,7 @@ Konfigurasi font dimuat melalui `next/font/google` di `src/app/layout.tsx` dan d
 
 ## 3. Color Palette — Pure Monochrome (Final)
 
-Skema warna **Pure Monochrome** yang tajam dan netral agar teks menjadi fokus utama dan ilustrasi banner gouache tampil menonjol tanpa gangguan warna lain.
+Skema warna **Pure Monochrome** yang tajam dan netral agar teks menjadi fokus utama tanpa gangguan warna lain.
 
 ### 5 Warna Inti
 
@@ -74,7 +74,7 @@ Skema warna **Pure Monochrome** yang tajam dan netral agar teks menjadi fokus ut
 ### Aturan Penggunaan Warna
 
 1. **Tanpa warna aksen mencolok di UI:** Interaksi (hover, link aktif, tombol) ditandai dengan perubahan kontras monokrom (dari *Muted* ke *Text Utama*) dan garis bawah tipis (`--line-strong`: `#D4D4D4` di Light / `rgba(255,255,255,0.28)` di Dark).
-2. **Ilustrasi sebagai satu-satunya pusat warna:** Warna penuh hanya hadir pada elemen visual/ilustrasi (banner mercusuar, foto, dan tangkapan layar proyek) serta syntax highlighting kode di artikel.
+2. **Media proyek sebagai satu-satunya pusat warna:** Warna penuh hanya hadir pada foto dan tangkapan layar proyek serta syntax highlighting kode di artikel.
 3. **Konsistensi Light & Dark Mode:** Selalu gunakan CSS variable (`var(--bg)`, `var(--text-heading)`, dll.) di komponen agar transisi tema tetap otomatis dan konsisten.
 
 ---
