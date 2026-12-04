@@ -2,15 +2,38 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SocialIcon } from '@/components/social-icon';
 import { ThemeSwitch } from '@/components/theme-switch';
-import { WorkShowcase } from '@/components/work-showcase';
+import { WorkShowcase, type ShowcaseProject } from '@/components/work-showcase';
 import { bioCopy, contentNavLinks, mediumProfileUrl, profile, socialLinks } from '@/content/site';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getPublishedProjects } from '@/lib/projects';
 
+const CURATED_PROJECT_SLUGS = [
+  'phishtrace',
+  'sikopling',
+  'neurascan',
+  'rupiah-denomination'
+];
+
+const MAX_HOMEPAGE_POSTS = 4;
+
 export default function HomePage() {
   const projects = getPublishedProjects();
+  const featuredProjects: ShowcaseProject[] = CURATED_PROJECT_SLUGS.map((slug) =>
+    projects.find((item) => item.slug === slug)
+  )
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    .map(({ slug, title, shortTitle, year, date, category, description, imageUrl }) => ({
+      slug,
+      title,
+      shortTitle,
+      year,
+      date,
+      category,
+      description,
+      imageUrl
+    }));
   const posts = getPublishedBlogPosts();
-  const avatar = bioCopy.portraits[0];
+  const avatar = bioCopy.portraits[2];
 
   return (
     <article className="w-full">
@@ -28,8 +51,8 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Hero: Builder identity, factual bio, affiliations & social pills */}
-      <section aria-labelledby="hero-heading" className="mt-10 sm:mt-14">
+      {/* Hero: Builder identity, factual bio, directory & contact */}
+      <section aria-labelledby="hero-heading" className="mt-9 sm:mt-14">
         <div
           className="hero-enter flex items-center gap-4"
           style={{ ['--enter-delay' as string]: '0ms' }}
@@ -63,162 +86,143 @@ export default function HomePage() {
         </div>
 
         <div
-          className="hero-enter mt-6 space-y-4 text-[15.5px] leading-[1.72] text-[var(--text-copy)]"
+          className="hero-enter mt-6 space-y-3.5 text-[15px] leading-[1.68] text-[var(--text-copy)] sm:space-y-4 sm:text-[15.5px] sm:leading-[1.72]"
           style={{ ['--enter-delay' as string]: '70ms' }}
         >
           <p className="text-pretty">
-            I build computer vision models, data pipelines, and practical software for concrete
-            local problems. I am a final-year{' '}
-            <Link href="/about" className="soft-link font-medium text-[var(--text-heading)]">
-              Information Technology student
-            </Link>{' '}
-            (GPA 3.90 / 4.00) at Universitas Islam Negeri Antasari Banjarmasin, guided by{' '}
-            <Link href="/beliefs" className="soft-link font-medium text-[var(--text-heading)]">
-              what I believe
-            </Link>{' '}
-            about keeping systems small and reliable.
+            I&apos;m a final-year Information Technology student at UIN Antasari Banjarmasin. I help
+            teams and organizations build practical AI solutions, automate repetitive work, and ship
+            reliable software.
           </p>
 
           <p className="text-pretty">
-            My{' '}
-            <Link href="/work" className="soft-link font-medium text-[var(--text-heading)]">
-              shipped projects
-            </Link>{' '}
-            include a 2,877-image Indonesian Rupiah banknote detector for visually impaired users,
-            brain MRI tumor segmentation, provincial permitting portals, and offline-ready mobile
-            apps. I also publish{' '}
-            <Link href="/writing" className="soft-link font-medium text-[var(--text-heading)]">
-              field notes
-            </Link>{' '}
-            on machine learning and infrastructure trade-offs.
+            Most of my work sits between computer vision, data systems, and web engineering. I care
+            about keeping systems small and dependable, and I write about the trade-offs behind
+            them.
           </p>
         </div>
 
-        {/* Quick section links */}
-        <nav
-          aria-label="Explore"
-          className="hero-enter mt-5 flex flex-wrap items-center gap-2"
-          style={{ ['--enter-delay' as string]: '110ms' }}
-        >
-          {contentNavLinks
-            .filter((item) => item.slug !== 'contact')
-            .map((item) => (
-              <Link
-                key={item.slug}
-                href={`/${item.slug}`}
-                className="tactile-btn group inline-flex items-center gap-1.5 rounded-lg border border-[var(--line-subtle)] bg-[var(--bg)] px-3 py-1.5 font-body text-[13px] font-medium text-[var(--text-copy)] no-underline hover:border-[var(--line-strong)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-heading)]"
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-3.5 w-3.5 shrink-0 text-[var(--text-nav)] transition-colors group-hover:text-[var(--text-heading)]"
-                  aria-hidden="true"
-                >
-                  <polyline points="15 10 20 15 15 20" />
-                  <path d="M4 4v7a4 4 0 0 0 4 4h12" />
-                </svg>
-                <span>{item.label}</span>
-              </Link>
-            ))}
-        </nav>
-
-        {/* Compact tactile action & social pills */}
+        {/* 2-column editorial directory on desktop; compact action bar + inset grouped surface on mobile */}
         <div
-          className="hero-enter mt-5 flex flex-wrap items-center gap-1.5"
-          style={{ ['--enter-delay' as string]: '160ms' }}
+          className="hero-enter mt-7 grid grid-cols-1 gap-6 sm:mt-8 sm:grid-cols-2 sm:gap-4"
+          style={{ ['--enter-delay' as string]: '120ms' }}
         >
-          <a
-            href={`mailto:${profile.email}`}
-            className="tactile-btn inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1.5 font-body text-[12.5px] font-medium text-[var(--accent-fg)] no-underline"
-          >
-            <span>Send an email</span>
-          </a>
-
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tactile-btn group inline-flex items-center gap-1.5 rounded-full border border-[var(--line-subtle)] bg-[var(--bg)] px-3 py-1.5 font-body text-[12.5px] font-medium text-[var(--text-copy)] no-underline hover:border-[var(--line-strong)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-heading)]"
+          <nav aria-labelledby="explore-label" className="order-last sm:order-none">
+            <p
+              id="explore-label"
+              className="mb-2 font-body text-[13px] font-medium text-[var(--text-nav)] sm:mb-2.5"
             >
-              <SocialIcon label={link.label} />
-              <span>{link.label}</span>
-            </a>
-          ))}
+              Explore
+            </p>
+            <ul className="dir-list grid grid-cols-2 gap-2 sm:block sm:space-y-0.5">
+              {contentNavLinks
+                .filter((item) => item.slug !== 'contact')
+                .map((item) => (
+                  <li
+                    key={item.slug}
+                    className={item.slug === 'contributions' ? 'col-span-2 sm:col-span-1' : undefined}
+                  >
+                    <Link
+                      href={`/${item.slug}`}
+                      className="dir-link group flex min-h-11 w-full items-center rounded-xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-3.5 py-2 font-body text-[13.5px] font-medium text-[var(--text-copy)] no-underline active:border-[var(--line-strong)] hover:text-[var(--text-heading)] sm:inline-flex sm:min-h-0 sm:w-auto sm:rounded sm:border-0 sm:bg-transparent sm:px-0 sm:py-1 sm:text-[14.5px] sm:font-normal"
+                    >
+                      <span className="truncate decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
+                        {item.label}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </nav>
+
+          <div aria-labelledby="connect-label" className="order-first sm:order-none">
+            <p
+              id="connect-label"
+              className="sr-only mb-3 font-body text-[13px] font-medium text-[var(--text-nav)] sm:not-sr-only"
+            >
+              Connect
+            </p>
+
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:block">
+              <a
+                href={`mailto:${profile.email}`}
+                className="tactile-btn inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-4 font-body text-[13.5px] font-medium text-[var(--accent-fg)] no-underline sm:h-auto sm:py-1.5 sm:text-[13px]"
+              >
+                Send an email
+              </a>
+
+              <ul className="dir-list inline-flex h-10 items-center rounded-full border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-1 sm:mt-3.5 sm:grid sm:h-auto sm:grid-cols-2 sm:gap-x-4 sm:gap-y-0.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0">
+                {socialLinks.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={link.label}
+                      className="dir-link group inline-flex h-8 w-9 items-center justify-center rounded-full font-body text-[14px] text-[var(--text-copy)] no-underline active:bg-[var(--bg)] hover:text-[var(--text-heading)] sm:h-auto sm:w-auto sm:justify-start sm:gap-2 sm:rounded sm:py-1 sm:active:bg-transparent"
+                    >
+                      <SocialIcon label={link.label} />
+                      <span className="sr-only decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline sm:not-sr-only">
+                        {link.label}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Selected Work: 2x2 visual case studies */}
-      <section aria-labelledby="project-heading" className="mt-16 sm:mt-20">
-        <WorkShowcase projects={projects} />
+      {/* Selected Work: Crafted 2x2 equal grid */}
+      <section aria-labelledby="project-heading" className="mt-14 sm:mt-20">
+        <WorkShowcase projects={featuredProjects} totalCount={projects.length} />
       </section>
 
       {/* Writing */}
-      <section aria-labelledby="writing-heading" className="mt-16 sm:mt-20">
-        <div className="mb-5 flex items-baseline justify-between gap-4">
-          <h2 id="writing-heading" className="section-heading">
-            Writing
-          </h2>
-          <Link
-            href="/writing"
-            className="group inline-flex shrink-0 items-center gap-1 font-body text-[13px] text-[var(--text-nav)] no-underline transition-colors hover:text-[var(--text-heading)]"
-          >
-            <span>All writing</span>
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-150 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
-          </Link>
-        </div>
+      <section aria-labelledby="writing-heading" className="mt-14 sm:mt-20">
+        <h2 id="writing-heading" className="section-heading mb-5">
+          Writing
+        </h2>
 
-        <div className="space-y-3">
-          {posts.map((post) => (
+        <div className="writing-list space-y-6 sm:space-y-5">
+          {posts.slice(0, MAX_HOMEPAGE_POSTS).map((post) => (
             <a
               key={post.slug}
               href={post.mediumUrl ?? mediumProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="tactile-card group grid grid-cols-1 gap-2 rounded-2xl border border-[var(--line-subtle)] bg-[var(--bg)] p-4 no-underline hover:bg-[var(--surface-subtle)] sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:items-start sm:gap-6 sm:p-5"
+              className="writing-row group grid grid-cols-1 gap-2 rounded-lg py-1.5 no-underline active:opacity-70 sm:grid-cols-[7.25rem_minmax(0,1fr)] sm:items-baseline sm:gap-6 sm:py-1 sm:active:opacity-100"
             >
-              <div className="flex items-center gap-2 sm:flex-col sm:items-start sm:gap-1.5">
-                <time
-                  dateTime={post.date}
-                  className="font-body text-[12.5px] tabular-nums text-[var(--text-nav)]"
-                >
-                  {post.dateLabel}
-                </time>
-                <span className="rounded-md border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-2 py-0.5 font-body text-[11px] font-medium text-[var(--text-secondary)]">
-                  {post.shortType}
-                </span>
+              <div className="flex items-baseline justify-between gap-3 font-body text-[12.5px] tabular-nums text-[var(--text-nav)] transition-colors duration-200 group-hover:text-[var(--text-secondary)] sm:flex-col sm:items-start sm:gap-1">
+                <time dateTime={post.date}>{post.fullDateLabel}</time>
+                <span className="text-[12px]">{post.readTime}</span>
               </div>
 
               <div className="min-w-0">
-                <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)] sm:text-[17.5px]">
-                  {post.title}
+                <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)] sm:text-[17px]">
+                  <span className="decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
+                    {post.title}
+                  </span>
                 </h3>
                 <p className="mt-1.5 line-clamp-2 text-pretty font-body text-[14px] leading-[1.6] text-[var(--text-secondary)]">
                   {post.description}
                 </p>
               </div>
-
-              <span
-                aria-hidden="true"
-                className="hidden pt-0.5 font-body text-[13px] text-[var(--text-nav)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-heading)] sm:inline-block"
-              >
-                ↗
-              </span>
             </a>
           ))}
         </div>
+
+        {posts.length > MAX_HOMEPAGE_POSTS && (
+          <p className="mt-4 font-body text-[14px] text-[var(--text-secondary)] sm:mt-5">
+            <Link
+              href="/writing"
+              className="soft-link inline-flex min-h-11 items-center tabular-nums sm:min-h-0"
+            >
+              View all {posts.length} essays
+            </Link>
+          </p>
+        )}
       </section>
     </article>
   );

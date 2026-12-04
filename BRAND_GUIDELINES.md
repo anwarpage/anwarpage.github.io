@@ -49,31 +49,31 @@ Konfigurasi font dimuat melalui `next/font/google` di `src/app/layout.tsx` dan d
 
 ---
 
-## 3. Color Palette — Pure Monochrome (Final)
+## 3. Color Palette — Warm Editorial Monochrome (Final)
 
-Skema warna **Pure Monochrome** yang tajam dan netral agar teks menjadi fokus utama tanpa gangguan warna lain.
+Skema warna monokrom hangat yang tajam dan tenang agar teks menjadi fokus utama tanpa gangguan warna lain. Mode terang memadukan latar putih bersih dengan *surface* dan tinta **Warm Stone**, sementara mode gelap menggunakan **Warm Charcoal** (*near-black* hangat) alih-alih `#000000` murni untuk mencegah *halation* saat membaca artikel panjang dan menjaga keselarasan suhu warna antar-tema.
 
 ### 5 Warna Inti
 
 | Peran | Light Mode | Dark Mode | Kegunaan |
 | :--- | :--- | :--- | :--- |
-| **Background** (`--bg`) | `#FFFFFF` | `#000000` | Latar belakang utama halaman |
-| **Surface** (`--surface-subtle`) | `#FAFAFA` | `#0A0A0A` | Card, kotak kutipan, latar gambar, header tabel, blok kode |
-| **Text Utama** (`--text-heading`) | `#171717` | `#EDEDED` | Judul, teks bold, hover link, dan aksen utama |
-| **Text Bacaan** (`--text-copy`) | `#262626` | `#D4D4D4` | Paragraf utama dan isi artikel |
-| **Muted & Border** (`--text-nav` / `--line-subtle`) | `#666666` / `#EAEAEA` | `#888888` / `rgba(255,255,255,0.12)` | Navigasi, metadata, tahun, dan garis pemisah halus |
+| **Background** (`--bg`) | `#FFFFFF` | `#121211` | Latar belakang utama halaman |
+| **Surface** (`--surface-subtle`) | `#F6F5F2` | `#1B1B19` | Card, kotak kutipan, latar gambar, header tabel, blok kode |
+| **Text Utama** (`--text-heading`) | `#171715` | `#F0EFEA` | Judul, teks bold, hover link, dan aksen utama |
+| **Text Bacaan** (`--text-copy`) | `#292826` | `#D2D1CC` | Paragraf utama dan isi artikel |
+| **Muted & Border** (`--text-nav` / `--line-subtle`) | `#6B6A65` / `#E8E7E2` | `#8E8D87` / `rgba(240,239,234,0.11)` | Navigasi, metadata, tahun, dan garis pemisah halus |
 
 ### Arti Istilah Warna
 
-- **Background:** Latar belakang utama seluruh halaman (`#FFFFFF` di Light / `#000000` di Dark).
-- **Surface (Permukaan):** Warna latar untuk kotak atau wadah yang duduk di atas Background utama supaya batasnya terasa halus tanpa bayangan tebal. *Contoh:* kotak kutipan, latar blok kode, header tabel, dan bingkai gambar (`#FAFAFA` / `#0A0A0A`).
-- **Text Utama & Text Bacaan:** Warna teks dengan kontras tinggi untuk judul (`#171717` / `#EDEDED`) dan sedikit lebih lembut untuk paragraf panjang agar nyaman dibaca (`#262626` / `#D4D4D4`).
-- **Muted (Redup / Pelengkap):** Warna abu-abu yang sengaja dibuat lebih lembut untuk informasi sekunder agar tidak berebut perhatian dengan konten utama. *Contoh:* tahun proyek, metadata lokasi/tanggal, panah `↗`, dan link navigasi sebelum di-hover (`#666666` / `#888888`).
-- **Accent (Aksen / Penekanan):** Warna sorotan untuk menandai elemen penting atau interaksi (link aktif, hover, status terpilih). Karena brand ini memakai **Pure Monochrome**, aksennya tidak menggunakan warna cerah melainkan kontras paling tegas (`#171717` / `#EDEDED`).
+- **Background:** Latar belakang utama seluruh halaman (`#FFFFFF` di Light / `#121211` di Dark).
+- **Surface (Permukaan):** Warna latar untuk kotak atau wadah yang duduk di atas Background utama supaya batasnya terasa halus tanpa bayangan tebal. *Contoh:* kotak kutipan, latar blok kode, header tabel, dan bingkai gambar (`#F6F5F2` / `#1B1B19`).
+- **Text Utama & Text Bacaan:** Warna teks dengan kontras tinggi untuk judul (`#171715` / `#F0EFEA`) dan sedikit lebih lembut untuk paragraf panjang agar nyaman dibaca (`#292826` / `#D2D1CC`).
+- **Muted (Redup / Pelengkap):** Warna abu-abu hangat yang sengaja dibuat lebih lembut untuk informasi sekunder agar tidak berebut perhatian dengan konten utama. *Contoh:* tahun proyek, metadata lokasi/tanggal, panah `↗`, dan link navigasi sebelum di-hover (`#6B6A65` / `#8E8D87`).
+- **Accent (Aksen / Penekanan):** Warna sorotan untuk menandai elemen penting atau interaksi (link aktif, hover, status terpilih). Karena brand ini memakai palet monokrom, aksennya tidak menggunakan warna cerah melainkan kontras paling tegas (`#171715` / `#F0EFEA`).
 
 ### Aturan Penggunaan Warna
 
-1. **Tanpa warna aksen mencolok di UI:** Interaksi (hover, link aktif, tombol) ditandai dengan perubahan kontras monokrom (dari *Muted* ke *Text Utama*) dan garis bawah tipis (`--line-strong`: `#D4D4D4` di Light / `rgba(255,255,255,0.28)` di Dark).
+1. **Tanpa warna aksen mencolok di UI:** Interaksi (hover, link aktif, tombol) ditandai dengan perubahan kontras monokrom (dari *Muted* ke *Text Utama*) dan garis bawah tipis (`--line-strong`: `#D1CFC8` di Light / `rgba(240,239,234,0.25)` di Dark).
 2. **Media proyek sebagai satu-satunya pusat warna:** Warna penuh hanya hadir pada foto dan tangkapan layar proyek serta syntax highlighting kode di artikel.
 3. **Konsistensi Light & Dark Mode:** Selalu gunakan CSS variable (`var(--bg)`, `var(--text-heading)`, dll.) di komponen agar transisi tema tetap otomatis dan konsisten.
 
@@ -82,7 +82,9 @@ Skema warna **Pure Monochrome** yang tajam dan netral agar teks menjadi fokus ut
 ## 4. Aturan Layout & Elemen yang Dihindari
 
 1. **Dilarang menggunakan line divider:** Jangan pernah menambahkan garis pemisah horizontal (`<hr>`, `border-b`, atau `border-t`) untuk memisahkan header, navigasi, atau antar-section. Pemisahan antar-bagian harus mengandalkan **whitespace (ruang kosong)** dan hierarki tipografi.
-2. **Border hanya untuk wadah tertutup:** Garis tipis (`--line-subtle`) hanya boleh dipakai sebagai bingkai wadah tertutup (seperti kartu hero, kotak kutipan, bingkai gambar, tombol pill, tabel, dan blok kode)—bukan sebagai garis pemisah bebas.
+2. **Border hanya untuk wadah tertutup:** Garis tipis (`--line-subtle`) hanya boleh dipakai sebagai bingkai wadah tertutup (seperti kartu hero, kotak kutipan, bingkai gambar, tombol pill, tabel, dan blok kode), bukan sebagai garis pemisah bebas.
+3. **Hindari karakter pemisah generik (`-`, `—`, `·`):** Kurangi dan hindari penggunaan tanda hubung (`-` atau *em dash* `—`) maupun titik tengah (*middle dot* `·`) sebagai pemisah metadata UI (seperti `Kategori · Tahun`) karena terasa generik ala template AI. Pisahkan metadata menggunakan **ruang kosong (*whitespace*)**, perataan kiri dan kanan (`justify-between`), atau baris terpisah.
+4. **Rasio banner proyek `16:9` & kartu tanpa panah dekoratif:** Bingkai banner proyek menggunakan rasio widescreen slide presentasi/PPT `16:9` (`aspect-video`) dengan *nested radius* bersih, tanpa ikon panah dekoratif (`↗`) pada kartu proyek.
 
 ---
 

@@ -27,44 +27,34 @@ export default function WritingPage() {
       </header>
 
       <section>
-        <h2 className="section-heading mb-3">Essays on Medium</h2>
-        <ul className="space-y-2">
-          {posts.map((post, index) => {
-            const showYear = index === 0 || posts[index - 1].year !== post.year;
-            return (
-              <li key={post.slug} className="group">
-                <a
-                  href={post.mediumUrl ?? mediumProfileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`flex items-start py-2.5 no-underline ${
-                    showYear ? '' : 'ml-10 md:ml-14'
-                  }`}
-                >
-                  {showYear && (
-                    <time
-                      dateTime={post.date}
-                      className="mt-1.5 inline-block w-10 shrink-0 self-start font-body text-xs tabular-nums text-[var(--text-nav)] md:w-14"
-                    >
-                      {post.year}
-                    </time>
-                  )}
-                  <div className="grow pr-3">
-                    <span className="soft-link text-pretty text-[17px] leading-[1.4] font-medium text-[var(--text-heading)]">
-                      {post.title}
-                    </span>
-                    <p className="mt-1 text-pretty text-[15px] leading-[1.62] text-[var(--text-secondary)]">
-                      {post.description}
-                    </p>
-                  </div>
-                  <span className="mt-1.5 shrink-0 self-start font-body text-xs text-[var(--text-nav)]">
-                    {post.shortType} ↗
+        <h2 className="section-heading mb-5">Essays on Medium</h2>
+        <div className="writing-list space-y-5">
+          {posts.map((post) => (
+            <a
+              key={post.slug}
+              href={post.mediumUrl ?? mediumProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="writing-row group grid grid-cols-1 gap-1.5 rounded-lg py-1 no-underline sm:grid-cols-[7.25rem_minmax(0,1fr)] sm:items-baseline sm:gap-6"
+            >
+              <div className="flex items-baseline justify-between gap-3 font-body text-[12.5px] tabular-nums text-[var(--text-nav)] transition-colors duration-200 group-hover:text-[var(--text-secondary)] sm:flex-col sm:items-start sm:gap-1">
+                <time dateTime={post.date}>{post.fullDateLabel}</time>
+                <span className="text-[12px]">{post.readTime}</span>
+              </div>
+
+              <div className="min-w-0">
+                <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)] sm:text-[17px]">
+                  <span className="decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
+                    {post.title}
                   </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+                </h3>
+                <p className="mt-1.5 text-pretty font-body text-[14.5px] leading-[1.62] text-[var(--text-secondary)]">
+                  {post.description}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
       </section>
     </article>
   );

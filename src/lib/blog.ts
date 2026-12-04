@@ -3,6 +3,7 @@ import 'server-only';
 import { asString, coerceFrontmatter, sanitizeSafeUrl } from '@/lib/frontmatter';
 import {
   extractDescription,
+  formatFullDate,
   formatMonthYear,
   formatYear,
   loadContent,
@@ -15,6 +16,7 @@ const BLOG_SCHEMA = {
   description: 'string',
   date: 'string',
   category: 'string',
+  readTime: 'string',
   mediumUrl: 'string',
   draft: 'boolean'
 } as const;
@@ -24,9 +26,11 @@ export type BlogEntry = {
   title: string;
   date: string;
   dateLabel: string;
+  fullDateLabel: string;
   year: string;
   category: string;
   shortType: string;
+  readTime: string;
   description: string;
   mediumUrl: string | null;
   draft: boolean;
@@ -51,9 +55,11 @@ const getAllPosts = loadContent((): BlogEntry[] =>
         title: asString(fm.title) || titleFromFileStem(file.slug),
         date,
         dateLabel: formatMonthYear(date),
+        fullDateLabel: formatFullDate(date),
         year: formatYear(date),
         category,
         shortType: formatShortBlogType(category),
+        readTime: asString(fm.readTime) || '5 min read',
         description:
           asString(fm.description) || extractDescription(file.body, 'Read the full essay on Medium.'),
         mediumUrl: sanitizeSafeUrl(fm.mediumUrl),

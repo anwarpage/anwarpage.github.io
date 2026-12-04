@@ -80,6 +80,7 @@ title: ${rawTitle}
 description: Short summary of the essay.
 date: ${today}
 category: Machine Learning
+readTime: 5 min read
 mediumUrl: https://medium.com/@mkaspulanwar/
 draft: true
 ---

@@ -5,8 +5,8 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="reading-column mt-20">
-      <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:text-left">
+    <footer className="reading-column mt-16 sm:mt-20">
+      <div className="flex flex-col items-center gap-1.5 text-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:text-left">
         <p className="font-script text-[19px] leading-snug text-[var(--text-secondary)]">
           Keep it simple, deliver faster.
         </p>

@@ -18,58 +18,58 @@
   --font-accent: var(--font-accent-stack);
   --font-code: var(--font-code-stack);
 
-  /* Vercel / Geist crisp monochrome light tokens */
+  /* Crisp White + Warm Stone editorial light tokens (Scandinavian Minimalist) */
   --bg: #ffffff;
-  --surface-subtle: #fafafa;
-  --text-heading: #171717;
-  --text-copy: #262626;
-  --text-secondary: #525252;
-  --text-nav: #666666;
-  --line-subtle: #eaeaea;
-  --line-strong: #d4d4d4;
-  --code-background: #fafafa;
-  --code-inline: #171717;
-  --accent: #171717;
+  --surface-subtle: #f6f5f2;
+  --text-heading: #171715;
+  --text-copy: #292826;
+  --text-secondary: #575652;
+  --text-nav: #6b6a65;
+  --line-subtle: #e8e7e2;
+  --line-strong: #d1cfc8;
+  --code-background: #f6f5f2;
+  --code-inline: #171715;
+  --accent: #171715;
   --accent-fg: #ffffff;
 
   /* Motion tokens (design-taste-frontend curves) */
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* sugar-high light syntax palette (Geist-inspired) */
+  /* sugar-high light syntax palette (balanced for warm stone) */
   --sh-class: #0070f3;
-  --sh-identifier: #171717;
-  --sh-sign: #666666;
+  --sh-identifier: #171715;
+  --sh-sign: #6b6a65;
   --sh-string: #067a6e;
   --sh-keyword: #cf222e;
-  --sh-comment: #888888;
+  --sh-comment: #6f6e69;
   --sh-jsxliterals: #0070f3;
   --sh-property: #0550ae;
   --sh-entity: #953800;
 }
 
 .dark {
-  /* Vercel / Geist crisp monochrome dark tokens */
-  --bg: #000000;
-  --surface-subtle: #0a0a0a;
-  --text-heading: #ededed;
-  --text-copy: #d4d4d4;
-  --text-secondary: #a1a1a1;
-  --text-nav: #888888;
-  --line-subtle: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.28);
-  --code-background: #0a0a0a;
-  --code-inline: #ededed;
-  --accent: #ededed;
-  --accent-fg: #0a0a0a;
+  /* Warm Charcoal editorial dark tokens (Scandinavian Minimalist) */
+  --bg: #121211;
+  --surface-subtle: #1b1b19;
+  --text-heading: #f0efea;
+  --text-copy: #d2d1cc;
+  --text-secondary: #9e9d97;
+  --text-nav: #8e8d87;
+  --line-subtle: rgba(240, 239, 234, 0.11);
+  --line-strong: rgba(240, 239, 234, 0.25);
+  --code-background: #1b1b19;
+  --code-inline: #f0efea;
+  --accent: #f0efea;
+  --accent-fg: #121211;
 
-  /* sugar-high dark syntax palette (Geist-inspired) */
+  /* sugar-high dark syntax palette (balanced for warm charcoal) */
   --sh-class: #52a8ff;
-  --sh-identifier: #ededed;
-  --sh-sign: #888888;
+  --sh-identifier: #f0efea;
+  --sh-sign: #8e8d87;
   --sh-string: #62c073;
   --sh-keyword: #f75f8f;
-  --sh-comment: #666666;
+  --sh-comment: #878680;
   --sh-jsxliterals: #52a8ff;
   --sh-property: #79b8ff;
   --sh-entity: #f5a623;
@@ -100,7 +100,7 @@ body {
   width: 100%;
   max-width: 42rem; /* 672px outer -> 624px inner editorial column */
   margin-inline: auto;
-  padding: clamp(1.25rem, 3.5vw, 2.25rem) 1.5rem 1.75rem;
+  padding: clamp(1.25rem, 3.5vw, 2.25rem) 1.5rem calc(2.25rem + env(safe-area-inset-bottom, 0px));
 }
 
 .reading-column {
@@ -149,7 +149,96 @@ body {
   }
 
   .dark .tactile-card:hover {
-    box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* Crafted project card (Selected Work 2x2 grid) */
+.work-card {
+  transition:
+    transform 180ms var(--ease-ui),
+    opacity 220ms var(--ease-ui),
+    border-color 180ms var(--ease-ui),
+    background-color 180ms var(--ease-ui),
+    box-shadow 200ms var(--ease-ui);
+}
+
+.work-card-img {
+  transition:
+    transform 500ms var(--ease-ui),
+    filter 240ms var(--ease-ui);
+}
+
+.work-card:focus-visible {
+  outline: 2px solid var(--text-heading);
+  outline-offset: 2px;
+}
+
+.work-card:active {
+  transform: scale(0.992);
+}
+
+.dark .work-card {
+  box-shadow: inset 0 1px 0 rgba(240, 239, 234, 0.06);
+}
+
+.work-grid:has(.work-card:focus-visible) .work-card:not(:focus-visible) {
+  opacity: 0.65;
+}
+
+.work-grid:has(.work-card:focus-visible) .work-card:not(:focus-visible) .work-card-img {
+  filter: grayscale(65%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: 0 12px 26px -18px rgba(23, 23, 21, 0.16);
+  }
+
+  .dark .work-card:hover {
+    box-shadow:
+      0 18px 34px -18px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(240, 239, 234, 0.1);
+  }
+
+  .work-grid:has(.work-card:hover) .work-card:not(:hover) {
+    opacity: 0.65;
+  }
+
+  .work-grid:has(.work-card:hover) .work-card:not(:hover) .work-card-img {
+    filter: grayscale(65%);
+  }
+}
+
+/* Borderless editorial row (Writing list & Hero directory with monochrome sibling focus) */
+.writing-row,
+.dir-link {
+  transition:
+    opacity 200ms var(--ease-ui),
+    color 180ms var(--ease-ui);
+}
+
+.writing-row:focus-visible {
+  outline: 2px solid var(--text-heading);
+  outline-offset: 6px;
+}
+
+.dir-link:focus-visible {
+  outline: 2px solid var(--text-heading);
+  outline-offset: 3px;
+}
+
+.writing-list:has(.writing-row:focus-visible) .writing-row:not(:focus-visible),
+.dir-list:has(.dir-link:focus-visible) .dir-link:not(:focus-visible) {
+  opacity: 0.42;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .writing-list:has(.writing-row:hover) .writing-row:not(:hover),
+  .dir-list:has(.dir-link:hover) .dir-link:not(:hover) {
+    opacity: 0.42;
   }
 }
 
@@ -176,8 +265,16 @@ body {
   }
 
   .tactile-btn,
-  .tactile-card {
-    transition-property: background-color, border-color, color !important;
+  .tactile-card,
+  .work-card,
+  .writing-row,
+  .dir-link {
+    transition-property: background-color, border-color, color, opacity !important;
+    transform: none !important;
+  }
+
+  .work-card-img {
+    transition-property: filter !important;
     transform: none !important;
   }
 }

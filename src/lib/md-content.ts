@@ -29,6 +29,13 @@ export function titleFromFileStem(fileStem: string) {
     .join(' ');
 }
 
+const FULL_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC',
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric'
+});
+
 const MONTH_YEAR_FORMATTER = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
   month: 'short',
@@ -39,6 +46,12 @@ const YEAR_FORMATTER = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
   year: 'numeric'
 });
+
+export function formatFullDate(date: string) {
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return FULL_DATE_FORMATTER.format(parsed);
+}
 
 export function formatMonthYear(date: string) {
   const parsed = new Date(date);
