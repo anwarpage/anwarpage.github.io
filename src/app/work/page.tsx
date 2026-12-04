@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { BackBar } from '@/components/back-bar';
+import { ProjectCard } from '@/components/project-card';
 import { profile } from '@/content/site';
 import { getLastUpdated } from '@/lib/git-dates';
 import { getPublishedProjects } from '@/lib/projects';
@@ -10,57 +10,36 @@ export const metadata: Metadata = {
   description: `Selected projects built by ${profile.name}.`
 };
 
+const GALLERY_IMAGE_SIZES =
+  '(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) calc(50vw - 40px), (max-width: 1280px) calc(33.33vw - 38px), 348px';
+
 export default function WorkPage() {
   const projects = getPublishedProjects();
   const updated = getLastUpdated(['src/content/projects']);
 
   return (
-    <article className="reading-column">
+    <article data-wide-page className="w-full">
       <BackBar updated={updated} />
-      <header className="mb-8">
+
+      <header className="mb-8 sm:mb-10">
         <h1 className="font-heading text-[34px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
           What I&apos;ve built
         </h1>
-        <p className="mt-2 text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
+        <p className="mt-2 max-w-xl text-[15px] leading-[1.68] text-[var(--text-secondary)] sm:text-[15.5px] sm:leading-[1.7]">
           Applications, computer vision models, civic portals, and experiments I have built.
         </p>
       </header>
 
-      <ul className="space-y-2">
-        {projects.map((project, index) => {
-          const showYear = index === 0 || projects[index - 1].year !== project.year;
-          return (
-            <li key={project.slug} className="group">
-              <Link
-                href={`/${project.slug}`}
-                className={`flex items-start py-2.5 no-underline ${
-                  showYear ? '' : 'ml-10 md:ml-14'
-                }`}
-              >
-                {showYear && (
-                  <time
-                    dateTime={project.date}
-                    className="mt-1.5 inline-block w-10 shrink-0 self-start font-body text-xs tabular-nums text-[var(--text-nav)] md:w-14"
-                  >
-                    {project.year}
-                  </time>
-                )}
-                <div className="grow pr-3">
-                  <span className="soft-link text-pretty text-[17px] leading-[1.4] font-medium text-[var(--text-heading)]">
-                    {project.title}
-                  </span>
-                  <p className="mt-1 text-pretty text-[15px] leading-[1.62] text-[var(--text-secondary)]">
-                    {project.description}
-                  </p>
-                </div>
-                <span className="mt-1.5 shrink-0 self-start font-body text-xs text-[var(--text-nav)]">
-                  {project.shortType}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="work-grid grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            preload={index < 4}
+            imageSizes={GALLERY_IMAGE_SIZES}
+          />
+        ))}
+      </div>
     </article>
   );
 }
