@@ -4,6 +4,7 @@ import {
   La_Belle_Aurore,
   Schibsted_Grotesk
 } from 'next/font/google';
+import { DeskPet } from '@/components/desk-pet';
 import { Providers } from '@/components/providers';
 import { SiteFooter } from '@/components/site-footer';
 import { profile, socialLinks } from '@/content/site';
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main>{children}</main>
             <SiteFooter />
           </div>
+          <DeskPet />
         </Providers>
       </body>
     </html>
