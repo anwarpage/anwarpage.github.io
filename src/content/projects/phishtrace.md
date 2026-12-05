@@ -4,7 +4,6 @@ description: A local URL safety checker and link tracker powered by a LightGBM h
 date: 2026-11-22
 category: Machine Learning
 tags: Cybersecurity, URL Classification, LightGBM, TF-IDF, FastAPI, React
-projectType: Personal
 team: M. Kaspul Anwar | https://github.com/anwarpage
 image: /projects/phishtrace/cover.avif
 githubUrl: https://github.com/anwarpage/phishtrace

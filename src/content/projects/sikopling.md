@@ -3,18 +3,17 @@ title: SIKOPLING - Saluran Interaktif Persetujuan Lingkungan
 shortTitle: Sikopling
 description: A SvelteKit and Supabase public service portal where citizens track environmental approval applications and agency officers manage the queue through a role-protected admin console.
 date: 2026-04-01
-projectType: Freelance
 category: Web
 tags: Civic Tech, Public Service, Environmental Approval, Full-Stack
 image: /projects/sikopling/cover.avif
 liveUrl: https://sikopling.vercel.app/
 githubUrl: https://github.com/anwarpage/sikopling
 team: Adhi Maulana, SP, MT., M. Kaspul Anwar | https://github.com/anwarpage, Akhmad Hafidz Ardianto | https://github.com/Hzkun001
-institution: Dinas Lingkungan Hidup Provinsi Kalimantan Selatan
+institution: South Kalimantan Provincial Environmental Agency
 techStack: SvelteKit 2, Svelte 5, TypeScript, Tailwind CSS 4, Supabase (Postgres, Auth, RLS), GSAP & Lenis, Vitest & Playwright, Vercel
 ---
 
-SIKOPLING is the environmental approval consultation portal of Dinas Lingkungan Hidup Provinsi Kalimantan Selatan. Citizens and companies use it to follow where their AMDAL, UKL-UPL, DELH/DPLH, addendum, and technical approval (Pertek) applications stand, while agency officers update that same queue from a role-protected admin console. It is built with **SvelteKit 2 / Svelte 5** on top of **Supabase** and deployed on **Vercel**.
+SIKOPLING is the environmental approval consultation portal of the South Kalimantan Provincial Environmental Agency. Citizens and companies use it to follow where their AMDAL, UKL-UPL, DELH/DPLH, addendum, and technical approval (Pertek) applications stand, while agency officers update that same queue from a role-protected admin console. It is built with **SvelteKit 2 / Svelte 5** on top of **Supabase** and deployed on **Vercel**.
 
 ## Problem to Solve
 

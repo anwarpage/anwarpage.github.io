@@ -4,7 +4,6 @@ description: A command-line banking simulation in C++ implementing sequential cr
 date: 2024-06-19
 category: Systems
 tags: C++, Sequential Search, Data Structures, Algorithm & Logic, CLI Simulation
-projectType: Personal
 image: /projects/mobile-banking-cpp/cover.avif
 githubUrl: https://github.com/mkaspulanwar/Mobile-Banking-Algoritm-With-Cpp
 team: M. Kaspul Anwar | https://github.com/anwarpage

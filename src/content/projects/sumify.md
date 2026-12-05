@@ -4,7 +4,6 @@ description: An Android meeting assistant backed by a FastAPI pipeline that turn
 date: 2026-09-13
 category: Machine Learning
 tags: AI, NLP, Speech Recognition, Summarization, Android
-projectType: Personal
 team: M. Kaspul Anwar | https://github.com/anwarpage, Andri Rahmadani | https://github.com/AndriRahmadani12, Henny Kartika | https://github.com/hennykartika
 image: /projects/sumify/cover.avif
 githubUrl: GitHub (Backend) | https://github.com/hennykartika/sumify-ai, GitHub (Android App) | https://github.com/anwarpage/sumify-ai-fe

@@ -5,7 +5,6 @@ description: A YOLOv8 computer vision prototype trained on 2,877 manually photog
 date: 2024-09-06
 category: Machine Learning
 tags: Computer Vision, Object Detection, YOLOv8, Custom Dataset, Accessibility
-projectType: Competition
 image: /projects/rupiah-denomination/cover.avif
 githubUrl: GitHub (Model) | https://github.com/AndriRahmadani12/penghitung-uang-indonesia-deeplearning, GitHub (Dataset) | https://github.com/mkaspulanwar/rupiah-banknotes-dataset
 team: M. Kaspul Anwar | https://github.com/anwarpage, Andri Rahmadani | https://github.com/AndriRahmadani12, Muhammad Lutfan | https://github.com/MLutfan

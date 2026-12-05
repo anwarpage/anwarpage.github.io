@@ -4,7 +4,6 @@ description: A native Android e-democracy app where citizens register with their
 date: 2025-12-12
 category: Mobile
 tags: Civic Tech, E-Democracy, Public Policy, Android
-projectType: Personal
 image: /projects/suara/cover.avif
 githubUrl: https://github.com/anwarpage/SUARA-230104040212-TUGASAKHIR
 team: M. Kaspul Anwar | https://github.com/anwarpage

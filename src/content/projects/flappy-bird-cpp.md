@@ -4,7 +4,6 @@ description: A discrete 2D coordinate simulation and real-time state loop built 
 date: 2024-03-30
 category: Systems
 tags: C++, Algorithm & Logic, Coordinate Simulation, Windows API, State Loop
-projectType: Personal
 image: /projects/flappy-bird-cpp/cover.avif
 githubUrl: https://github.com/mkaspulanwar/Flappy-Bird-Basic-Version-Built-with-Cpp
 team: M. Kaspul Anwar | https://github.com/anwarpage

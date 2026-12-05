@@ -5,7 +5,6 @@ description: A real-time child fall monitoring system combining ESP32-CAM MJPEG 
 date: 2025-03-01
 category: Machine Learning
 tags: Computer Vision, Pose Estimation, Fall Detection, IoT, ESP32-CAM
-projectType: Personal
 image: /projects/childfall-detection/cover.avif
 # githubUrl: https://github.com/AndriRahmadani12/child-fall-detection-system-iot-deeplearning
 team: M. Kaspul Anwar | https://github.com/anwarpage, Andri Rahmadani | https://github.com/AndriRahmadani12, Henny Kartika | https://github.com/hennykartika, Muhammad Lutfan | https://github.com/MLutfan

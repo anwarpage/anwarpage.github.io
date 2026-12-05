@@ -4,15 +4,14 @@ description: A Flutter Qur'an app built around Tasmi', the listen-and-repeat mem
 date: 2025-06-22
 category: Mobile
 tags: Quran, Education, Memorization, Flutter
-projectType: Freelance
 image: /projects/hafalq/cover.avif
 githubUrl: https://github.com/anwarpage/HafalQ
 team: Wifda Muna Fatihia, M.Tr.Kom., M. Kaspul Anwar | https://github.com/anwarpage, Muhammad Fahrul Bahri | https://github.com/Theseadev, Akhmad Hafidz Ardianto | https://github.com/Hzkun001, Muhammad Lutfan | https://github.com/MLutfan
-institution: Fakultas Dakwah dan Ilmu Komunikasi, Antasari State Islamic University Banjarmasin
+institution: Faculty of Da'wah and Communication Sciences, Antasari State Islamic University Banjarmasin
 techStack: Flutter, Dart, Provider, audioplayers, SharedPreferences, Geolocator & Geocoding, Qur'an API (quran.gading.dev, alquran.cloud), Aladhan API
 ---
 
-HafalQ is a Flutter Qur'an app for Fakultas Dakwah dan Ilmu Komunikasi, Antasari State Islamic University Banjarmasin, designed around **Tasmi'**, the memorization method of listening to a recitation and repeating it until it sticks. It combines a full surah reader with a murottal player that can loop a surah and change its pace, plus daily prayer times and the Hijri date on the home screen. I served as **Product Leader** in a five-person team alongside a Scrum Master, a UI/UX designer, and frontend and backend developers.
+HafalQ is a Flutter Qur'an app for the Faculty of Da'wah and Communication Sciences, Antasari State Islamic University Banjarmasin, designed around **Tasmi'**, the memorization method of listening to a recitation and repeating it until it sticks. It combines a full surah reader with a murottal player that can loop a surah and change its pace, plus daily prayer times and the Hijri date on the home screen. I served as **Product Leader** in a five-person team alongside a Scrum Master, a UI/UX designer, and frontend and backend developers.
 
 ## Problem to Solve
 

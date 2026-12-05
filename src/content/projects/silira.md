@@ -1,19 +1,18 @@
 ---
 title: SILIRA - Faculty Aspiration & Response Portal
 shortTitle: Silira
-description: A student aspiration and complaint portal for DPM Fakultas Dakwah dan Ilmu Komunikasi, featuring no-login ticket tracking, three-tier privacy controls, and a response dashboard for student council administrators.
+description: A student aspiration and complaint portal for the Student Representative Council (DPM), Faculty of Da'wah and Communication Sciences, featuring no-login ticket tracking, three-tier privacy controls, and a response dashboard for student council administrators.
 date: 2024-11-09
 category: Web
 tags: Civic Tech, Public Service, Student Government, Laravel, Full-Stack
-projectType: Personal
 team: M. Kaspul Anwar | https://github.com/anwarpage
-institution: DPM Fakultas Dakwah dan Ilmu Komunikasi
+institution: Student Representative Council (DPM), Faculty of Da'wah and Communication Sciences
 image: /projects/silira/cover.avif
 githubUrl: https://github.com/anwarpage/silira
 techStack: PHP, Laravel, Blade, Tailwind CSS, SQLite, MySQL, JavaScript, PHPUnit
 ---
 
-SILIRA (*Sistem Integrasi Layanan Interaksi dan Respon Aspirasi*) is a faculty-level aspiration and complaint portal built for the work program of Dewan Perwakilan Mahasiswa (DPM) Fakultas Dakwah dan Ilmu Komunikasi. Inspired by Indonesia's national public complaint platform `lapor.go.id`, it gives students a direct way to submit aspirations, complaints, or information requests without needing to create an account.
+SILIRA (*Sistem Integrasi Layanan Interaksi dan Respon Aspirasi*) is a faculty-level aspiration and complaint portal built for the work program of the Student Representative Council (DPM), Faculty of Da'wah and Communication Sciences. Inspired by Indonesia's national public complaint platform `lapor.go.id`, it gives students a direct way to submit aspirations, complaints, or information requests without needing to create an account.
 
 ## Why Not a Plain Form
 
