@@ -1,7 +1,13 @@
 import Link from 'next/link';
 import type { LastUpdatedInfo } from '@/lib/git-dates';
 
-export function BackBar({ updated }: { updated?: LastUpdatedInfo | null }) {
+export function BackBar({
+  updated,
+  meta
+}: {
+  updated?: LastUpdatedInfo | null;
+  meta?: string;
+}) {
   return (
     <nav aria-label="Page navigation" className="mb-8 flex items-center justify-between gap-4">
       <Link
@@ -26,14 +32,16 @@ export function BackBar({ updated }: { updated?: LastUpdatedInfo | null }) {
         <span>Home</span>
       </Link>
 
-      {updated && (
+      {meta ? (
+        <span className="font-body text-[12px] text-[var(--text-nav)]">{meta}</span>
+      ) : updated ? (
         <time
           dateTime={updated.iso}
           className="font-body text-[12px] tabular-nums text-[var(--text-nav)]"
         >
           Updated {updated.label}
         </time>
-      )}
+      ) : null}
     </nav>
   );
 }

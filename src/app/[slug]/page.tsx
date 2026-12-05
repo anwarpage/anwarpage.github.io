@@ -40,7 +40,7 @@ export default async function ProjectPage({
 
   return (
     <article className="reading-column">
-      <BackBar />
+      <BackBar meta={project.category} />
 
       <header
         className="hero-enter mb-6 sm:mb-7"
@@ -49,12 +49,12 @@ export default async function ProjectPage({
         <h1 className="text-balance font-heading text-[32px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
           {project.title}
         </h1>
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-[13px] text-[var(--text-nav)]">
-          <time dateTime={project.date} className="tabular-nums">
-            {project.dateLabel}
-          </time>
-          <span>{project.category}</span>
-        </div>
+        <time
+          dateTime={project.date}
+          className="mt-2.5 block font-body text-[13px] tabular-nums text-[var(--text-nav)]"
+        >
+          {project.dateLabel}
+        </time>
       </header>
 
       {project.imageUrl && (
