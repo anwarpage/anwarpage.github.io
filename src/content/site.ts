@@ -32,10 +32,10 @@ export const homePage = {
     'Most of my work sits between computer vision, data systems, and web engineering. I care about keeping systems small and dependable, and I write about the trade-offs behind them.'
   ],
   featuredProjectSlugs: [
-    'phishtrace',
+    'sumify',
     'sikopling',
     'neurascan',
-    'rupiah-denomination'
+    'phishtrace'
   ],
   maxWritingPosts: 4
 } as const;
