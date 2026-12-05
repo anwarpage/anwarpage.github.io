@@ -2,16 +2,20 @@ import Link from 'next/link';
 import type { LastUpdatedInfo } from '@/lib/git-dates';
 
 export function BackBar({
+  href = '/',
+  label = 'Home',
   updated,
   meta
 }: {
+  href?: string;
+  label?: string;
   updated?: LastUpdatedInfo | null;
   meta?: string;
 }) {
   return (
     <nav aria-label="Page navigation" className="mb-8 flex items-center justify-between gap-4">
       <Link
-        href="/"
+        href={href}
         className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--line-subtle)] bg-[var(--bg)] px-3 py-1.5 font-body text-[13px] font-medium text-[var(--text-secondary)] no-underline transition-all duration-200 hover:border-[var(--line-strong)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-heading)]"
       >
         <svg
@@ -29,7 +33,7 @@ export function BackBar({
           <path d="M19 12H5" />
           <path d="m12 19-7-7 7-7" />
         </svg>
-        <span>Home</span>
+        <span>{label}</span>
       </Link>
 
       {meta ? (

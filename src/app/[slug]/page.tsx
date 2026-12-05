@@ -40,7 +40,7 @@ export default async function ProjectPage({
 
   return (
     <article className="reading-column">
-      <BackBar meta={project.category} />
+      <BackBar href="/projects" label="Projects" meta={project.category} />
 
       <header
         className="hero-enter mb-6 sm:mb-7"
