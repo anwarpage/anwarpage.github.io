@@ -25,11 +25,9 @@ const PROJECT_SCHEMA = {
   description: 'string',
   date: 'string',
   category: 'string',
-  tags: 'list',
   image: 'string',
   liveUrl: 'string',
   githubUrl: 'list',
-  techStack: 'list',
   draft: 'boolean'
 } as const satisfies Record<string, FrontmatterFieldType>;
 
@@ -46,12 +44,9 @@ export type ProjectSummary = {
   dateLabel: string;
   year: string;
   category: string;
-  shortType: string;
-  tags: string[];
   imageUrl: string | null;
   liveUrl: string | null;
   githubLinks: ProjectGithubLink[];
-  techStack: string[];
   description: string;
   draft: boolean;
 };
@@ -90,7 +85,6 @@ const getAllProjects = loadContent((): StoredProject[] =>
         asString(fm.description) ||
         extractDescription(file.body, 'Project notes and implementation details.');
       const category = asString(fm.category) || 'Software';
-      const tags = asList(fm.tags);
 
       return {
         slug: file.slug,
@@ -100,12 +94,9 @@ const getAllProjects = loadContent((): StoredProject[] =>
         dateLabel: formatMonthYear(date),
         year: formatYear(date),
         category,
-        shortType: formatShortType(category, tags),
-        tags,
         imageUrl: sanitizeSafeUrl(fm.image),
         liveUrl: sanitizeSafeUrl(fm.liveUrl),
         githubLinks: asGithubLinks(fm.githubUrl),
-        techStack: asList(fm.techStack),
         description,
         draft: fm.draft === true,
         body: file.body
@@ -114,18 +105,6 @@ const getAllProjects = loadContent((): StoredProject[] =>
     .filter((project) => process.env.NODE_ENV !== 'production' || !project.draft)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
 );
-
-export function formatShortType(category: string, tags: string[] = []): string {
-  const lower = `${category} ${tags.join(' ')}`.toLowerCase();
-  if (lower.includes('iot') || lower.includes('hardware') || lower.includes('esp32')) return 'IoT';
-  if (lower.includes('mobile') || lower.includes('android') || lower.includes('flutter')) return 'Mobile';
-  if (lower.includes('cli') || lower.includes('console')) return 'CLI';
-  if (lower.includes('game')) return 'Game';
-  if (lower.includes('machine learning') || lower.includes('computer vision') || lower.includes('ai')) return 'AI';
-  if (lower.includes('web')) return 'Web';
-  if (lower.includes('cloud')) return 'Cloud';
-  return 'App';
-}
 
 export function getPublishedProjects(): ProjectSummary[] {
   return getAllProjects().map(({ body: _omit, ...summary }) => {

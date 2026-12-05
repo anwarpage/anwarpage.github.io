@@ -1,16 +1,26 @@
 # anwarv1
 
-Minimalist editorial personal website for **M. Kaspul Anwar**, built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, `next-themes`, and `sugar-high`.
+Minimalist editorial personal website for **M. Kaspul Anwar**, built with Next.js 16 (App Router, static export), React 19, TypeScript, and Tailwind CSS v4.
 
-## Highlights
+## Where to Edit Content
 
-- **Original editorial layout:** Asymmetric masthead paired with a two-track margin-grid index across work, writing, principles, and background.
-- **Non-cliché typography:** `Newsreader` (reading & display serif) + `Public Sans` (utilitarian UI sans) + `IBM Plex Mono` (tabular dates, indices, and code).
-- **Static Markdown case studies:** All 10 project case studies rendered statically with lightweight `sugar-high` syntax highlighting.
+| What you want to change | File |
+| --- | --- |
+| Homepage bio, role, featured projects, social links, experiences, education, toolkit, footer tagline | `src/content/site.ts` |
+| Beliefs & principles (`/beliefs`) | `src/content/beliefs.md` |
+| Project case studies (`/projects` & `/<slug>`) | `src/content/projects/<slug>.md` |
+| Project cover images & diagrams | `public/projects/<slug>/` |
+| Blog / Medium essays (`/blog`) | `src/content/blog/<slug>.md` |
+| Homepage layout / JSX | `src/app/page.tsx` |
+| Visual tokens & typography (`Schibsted Grotesk` + `Atkinson Hyperlegible` + `La Belle Aurore`) | `src/app/globals.css` & `BRAND_GUIDELINES.md` |
 
-## Run Locally
+## Commands
 
 ```bash
-npm install
-npm run dev
+npm run dev                        # Start local dev server
+npm run new:project -- "Title"     # Scaffold project .md + public/projects/<slug>/
+npm run new:post -- "Title"        # Scaffold blog entry .md
+npm run check                      # Typecheck + validate content + unit tests
+npm run lint                       # Run ESLint
+npm run build                      # Build static export into out/ (gitignored)
 ```

@@ -5,8 +5,8 @@ const root = process.cwd();
 const publicDir = path.join(root, 'public');
 const RESERVED_SLUGS = new Set([
   'about',
-  'work',
-  'writing',
+  'projects',
+  'blog',
   'beliefs',
   'contributions',
   'sitemap.xml',

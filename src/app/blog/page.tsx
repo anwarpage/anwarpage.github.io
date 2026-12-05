@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { BackBar } from '@/components/back-bar';
-import { mediumProfileUrl, profile } from '@/content/site';
+import { mediumProfileUrl, pageIntro, profile } from '@/content/site';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getLastUpdated } from '@/lib/git-dates';
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: `Essays by ${profile.name}.`
 };
 
-export default function WritingPage() {
+export default function BlogPage() {
   const posts = getPublishedBlogPosts();
   const updated = getLastUpdated(['src/content/blog']);
 
@@ -21,8 +21,7 @@ export default function WritingPage() {
           What I&apos;ve written
         </h1>
         <p className="mt-2 text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
-          Essays published on Medium covering machine learning, computer vision, and engineering
-          trade-offs.
+          {pageIntro.blog}
         </p>
       </header>
 

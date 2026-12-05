@@ -36,8 +36,7 @@ export const metadata: Metadata = {
     default: profile.name,
     template: `%s | ${profile.name}`
   },
-  description:
-    'M. Kaspul Anwar, engineer and writer working across machine learning, data, and software.',
+  description: profile.siteDescription,
   icons: {
     icon: [
       { url: '/favicon/favicon.ico' },
@@ -60,7 +59,7 @@ const personJsonLd = {
   '@type': 'Person',
   name: profile.name,
   email: `mailto:${profile.email}`,
-  jobTitle: 'Machine Learning & Software Engineer',
+  jobTitle: profile.role,
   sameAs: socialLinks.map((item) => item.href)
 };
 

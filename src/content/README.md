@@ -4,10 +4,10 @@ All portfolio content is managed directly in VS Code and committed to Git — no
 
 ## Structure
 
-- `src/content/projects/<slug>.md` — Project case studies (rendered at `/<slug>`)
-- `src/content/blog/<slug>.md` — Writing / Medium essay entries (listed on `/` and `/writing`)
+- `src/content/projects/<slug>.md` — Project case studies (listed on `/projects`, rendered at `/<slug>`)
+- `src/content/blog/<slug>.md` — Blog / Medium essay entries (listed on `/` and `/blog`)
 - `src/content/beliefs.md` — Beliefs & principles page (rendered at `/beliefs`)
-- `src/content/site.ts` — Structured profile data (bio, experiences, education, toolkit, social links, field notes)
+- `src/content/site.ts` — Profile, homepage intro, featured project slugs, page intros, experiences, education, toolkit, and social links
 - `public/projects/<slug>/` — All cover images (`cover.avif` / `cover.png`) and diagrams for that project
 
 ## Quick Commands
@@ -34,12 +34,9 @@ shortTitle: Short Name            # Optional: label shown on homepage
 description: One-sentence summary.
 date: 2026-05-01                  # Required: YYYY-MM-DD
 category: Machine Learning        # Machine Learning | Mobile | Website | Software Engineering
-tags: Tag 1, Tag 2
-projectType: Personal             # Personal | Freelance
 image: /projects/<slug>/cover.avif
 liveUrl: https://example.com      # Optional
 githubUrl: https://github.com/... # Supports multiple: "Label | URL, Label 2 | URL 2"
-techStack: Python, PyTorch
 draft: true                       # Optional: hidden in production builds, visible in dev
 ---
 ```
@@ -51,7 +48,7 @@ draft: true                       # Optional: hidden in production builds, visib
 title: Essay Title
 description: One-sentence summary.
 date: 2026-05-01                  # Required: YYYY-MM-DD
-category: Machine Learning
+readTime: 5 min read
 mediumUrl: https://medium.com/@mkaspulanwar/...
 draft: true                       # Optional: hidden in production builds
 ---

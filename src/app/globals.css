@@ -154,8 +154,7 @@ body {
     color 150ms var(--ease-ui);
 }
 
-.tactile-btn:focus-visible,
-.tactile-card:focus-visible {
+.tactile-btn:focus-visible {
   outline: 2px solid var(--text-heading);
   outline-offset: 2px;
 }
@@ -168,24 +167,6 @@ body {
   .tactile-btn:active {
     transform: translateY(1px) scale(0.985);
     transition-duration: 90ms;
-  }
-
-  .tactile-card {
-    transition:
-      transform 180ms var(--ease-ui),
-      border-color 180ms var(--ease-ui),
-      background-color 180ms var(--ease-ui),
-      box-shadow 180ms var(--ease-ui);
-  }
-
-  .tactile-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--line-strong);
-    box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.16);
-  }
-
-  .dark .tactile-card:hover {
-    box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -301,7 +282,6 @@ body {
   }
 
   .tactile-btn,
-  .tactile-card,
   .work-card,
   .writing-row,
   .dir-link {

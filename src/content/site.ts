@@ -1,17 +1,60 @@
 export const profile = {
   name: 'M. Kaspul Anwar',
+  role: 'Machine Learning & Software Engineer',
   handle: 'anwarpage',
+  location: 'Indonesia',
   timezone: 'UTC+8',
-  email: 'mkaspulanwar2002@gmail.com'
+  email: 'mkaspulanwar2002@gmail.com',
+  siteUrl: 'https://anwarpage.github.io',
+  siteDescription:
+    'M. Kaspul Anwar, engineer and writer working across machine learning, data, and software.',
+  footerTagline: 'Keep it simple, deliver faster.'
 } as const;
 
 export const contentNavLinks = [
   { slug: 'about', label: 'Who I am' },
-  { slug: 'work', label: "What I've built" },
+  { slug: 'projects', label: "What I've built" },
   { slug: 'contributions', label: "Where I've contributed" },
   { slug: 'beliefs', label: 'What I believe' },
-  { slug: 'writing', label: "What I've written" }
+  { slug: 'blog', label: "What I've written" }
 ] as const;
+
+const portraits = [
+  { src: '/profile/profile.avif', alt: 'M. Kaspul Anwar portrait' },
+  { src: '/profile/profile-2.avif', alt: 'M. Kaspul Anwar working' },
+  { src: '/profile/profile-3.avif', alt: 'M. Kaspul Anwar candid portrait' }
+] as const;
+
+export const homePage = {
+  avatar: portraits[2],
+  introParagraphs: [
+    "I'm a final-year Information Technology student at Antasari State Islamic University Banjarmasin. I help teams and organizations build practical AI solutions, automate repetitive work, and ship reliable software.",
+    'Most of my work sits between computer vision, data systems, and web engineering. I care about keeping systems small and dependable, and I write about the trade-offs behind them.'
+  ],
+  featuredProjectSlugs: [
+    'phishtrace',
+    'sikopling',
+    'neurascan',
+    'rupiah-denomination'
+  ],
+  maxWritingPosts: 4
+} as const;
+
+export const pageIntro = {
+  projects: 'Applications, computer vision models, civic portals, and experiments I have built.',
+  blog: 'Essays published on Medium covering machine learning, computer vision, and engineering trade-offs.',
+  contributions:
+    'Work experience, organizations, and honors. Small ways I refuse to sit still and try to leave things a little brighter.'
+} as const;
+
+export const contributionsQuote = {
+  lines: [
+    'Do not go gentle into that good night.',
+    'Rage, rage against the dying of the light.'
+  ],
+  author: 'Dylan Thomas',
+  source: 'Do Not Go Gentle into That Good Night'
+} as const;
 
 export const bioCopy = {
   longParagraphs: [
@@ -19,21 +62,17 @@ export const bioCopy = {
     'Alongside academic research in computer vision and NLP for low-resource regional languages, I intern as a Data Analyst & Scientist at Badan Pusat Statistik (BPS) Martapura and previously served as a Google Cloud Arcade Facilitator guiding 30+ learners through Vertex AI, BigQuery ML, and MLOps.',
     'Outside code, I care deeply about writing things down clearly, keeping systems smaller than they need to be, and building with patience.'
   ],
-  portraits: [
-    { src: '/profile/profile.avif', alt: 'M. Kaspul Anwar portrait' },
-    { src: '/profile/profile-2.avif', alt: 'M. Kaspul Anwar working' },
-    { src: '/profile/profile-3.avif', alt: 'M. Kaspul Anwar candid portrait' }
-  ]
+  portraits
 } as const;
 
 export const mediumProfileUrl = 'https://medium.com/@mkaspulanwar';
 
 export const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com/anwarpage', handle: 'github.com/anwarpage' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/mkaspulanwar', handle: 'in/mkaspulanwar' },
-  { label: 'Medium', href: mediumProfileUrl, handle: '@mkaspulanwar' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@mkaspulanwar', handle: '@mkaspulanwar' },
-  { label: 'Instagram', href: 'https://instagram.com/mkaspulanwar', handle: '@mkaspulanwar' }
+  { label: 'GitHub', href: 'https://github.com/anwarpage' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/mkaspulanwar' },
+  { label: 'Medium', href: mediumProfileUrl },
+  { label: 'YouTube', href: 'https://www.youtube.com/@mkaspulanwar' },
+  { label: 'Instagram', href: 'https://instagram.com/mkaspulanwar' }
 ] as const;
 
 export const experiences = [

@@ -1,0 +1,17 @@
+{
+  "files.exclude": {
+    "**/.next": true,
+    "**/out": true,
+    "**/tsconfig.tsbuildinfo": true
+  },
+  "search.exclude": {
+    "**/.next": true,
+    "**/out": true,
+    "**/package-lock.json": true
+  },
+  "workbench.editor.customLabels.patterns": {
+    "**/src/app/page.tsx": "Home (page.tsx)",
+    "**/src/app/*/page.tsx": "${dirname} (page.tsx)",
+    "**/src/app/layout.tsx": "Root Layout (layout.tsx)"
+  }
+}

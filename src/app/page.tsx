@@ -1,27 +1,24 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CopyEmailButton } from '@/components/copy-email-button';
+import type { ProjectCardItem } from '@/components/project-card';
 import { SocialIcon } from '@/components/social-icon';
 import { ThemeSwitch } from '@/components/theme-switch';
-import { WorkShowcase, type ShowcaseProject } from '@/components/work-showcase';
-import { bioCopy, contentNavLinks, mediumProfileUrl, profile, socialLinks } from '@/content/site';
+import { WorkShowcase } from '@/components/work-showcase';
+import {
+  contentNavLinks,
+  homePage,
+  mediumProfileUrl,
+  profile,
+  socialLinks
+} from '@/content/site';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getPublishedProjects } from '@/lib/projects';
 
-const CURATED_PROJECT_SLUGS = [
-  'phishtrace',
-  'sikopling',
-  'neurascan',
-  'rupiah-denomination'
-];
-
-const MAX_HOMEPAGE_POSTS = 4;
-
 export default function HomePage() {
   const projects = getPublishedProjects();
-  const featuredProjects: ShowcaseProject[] = CURATED_PROJECT_SLUGS.map((slug) =>
-    projects.find((item) => item.slug === slug)
-  )
+  const featuredProjects: ProjectCardItem[] = homePage.featuredProjectSlugs
+    .map((slug) => projects.find((item) => item.slug === slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
     .map(({ slug, title, shortTitle, year, date, category, description, imageUrl }) => ({
       slug,
@@ -34,7 +31,7 @@ export default function HomePage() {
       imageUrl
     }));
   const posts = getPublishedBlogPosts();
-  const avatar = bioCopy.portraits[2];
+  const { avatar } = homePage;
 
   return (
     <article className="w-full">
@@ -43,7 +40,8 @@ export default function HomePage() {
         <div className="flex min-w-0 items-baseline gap-3 font-body text-[13px] text-[var(--text-nav)]">
           <span className="font-medium text-[var(--text-heading)]">@{profile.handle}</span>
           <span className="tabular-nums">
-            Indonesia<span className="hidden sm:inline"> ({profile.timezone})</span>
+            {profile.location}
+            <span className="hidden sm:inline"> ({profile.timezone})</span>
           </span>
         </div>
 
@@ -81,7 +79,7 @@ export default function HomePage() {
               {profile.name}
             </h1>
             <p className="mt-0.5 font-body text-[14px] leading-[1.45] text-[var(--text-secondary)] sm:text-[14.5px]">
-              Machine Learning &amp; Software Engineer
+              {profile.role}
             </p>
           </div>
         </div>
@@ -90,17 +88,11 @@ export default function HomePage() {
           className="hero-enter mt-6 space-y-3.5 text-[15px] leading-[1.68] text-[var(--text-copy)] sm:space-y-4 sm:text-[15.5px] sm:leading-[1.72]"
           style={{ ['--enter-delay' as string]: '70ms' }}
         >
-          <p className="text-pretty">
-            I&apos;m a final-year Information Technology student at Antasari State Islamic
-            University Banjarmasin. I help teams and organizations build practical AI solutions,
-            automate repetitive work, and ship reliable software.
-          </p>
-
-          <p className="text-pretty">
-            Most of my work sits between computer vision, data systems, and web engineering. I care
-            about keeping systems small and dependable, and I write about the trade-offs behind
-            them.
-          </p>
+          {homePage.introParagraphs.map((paragraph, index) => (
+            <p key={index} className="text-pretty">
+              {paragraph}
+            </p>
+          ))}
         </div>
 
         {/* 2-column editorial directory on desktop; compact action bar + inset grouped surface on mobile */}
@@ -180,7 +172,7 @@ export default function HomePage() {
         </h2>
 
         <div className="writing-list space-y-6 sm:space-y-5">
-          {posts.slice(0, MAX_HOMEPAGE_POSTS).map((post) => (
+          {posts.slice(0, homePage.maxWritingPosts).map((post) => (
             <a
               key={post.slug}
               href={post.mediumUrl ?? mediumProfileUrl}
@@ -207,10 +199,10 @@ export default function HomePage() {
           ))}
         </div>
 
-        {posts.length > MAX_HOMEPAGE_POSTS && (
+        {posts.length > homePage.maxWritingPosts && (
           <p className="mt-4 font-body text-[14px] text-[var(--text-secondary)] sm:mt-5">
             <Link
-              href="/writing"
+              href="/blog"
               className="soft-link inline-flex min-h-11 items-center tabular-nums sm:min-h-0"
             >
               View all {posts.length} essays

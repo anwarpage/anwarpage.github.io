@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import { ProjectCard, type ProjectCardItem } from '@/components/project-card';
 
-export type ShowcaseProject = ProjectCardItem;
-
 export function WorkShowcase({
   projects,
   totalCount
 }: {
-  projects: ShowcaseProject[];
+  projects: ProjectCardItem[];
   totalCount: number;
 }) {
   if (projects.length === 0) return null;
@@ -28,7 +26,7 @@ export function WorkShowcase({
       {totalCount > projects.length && (
         <p className="mt-3 font-body text-[14px] text-[var(--text-secondary)] sm:mt-5">
           <Link
-            href="/work"
+            href="/projects"
             className="soft-link inline-flex min-h-11 items-center tabular-nums sm:min-h-0"
           >
             View all {totalCount} projects

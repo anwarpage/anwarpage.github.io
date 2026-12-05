@@ -43,11 +43,8 @@ shortTitle: ${rawTitle}
 description: One-sentence summary of what this project solves and how it works.
 date: ${today}
 category: Software Engineering
-tags: Tag1, Tag2
-projectType: Personal
 image: /projects/${slug}/cover.avif
 githubUrl: https://github.com/anwarpage/${slug}
-techStack: TypeScript, Next.js
 draft: true
 ---
 
@@ -79,13 +76,10 @@ Explain the architecture and key engineering decisions.
 title: ${rawTitle}
 description: Short summary of the essay.
 date: ${today}
-category: Machine Learning
 readTime: 5 min read
 mediumUrl: https://medium.com/@mkaspulanwar/
 draft: true
 ---
-
-Short excerpt or notes for **${rawTitle}**.
 `;
 
   fs.writeFileSync(mdPath, template, 'utf8');

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { contentNavLinks } from '@/content/site';
+import { contentNavLinks, profile } from '@/content/site';
 import { getPublishedProjects } from '@/lib/projects';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://anwarpage.github.io';
+  const base = profile.siteUrl;
   const home = [{ url: base, lastModified: new Date() }];
   const core = contentNavLinks.map((item) => ({
     url: `${base}/${item.slug}`,

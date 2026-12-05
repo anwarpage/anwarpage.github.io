@@ -6,7 +6,6 @@ import { parseFrontmatter } from '@/lib/frontmatter';
 
 export type MdFile = {
   slug: string;
-  filePath: string;
   attributes: Record<string, string>;
   body: string;
 };
@@ -113,7 +112,6 @@ export function readContentFiles(subdirectory: string): MdFile[] {
 
       return {
         slug: normalizeSlug(fileStem) || 'untitled',
-        filePath,
         attributes,
         body: content
       };

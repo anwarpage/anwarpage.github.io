@@ -1,6 +1,13 @@
 import type { Metadata } from 'next';
 import { BackBar } from '@/components/back-bar';
-import { experiences, honors, organizations, profile } from '@/content/site';
+import {
+  contributionsQuote,
+  experiences,
+  honors,
+  organizations,
+  pageIntro,
+  profile
+} from '@/content/site';
 import { getLastUpdated } from '@/lib/git-dates';
 
 export const metadata: Metadata = {
@@ -19,22 +26,21 @@ export default function ContributionsPage() {
           Where I&apos;ve contributed
         </h1>
         <p className="mt-2 text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
-          Work experience, organizations, and honors. Small ways I refuse to sit still and try to
-          leave things a little brighter.
+          {pageIntro.contributions}
         </p>
       </header>
 
       <figure className="mb-11 rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-6 py-7 sm:px-8 sm:py-8">
         <blockquote className="font-script text-[25px] leading-[1.48] text-[var(--text-heading)] sm:text-[29px]">
           <p className="text-pretty">
-            &ldquo;Do not go gentle into that good night.
-            <br className="hidden sm:inline" /> Rage, rage against the dying of the light.&rdquo;
+            &ldquo;{contributionsQuote.lines[0]}
+            <br className="hidden sm:inline" /> {contributionsQuote.lines[1]}&rdquo;
           </p>
         </blockquote>
 
         <figcaption className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-body text-[11.5px] text-[var(--text-nav)]">
-          <span>Dylan Thomas</span>
-          <span className="text-[var(--text-nav)]/70">Do Not Go Gentle into That Good Night</span>
+          <span>{contributionsQuote.author}</span>
+          <span className="text-[var(--text-nav)]/70">{contributionsQuote.source}</span>
         </figcaption>
       </figure>
 

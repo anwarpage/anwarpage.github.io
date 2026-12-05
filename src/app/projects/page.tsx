@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { BackBar } from '@/components/back-bar';
 import { ProjectCard } from '@/components/project-card';
-import { profile } from '@/content/site';
+import { pageIntro, profile } from '@/content/site';
 import { getLastUpdated } from '@/lib/git-dates';
 import { getPublishedProjects } from '@/lib/projects';
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const GALLERY_IMAGE_SIZES =
   '(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) calc(50vw - 40px), (max-width: 1280px) calc(33.33vw - 38px), 348px';
 
-export default function WorkPage() {
+export default function ProjectsPage() {
   const projects = getPublishedProjects();
   const updated = getLastUpdated(['src/content/projects']);
 
@@ -26,7 +26,7 @@ export default function WorkPage() {
           What I&apos;ve built
         </h1>
         <p className="mt-2 max-w-xl text-[15px] leading-[1.68] text-[var(--text-secondary)] sm:text-[15.5px] sm:leading-[1.7]">
-          Applications, computer vision models, civic portals, and experiments I have built.
+          {pageIntro.projects}
         </p>
       </header>
 
