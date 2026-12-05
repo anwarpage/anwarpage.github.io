@@ -9,7 +9,6 @@ const RESERVED_SLUGS = new Set([
   'writing',
   'beliefs',
   'contributions',
-  'contact',
   'sitemap.xml',
   'robots.txt'
 ]);

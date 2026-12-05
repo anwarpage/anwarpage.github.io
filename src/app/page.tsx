@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CopyEmailButton } from '@/components/copy-email-button';
 import { SocialIcon } from '@/components/social-icon';
 import { ThemeSwitch } from '@/components/theme-switch';
 import { WorkShowcase, type ShowcaseProject } from '@/components/work-showcase';
@@ -90,9 +91,9 @@ export default function HomePage() {
           style={{ ['--enter-delay' as string]: '70ms' }}
         >
           <p className="text-pretty">
-            I&apos;m a final-year Information Technology student at UIN Antasari Banjarmasin. I help
-            teams and organizations build practical AI solutions, automate repetitive work, and ship
-            reliable software.
+            I&apos;m a final-year Information Technology student at Antasari State Islamic
+            University Banjarmasin. I help teams and organizations build practical AI solutions,
+            automate repetitive work, and ship reliable software.
           </p>
 
           <p className="text-pretty">
@@ -115,9 +116,7 @@ export default function HomePage() {
               Explore
             </p>
             <ul className="dir-list grid grid-cols-2 gap-2 sm:block sm:space-y-0.5">
-              {contentNavLinks
-                .filter((item) => item.slug !== 'contact')
-                .map((item) => (
+              {contentNavLinks.map((item) => (
                   <li
                     key={item.slug}
                     className={item.slug === 'contributions' ? 'col-span-2 sm:col-span-1' : undefined}
@@ -144,12 +143,7 @@ export default function HomePage() {
             </p>
 
             <div className="flex flex-wrap items-center justify-between gap-2.5 sm:block">
-              <a
-                href={`mailto:${profile.email}`}
-                className="tactile-btn inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-4 font-body text-[13.5px] font-medium text-[var(--accent-fg)] no-underline sm:h-auto sm:py-1.5 sm:text-[13px]"
-              >
-                Send an email
-              </a>
+              <CopyEmailButton email={profile.email} />
 
               <ul className="dir-list inline-flex h-10 items-center rounded-full border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-1 sm:mt-3.5 sm:grid sm:h-auto sm:grid-cols-2 sm:gap-x-4 sm:gap-y-0.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0">
                 {socialLinks.map((link) => (

@@ -11,7 +11,7 @@ githubUrl: GitHub (Backend) | https://github.com/hennykartika/sumify-ai, GitHub 
 techStack: Kotlin, Jetpack Compose, Retrofit & OkHttp, DataStore, Python, FastAPI, faster-whisper, DeepSeek LLM, Celery & Redis, PostgreSQL, SQLAlchemy & Alembic, MinIO, Playwright
 ---
 
-Sumify AI is an end-to-end meeting summarizer built as two decoupled repositories: a **Kotlin / Jetpack Compose** Android client for recording, uploading, and tracking meetings, and a **FastAPI** backend that transcribes audio locally with **faster-whisper**, summarizes the transcript with the **DeepSeek** LLM, and renders the result into a branded A4 PDF report. It was developed collaboratively by Information Technology students from UIN Antasari Banjarmasin and Universitas Lambung Mangkurat.
+Sumify AI is an end-to-end meeting summarizer built as two decoupled repositories: a **Kotlin / Jetpack Compose** Android client for recording, uploading, and tracking meetings, and a **FastAPI** backend that transcribes audio locally with **faster-whisper**, summarizes the transcript with the **DeepSeek** LLM, and renders the result into a branded A4 PDF report. It was developed collaboratively by Information Technology students from Antasari State Islamic University Banjarmasin and Universitas Lambung Mangkurat.
 
 https://youtube.com/shorts/O9PHaKJbLDA
 

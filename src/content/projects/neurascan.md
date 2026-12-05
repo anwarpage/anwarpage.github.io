@@ -11,7 +11,7 @@ githubUrl: https://github.com/AndriRahmadani12/brain-tumor-web-app
 techStack: Python, PyTorch, Mask R-CNN, Ultralytics YOLO, OpenCV, NumPy, FastAPI, HTML/CSS/JavaScript
 ---
 
-NeuraScan is a web-based brain MRI analysis system developed in a cross-university collaboration between Information Technology students from UIN Antasari Banjarmasin and Universitas Lambung Mangkurat. It combines deep learning instance segmentation with a FastAPI inference service and a split-screen web interface to classify, localize, and highlight brain tumor regions across four diagnostic categories: **Glioma**, **Meningioma**, **Pituitary**, and **No Tumor**.
+NeuraScan is a web-based brain MRI analysis system developed in a cross-university collaboration between Information Technology students from Antasari State Islamic University Banjarmasin and Universitas Lambung Mangkurat. It combines deep learning instance segmentation with a FastAPI inference service and a split-screen web interface to classify, localize, and highlight brain tumor regions across four diagnostic categories: **Glioma**, **Meningioma**, **Pituitary**, and **No Tumor**.
 
 https://youtu.be/7-NVucEu0XY
 

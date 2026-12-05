@@ -10,8 +10,7 @@ export const contentNavLinks = [
   { slug: 'work', label: "What I've built" },
   { slug: 'contributions', label: "Where I've contributed" },
   { slug: 'beliefs', label: 'What I believe' },
-  { slug: 'writing', label: "What I've written" },
-  { slug: 'contact', label: 'How to reach me' }
+  { slug: 'writing', label: "What I've written" }
 ] as const;
 
 export const bioCopy = {
@@ -82,7 +81,7 @@ export const education = [
   {
     period: 'Sep 2023 to Present',
     degree: 'B.Sc. in Information Technology (S.Kom)',
-    school: 'Universitas Islam Negeri Antasari Banjarmasin',
+    school: 'Antasari State Islamic University Banjarmasin',
     meta: 'GPA 3.90 / 4.00',
     notes:
       'Focus on machine learning, natural language processing for low-resource regional languages, database systems, and software engineering.'
