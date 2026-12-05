@@ -28,12 +28,21 @@ const PROJECT_SCHEMA = {
   image: 'string',
   liveUrl: 'string',
   githubUrl: 'list',
+  team: 'team',
+  institution: 'semicolon-list',
+  techStack: 'list',
+  tags: 'list',
   draft: 'boolean'
 } as const satisfies Record<string, FrontmatterFieldType>;
 
 export type ProjectGithubLink = {
   url: string;
   label: string | null;
+};
+
+export type ProjectMember = {
+  name: string;
+  githubUrl: string | null;
 };
 
 export type ProjectSummary = {
@@ -47,6 +56,10 @@ export type ProjectSummary = {
   imageUrl: string | null;
   liveUrl: string | null;
   githubLinks: ProjectGithubLink[];
+  team: ProjectMember[];
+  institutions: string[];
+  techStack: string[];
+  tags: string[];
   description: string;
   draft: boolean;
 };
@@ -75,6 +88,16 @@ function asGithubLinks(value: CoercedFrontmatter[keyof CoercedFrontmatter]): Pro
   });
 }
 
+function asTeam(value: CoercedFrontmatter[keyof CoercedFrontmatter]): ProjectMember[] {
+  return asList(value).flatMap((entry) => {
+    const pipeIndex = entry.indexOf('|');
+    const name = (pipeIndex >= 0 ? entry.slice(0, pipeIndex) : entry).trim();
+    if (!name) return [];
+    const githubUrl = pipeIndex >= 0 ? sanitizeSafeUrl(entry.slice(pipeIndex + 1)) : null;
+    return [{ name, githubUrl }];
+  });
+}
+
 const getAllProjects = loadContent((): StoredProject[] =>
   readContentFiles('projects')
     .map((file) => {
@@ -84,7 +107,7 @@ const getAllProjects = loadContent((): StoredProject[] =>
       const description =
         asString(fm.description) ||
         extractDescription(file.body, 'Project notes and implementation details.');
-      const category = asString(fm.category) || 'Software';
+      const category = asString(fm.category) || 'Systems';
 
       return {
         slug: file.slug,
@@ -97,6 +120,10 @@ const getAllProjects = loadContent((): StoredProject[] =>
         imageUrl: sanitizeSafeUrl(fm.image),
         liveUrl: sanitizeSafeUrl(fm.liveUrl),
         githubLinks: asGithubLinks(fm.githubUrl),
+        team: asTeam(fm.team),
+        institutions: asList(fm.institution),
+        techStack: asList(fm.techStack),
+        tags: asList(fm.tags),
         description,
         draft: fm.draft === true,
         body: file.body

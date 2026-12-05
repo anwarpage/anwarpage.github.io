@@ -3,6 +3,8 @@ import test from 'node:test';
 import {
   coerceFrontmatter,
   parseFrontmatter,
+  parseSemicolonList,
+  parseTeamList,
   sanitizeSafeUrl,
   splitRespectingQuotes,
   stripQuotes
@@ -33,13 +35,56 @@ test('parseFrontmatter strips matching quotes only and preserves body', () => {
   assert.equal(coerced.draft, false);
 });
 
-test('splitRespectingQuotes handles quoted commas and semicolons', () => {
+test('splitRespectingQuotes handles quoted commas, parentheses, and semicolons', () => {
   assert.deepEqual(splitRespectingQuotes('Python, "Next.js, React", SQL'), [
     'Python',
     'Next.js, React',
     'SQL'
   ]);
   assert.deepEqual(splitRespectingQuotes('A, B; C'), ['A, B', 'C']);
+  assert.deepEqual(
+    splitRespectingQuotes(
+      "Flutter, Supabase (Postgres, Auth, RLS), Qur'an API (quran.gading.dev, alquran.cloud), Vercel"
+    ),
+    [
+      'Flutter',
+      'Supabase (Postgres, Auth, RLS)',
+      "Qur'an API (quran.gading.dev, alquran.cloud)",
+      'Vercel'
+    ]
+  );
+});
+
+test('parseTeamList merges academic titles while preserving optional profile URLs', () => {
+  const hafalqTeam = parseTeamList(
+    'Wifda Muna Fatihia, M.Tr.Kom., M. Kaspul Anwar | https://github.com/anwarpage, Muhammad Lutfan | https://github.com/MLutfan'
+  );
+  assert.deepEqual(hafalqTeam, [
+    'Wifda Muna Fatihia, M.Tr.Kom.',
+    'M. Kaspul Anwar | https://github.com/anwarpage',
+    'Muhammad Lutfan | https://github.com/MLutfan'
+  ]);
+
+  const sikoplingTeam = parseTeamList(
+    'Adhi Maulana, SP, MT., M. Kaspul Anwar | https://github.com/anwarpage'
+  );
+  assert.deepEqual(sikoplingTeam, [
+    'Adhi Maulana, SP, MT.',
+    'M. Kaspul Anwar | https://github.com/anwarpage'
+  ]);
+});
+
+test('parseSemicolonList keeps commas inside a single institution and splits on semicolons', () => {
+  assert.deepEqual(
+    parseSemicolonList(
+      'Fakultas Dakwah dan Ilmu Komunikasi, Antasari State Islamic University Banjarmasin'
+    ),
+    ['Fakultas Dakwah dan Ilmu Komunikasi, Antasari State Islamic University Banjarmasin']
+  );
+  assert.deepEqual(parseSemicolonList('UIN Antasari; Universitas Lambung Mangkurat; -'), [
+    'UIN Antasari',
+    'Universitas Lambung Mangkurat'
+  ]);
 });
 
 test('sanitizeSafeUrl allows http(s) and relative paths, blocks javascript and protocol-relative', () => {

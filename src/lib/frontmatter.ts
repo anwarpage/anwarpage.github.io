@@ -13,25 +13,115 @@ export function stripQuotes(value: string) {
   return value;
 }
 
+const KNOWN_TITLE_ACRONYMS = new Set([
+  'sp',
+  'mt',
+  'st',
+  'se',
+  'mm',
+  'mp',
+  'sh',
+  'mh',
+  'ssi',
+  'msi',
+  'spd',
+  'mpd',
+  'sked',
+  'skom',
+  'mkom',
+  'phd',
+  'bsc',
+  'msc',
+  'ba',
+  'ma',
+  'beng',
+  'meng',
+  'mba',
+  'md',
+  'dds',
+  'llm',
+  'llb',
+  'cfa',
+  'cpa',
+  'pmp',
+  'ipm',
+  'ipu',
+  'aer',
+  'dr',
+  'ir',
+  'prof',
+  'strkom',
+  'strt',
+  'mtrkom',
+  'mtrt',
+  'sfarm',
+  'mfarm',
+  'apt'
+]);
+
+function isSingleAcademicTitle(rawToken: string): boolean {
+  const token = rawToken.trim();
+  if (!token) return false;
+
+  const normalized = token.replace(/[\s.]/g, '').toLowerCase();
+  if (KNOWN_TITLE_ACRONYMS.has(normalized)) return true;
+
+  if (/^(s|m|d|b|dr|prof|ir|sp|str|mtr)[a-z]{1,6}$/i.test(normalized)) {
+    if (token.includes('.')) return true;
+    if (/^[A-Z]{2,6}$/.test(token)) return true;
+  }
+
+  return false;
+}
+
+export function isAcademicTitle(rawToken: string): boolean {
+  const token = rawToken.trim();
+  if (!token) return false;
+
+  if (token.includes(' ')) {
+    const subTokens = token.split(/\s+/).filter(Boolean);
+    if (subTokens.length > 1 && subTokens.every(isSingleAcademicTitle)) {
+      return true;
+    }
+  }
+
+  return isSingleAcademicTitle(token);
+}
+
 export function splitRespectingQuotes(input: string): string[] {
   const trimmed = input.trim().replace(/^\[(.*)]$/, '$1');
 
   let inQuotes = false;
   let quoteChar = '';
+  let parenDepth = 0;
   let hasSemicolonOutsideQuotes = false;
+  let tokenHasNonSpace = false;
 
   for (let i = 0; i < trimmed.length; i++) {
     const ch = trimmed[i];
     if ((ch === '"' || ch === "'") && (i === 0 || trimmed[i - 1] !== '\\')) {
-      if (!inQuotes) {
+      if (!inQuotes && !tokenHasNonSpace) {
         inQuotes = true;
         quoteChar = ch;
-      } else if (quoteChar === ch) {
+        tokenHasNonSpace = true;
+      } else if (inQuotes && quoteChar === ch) {
         inQuotes = false;
+      } else {
+        tokenHasNonSpace = true;
       }
-    } else if (ch === ';' && !inQuotes) {
+    } else if (!inQuotes && ch === '(') {
+      parenDepth++;
+      tokenHasNonSpace = true;
+    } else if (!inQuotes && ch === ')' && parenDepth > 0) {
+      parenDepth--;
+      tokenHasNonSpace = true;
+    } else if (ch === ';' && !inQuotes && parenDepth === 0) {
       hasSemicolonOutsideQuotes = true;
       break;
+    } else if (ch === ',' && !inQuotes && parenDepth === 0) {
+      tokenHasNonSpace = false;
+    } else if (!/\s/.test(ch)) {
+      tokenHasNonSpace = true;
     }
   }
 
@@ -40,18 +130,25 @@ export function splitRespectingQuotes(input: string): string[] {
   let current = '';
   inQuotes = false;
   quoteChar = '';
+  parenDepth = 0;
 
   for (let i = 0; i < trimmed.length; i++) {
     const ch = trimmed[i];
     if ((ch === '"' || ch === "'") && (i === 0 || trimmed[i - 1] !== '\\')) {
-      if (!inQuotes) {
+      if (!inQuotes && current.trim().length === 0) {
         inQuotes = true;
         quoteChar = ch;
-      } else if (quoteChar === ch) {
+      } else if (inQuotes && quoteChar === ch) {
         inQuotes = false;
       }
       current += ch;
-    } else if (ch === delimiter && !inQuotes) {
+    } else if (!inQuotes && ch === '(') {
+      parenDepth++;
+      current += ch;
+    } else if (!inQuotes && ch === ')' && parenDepth > 0) {
+      parenDepth--;
+      current += ch;
+    } else if (ch === delimiter && !inQuotes && parenDepth === 0) {
       const item = stripQuotes(current.trim());
       if (item) tokens.push(item);
       current = '';
@@ -77,6 +174,43 @@ export function parseCommaSeparatedList(value: string) {
   });
 }
 
+export function parseTeamList(value: string): string[] {
+  const rawTokens = splitRespectingQuotes(value);
+  const merged: string[] = [];
+
+  for (const token of rawTokens) {
+    if (merged.length > 0 && isAcademicTitle(token.split('|')[0])) {
+      merged[merged.length - 1] += `, ${token}`;
+    } else {
+      merged.push(token);
+    }
+  }
+
+  const seen = new Set<string>();
+  return merged.filter((item) => {
+    const key = item.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+export function parseSemicolonList(value: string): string[] {
+  const trimmed = value.trim().replace(/^\[(.*)]$/, '$1');
+  const seen = new Set<string>();
+
+  return trimmed
+    .split(';')
+    .map((item) => stripQuotes(item.trim()))
+    .filter((item) => {
+      if (!item || item === '-') return false;
+      const key = item.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
 export function parseFrontmatter(rawMarkdown: string): ParsedFrontmatter {
   const markdown = rawMarkdown.replace(/^\uFEFF/, '');
   const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -99,7 +233,7 @@ export function parseFrontmatter(rawMarkdown: string): ParsedFrontmatter {
   return { attributes, content: markdown.slice(match[0].length) };
 }
 
-export type FrontmatterFieldType = 'string' | 'list' | 'boolean';
+export type FrontmatterFieldType = 'string' | 'list' | 'semicolon-list' | 'team' | 'boolean';
 export type CoercedFrontmatter = Record<string, string | string[] | boolean | undefined>;
 
 export function asString(value: CoercedFrontmatter[keyof CoercedFrontmatter]): string {
@@ -122,6 +256,10 @@ export function coerceFrontmatter(
 
     if (type === 'list') {
       result[key] = parseCommaSeparatedList(value);
+    } else if (type === 'semicolon-list') {
+      result[key] = parseSemicolonList(value);
+    } else if (type === 'team') {
+      result[key] = parseTeamList(value);
     } else if (type === 'boolean') {
       result[key] = !['false', '0', 'no'].includes(value.toLowerCase());
     } else {
