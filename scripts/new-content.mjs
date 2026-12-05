@@ -42,7 +42,7 @@ title: ${rawTitle}
 shortTitle: ${rawTitle}
 description: One-sentence summary of what this project solves and how it works.
 date: ${today}
-category: Software Engineering
+category: Web
 image: /projects/${slug}/cover.avif
 githubUrl: https://github.com/anwarpage/${slug}
 draft: true

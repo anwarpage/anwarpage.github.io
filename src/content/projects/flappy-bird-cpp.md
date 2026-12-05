@@ -2,7 +2,7 @@
 title: Flappy Bird - C++ Console Edition
 description: A discrete 2D coordinate simulation and real-time state loop built in C++ using Win32 console buffer manipulation and non-blocking I/O.
 date: 2024-03-30
-category: Software Engineering
+category: Systems
 tags: C++, Algorithm & Logic, Coordinate Simulation, Windows API, State Loop
 projectType: Personal
 image: /projects/flappy-bird-cpp/cover.avif

@@ -3,7 +3,7 @@ title: SILIRA - Faculty Aspiration & Response Portal
 shortTitle: Silira
 description: A student aspiration and complaint portal for DPM Fakultas Dakwah dan Ilmu Komunikasi, featuring no-login ticket tracking, three-tier privacy controls, and a response dashboard for student council administrators.
 date: 2024-11-09
-category: Website
+category: Web
 tags: Civic Tech, Public Service, Student Government, Laravel, Full-Stack
 projectType: Personal
 team: M. Kaspul Anwar | https://github.com/anwarpage

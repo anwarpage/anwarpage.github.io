@@ -4,7 +4,7 @@ shortTitle: Sikopling
 description: A SvelteKit and Supabase public service portal where citizens track environmental approval applications and agency officers manage the queue through a role-protected admin console.
 date: 2026-04-01
 projectType: Freelance
-category: Website
+category: Web
 tags: Civic Tech, Public Service, Environmental Approval, Full-Stack
 image: /projects/sikopling/cover.avif
 liveUrl: https://sikopling.vercel.app/

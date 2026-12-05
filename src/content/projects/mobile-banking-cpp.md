@@ -2,7 +2,7 @@
 title: Mobile Banking CLI - Transaction & Search Algorithm in C++
 description: A command-line banking simulation in C++ implementing sequential credential lookup, in-memory balance transitions, and struct-based transaction history.
 date: 2024-06-19
-category: Software Engineering
+category: Systems
 tags: C++, Sequential Search, Data Structures, Algorithm & Logic, CLI Simulation
 projectType: Personal
 image: /projects/mobile-banking-cpp/cover.avif
