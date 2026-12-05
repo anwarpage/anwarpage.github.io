@@ -85,6 +85,33 @@ html.dark {
   color-scheme: dark;
 }
 
+/* Instant theme swap: freeze page transitions while letting the pill knob glide cleanly */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+.theme-switch-knob {
+  transition:
+    translate 180ms var(--ease-ui),
+    transform 180ms var(--ease-ui);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching .theme-switch-knob {
+    transition:
+      translate 180ms var(--ease-ui),
+      transform 180ms var(--ease-ui) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch-knob {
+    transition: none !important;
+  }
+}
+
 body {
   background-color: var(--bg);
   color: var(--text-copy);
