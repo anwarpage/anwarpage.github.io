@@ -1,80 +1,52 @@
 ---
-title: Flappy Bird - C++ Console Edition
-description: A discrete 2D coordinate simulation and real-time state loop built in C++ using Win32 console buffer manipulation and non-blocking I/O.
+title: Flappy Bird C++
+description: A playable Flappy Bird arcade game built from scratch in C++ inside a plain Windows terminal without a game engine.
 date: 2024-03-30
 category: Systems
-tags: C++, Algorithm & Logic, Coordinate Simulation, Windows API, State Loop
+tags: C++, Systems Foundations, Game Loop, Console UI, Algorithms
 image: /projects/flappy-bird-cpp/cover.avif
 githubUrl: https://github.com/mkaspulanwar/Flappy-Bird-Basic-Version-Built-with-Cpp
 team: M. Kaspul Anwar | https://github.com/anwarpage
-techStack: C++, Windows API (windows.h), conio.h, C Standard Library (stdlib.h)
+techStack: C++, Windows Console API (windows.h), Non Blocking I/O (conio.h), C Standard Library
 ---
 
-Flappy Bird (C++ Console Edition) is a lightweight 2D arcade clone built to run directly inside the Windows command prompt without external graphics libraries or game engines. Written as a single-file C++ program, it implements a complete real-time game loop handling keyboard polling, gravity, procedural pipe generation, collision checks, and live score updates within a fixed `118×29` character grid.
+Flappy Bird C++ is a playable arcade game that runs directly inside the Windows Command Prompt using only text characters, built as a solo foundational programming project with no external graphics libraries or game engines. Everything from the scrolling pipes and ASCII bird to the live score sidebar runs from a single 323 line C++ source file.
 
-## Problem to Solve
+I built this early project to understand how real time interactive software works beneath modern frameworks: reading keyboard input without freezing the screen, moving objects smoothly across a fixed grid, and checking collisions reliably every tenth of a second.
 
-Standard console I/O in C++ (`std::cin` and `std::cout`) is designed for sequential text prompts rather than interactive real-time loops. Building a playable action game inside a raw terminal requires solving three practical constraints:
+## The Engineering Challenge
 
-- **Blocking Input**: Standard input functions pause execution until the user presses Enter, which freezes gravity and obstacle movement.
-- **Screen Flicker**: Clearing the entire console with `system("cls")` on every frame causes visible tearing and slow redraws.
-- **Coordinate State & Collision**: Moving sprites, randomized pipe gaps, and hit detection have to be calculated manually against discrete character-cell coordinates.
+A standard C++ console program is built for turn based text prompts, not live action games. Making a responsive arcade loop inside a raw terminal required solving three core mechanics by hand:
 
-## Solution Approach
+- **Live input without pausing**: Standard console input waits until the player hits Enter, which would freeze gravity and stop incoming obstacles.
+- **Smooth updates without flicker**: Clearing the whole screen every frame causes distracting flashing across the terminal.
+- **Grid based movement and collisions**: Pipe openings, scrolling speed, and hit detection all had to be tracked manually on a fixed `118 × 29` character grid.
 
-The game is structured around a deterministic `while(1)` loop paced at `100ms` per tick (`~10 FPS`), combining standard C/C++ headers with the native Windows Console API:
+## How It Works
 
-- **Non-Blocking Input (`<conio.h>`)**: Uses `kbhit()` and `getch()` to poll keyboard events asynchronously on each tick. Pressing `Spacebar` (`ASCII 32`) applies an upward offset (`birdpos -= 3`), while `Esc` (`ASCII 27`) exits to the main menu; if no key is pressed, gravity (`birdpos += 1`) continues uninterrupted.
-- **Targeted Cursor Redraws (`<windows.h>`)**: Wraps `SetConsoleCursorPosition` and `GetStdHandle(STD_OUTPUT_HANDLE)` in a `gotoxy(x, y)` helper. Instead of wiping the full terminal every tick, each frame overwrites only the previous bird (`3×9` ASCII matrix) and pipe coordinates with blank spaces (`erasebird()`, `erasepipe()`) before drawing their updated positions.
-- **Two-Slot Pipe Recycling (`<stdlib.h>`)**: Rather than allocating new obstacle objects continuously, two active pipe slots (`pipepos`, `gappos`, `pipestat`) are recycled across the `98`-column playfield. When Pipe `0` reaches column `67`, Pipe `1` spawns with a randomized 7-row vertical opening (`3 + rand() % 14`); once Pipe `0` passes column `95`, its state is replaced by Pipe `1` and the score increments.
-- **Interval Collision Detection**: Once an approaching pipe reaches the bird's horizontal zone (`pipepos[0] >= 80`), `collapse()` verifies whether `birdpos` falls outside the safe vertical opening `[gappos[0], gappos[0] + 7]` or touches the bottom border (`birdpos > 28`).
+The game runs a continuous loop paced at 100 milliseconds per frame inside a bordered text arena:
+
+1. **Launch from the ASCII menu**: Players choose `Quick Play`, `Instructions`, or `Quit`, then press any key to enter the arena with a live score and control sidebar.
+2. **Tap Spacebar against gravity**: Each tick checks for a keypress without pausing execution, lifting the bird three rows on Spacebar or pulling it down one row under gravity.
+3. **Clear recycled pipes**: Two obstacle columns scroll toward the bird with randomized seven row openings, erasing and redrawing only the moving characters until a collision opens the game over screen.
 
 ![Runtime Game Loop & Console Buffer Pipeline](/projects/flappy-bird-cpp/pipeline-workflow.svg)
 
-### Core Loop & Cursor Positioning
+## Foundations Practiced & Engineering Value
 
-Below are the core cursor-positioning, collision, and pipe-handoff routines from `project game flappy bird.cpp`:
+As a solo systems foundation project rather than a commercial product, its value lies in practicing core runtime concepts without framework abstractions:
 
-```cpp
-// Move the Win32 console cursor directly to (x, y) to avoid full-screen clears
-void gotoxy(int x, int y) {
-	coord.X = x;
-	coord.Y = y;
-	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord);
-}
+| Area | Verified Implementation | Engineering Skill Demonstrated |
+| --- | --- | --- |
+| **Non blocking input loop** | `kbhit()` and `getch()` polling inside a `while(1)` loop paced by `Sleep(100)` (~10 FPS) | Keeps simulation state advancing continuously while handling asynchronous keypresses |
+| **Targeted screen redraws** | Win32 `SetConsoleCursorPosition` (`gotoxy`) erases only the `3 × 9` bird and active pipe columns | Avoids full console clears on every tick to keep motion readable |
+| **Constant memory obstacles** | Two slot pipe recycling (`pipepos`, `gappos`, `pipestat`) across a 98 column playfield | Runs indefinitely with fixed arrays instead of allocating new objects per obstacle |
+| **Deterministic hit checks** | Interval check (`collapse()`) against the 7 row gap `[gappos, gappos + 7]` and floor boundary | Converts visual overlap into simple integer coordinate bounds |
 
-// Check vertical bounds when the leading pipe reaches the bird's X-zone
-int collapse() {
-	if (pipepos[0] >= 80) {
-		if (birdpos < gappos[0] || birdpos > gappos[0] + holesize) {
-			return 1;
-		}
-	}
-	return 0;
-}
+## Technical Highlights & Trade Offs
 
-// Spawn the second pipe mid-screen and recycle slot 0 once it exits left
-if (pipepos[0] >= 67 && pipepos[0] < 69) {
-	pipestat[1] = 1;
-	pipepos[1] = 4;
-	genpipe(1); // gappos[1] = 3 + rand() % 14
-}
-if (pipepos[0] > 95) {
-	score++;
-	updatescore();
-	pipestat[1] = 0;
-	pipepos[0] = pipepos[1];
-	gappos[0] = gappos[1];
-}
-```
+Full source code is linked above (`project game flappy bird.cpp`, 323 lines). Key implementation details and honest limitations include:
 
-| Header / API            | Role in Project                                                                 |
-| ----------------------- | ------------------------------------------------------------------------------- |
-| `<iostream>`            | Renders ASCII borders, menu screens, bird matrix, and HUD text via `std::cout`. |
-| `<windows.h>`           | Controls cursor coordinates (`SetConsoleCursorPosition`) and frame pacing (`Sleep(100)`). |
-| `<conio.h>`             | Provides non-blocking key detection (`kbhit()`, `getch()`, `getche()`).         |
-| `<stdlib.h>`            | Generates randomized pipe gap heights (`rand()`) and console state commands.    |
-
-## Impact
-
-Delivered a playable, dependency-free console game in ~320 lines of C++ that puts fundamental programming concepts into practice, translating raw terminal buffer coordinates, non-blocking I/O polling, state recycling, and bounding-box checks into a responsive interactive loop.
+- **Single file Win32 architecture**: Uses `<windows.h>` for cursor placement and frame timing, `<conio.h>` for non blocking key reads (`Spacebar` = ASCII 32, `Esc` = ASCII 27), and `<stdlib.h>` for pipe gap placement (`3 + rand() % 14`) and screen color themes.
+- **Pipe handoff and scoring**: When pipe slot `0` reaches column `67`, slot `1` spawns at column `4`; once slot `0` clears column `95`, the score increments and slot `1` shifts into slot `0`.
+- **Known trade offs**: Frame pacing relies on a fixed `Sleep(100)` rather than delta time, and `rand()` is not seeded with `srand()`, so pipe gap sequences repeat across fresh runs. Collision detection checks the bird's top coordinate (`birdpos`) instead of its full 3 row height, leaving slight leniency on the lower edge, and `<windows.h>` plus `system("cls")` ties the binary to Windows consoles.

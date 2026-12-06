@@ -1,108 +1,59 @@
 ---
-title: SIKOPLING - Saluran Interaktif Persetujuan Lingkungan
-shortTitle: Sikopling
-description: A SvelteKit and Supabase public service portal where citizens track environmental approval applications and agency officers manage the queue through a role-protected admin console.
+title: SIKOPLING
+description: A public portal where applicants check environmental permit status online and officers manage queues in one place.
 date: 2026-04-01
 category: Web
-tags: Civic Tech, Public Service, Environmental Approval, Full-Stack
+tags: Civic Tech, Public Service, Data Governance, Full Stack
 image: /projects/sikopling/cover.avif
 liveUrl: https://sikopling.vercel.app/
 githubUrl: https://github.com/anwarpage/sikopling
 team: Adhi Maulana, SP, MT., M. Kaspul Anwar | https://github.com/anwarpage, Akhmad Hafidz Ardianto | https://github.com/Hzkun001
 institution: South Kalimantan Provincial Environmental Agency
-techStack: SvelteKit 2, Svelte 5, TypeScript, Tailwind CSS 4, Supabase (Postgres, Auth, RLS), GSAP & Lenis, Vitest & Playwright, Vercel
+techStack: PostgreSQL & Supabase (Auth, RLS), TypeScript, SvelteKit 2, Svelte 5, Tailwind CSS 4, Vitest & Playwright, GSAP & Lenis, Vercel
 ---
 
-SIKOPLING is the environmental approval consultation portal of the South Kalimantan Provincial Environmental Agency. Citizens and companies use it to follow where their AMDAL, UKL-UPL, DELH/DPLH, addendum, and technical approval (Pertek) applications stand, while agency officers update that same queue from a role-protected admin console. It is built with **SvelteKit 2 / Svelte 5** on top of **Supabase** and deployed on **Vercel**.
+SIKOPLING (Saluran Interaktif Persetujuan Lingkungan) is a web portal prototype built and trialed for the South Kalimantan Provincial Environmental Agency. It gives citizens and businesses a clear online view of where their environmental permit applications stand, while giving agency officers one protected workspace to update queues and publish official approval announcements. The prototype completed initial testing and currently awaits the agency's decision on full rollout.
 
-## Problem to Solve
+I built the portal end to end together with a fellow engineer, sharing ownership across the database schema, sanitized public tracking feeds, officer admin console, CSV import pipelines, and security hardening, while an agency advisor guided the regulatory workflows.
 
-Environmental approvals move through many review stages, and applicants usually had to call or visit the office to learn their status. Putting that queue online raised three practical problems:
+## The Operational Problem
 
-- **Transparency Without Leaking Internal Data**: The public needs to see their application's stage, but the monitoring tables also hold internal fields that must never reach a browser.
-- **Two Different Status Vocabularies**: AMDAL applications follow a longer FKA → Andal RKL-RPL flow, while UKL-UPL and DELH follow a shorter one. Officers' legacy labels such as `Masuk`, `Verifikasi`, or `Selesai` had to land on the correct public stage for each type.
-- **Trustworthy Admin Access**: Officers bulk-edit records and import spreadsheets, so every write must be limited to real, active admins and remain traceable afterwards.
+Environmental permits such as AMDAL, UKL UPL, DELH, and technical approvals pass through multiple review desks before final approval is issued. Without a public tracker, applicants regularly had to call or visit the agency office just to ask where their file was. On the internal side, officers worked with spreadsheets, juggled separate stage labels for AMDAL versus non AMDAL permits, and needed a safe way to share progress publicly without exposing internal notes or losing track of who edited a record.
 
-## Solution Approach
+## Value Proposition & How It Works
 
-The system is split into a public portal and an admin console that share the same three Supabase tables (`monitoring_perling`, `monitoring_pertek`, `monitoring_integrasi`):
+SIKOPLING connects agency staff and applicants through one shared database with strict privacy boundaries:
 
-- **Public Queue Pages (`/layanan/perling`, `/layanan/pertek`)**: Search, filters, sorting, pagination, mobile expandable rows, and client-side CSV export. Data is loaded on the server with a service-role client that selects only **8 public columns** (registration number, dates, agency, activity, document type, position, status). Each status is normalized per document type, so an AMDAL record always shows an AMDAL-flow stage.
-- **Role-Protected Admin Console (`/admin`)**: Two roles, `admin` for day-to-day queue work and `super_admin` for accounts and the audit log. It provides dashboard metrics (total, finished, in progress, returned), modal-based create and edit, single and bulk delete, server-side filtering and sorting, plus **CSV import and export** per service. The importer auto-detects `,` or `;` delimiters, handles quoted cells, validates every row (required registration number, `YYYY-MM-DD` dates, status allowed for that document type), and reports failures line by line instead of rejecting the whole file.
-- **Database-Enforced Security**: Row Level Security on every table, a `current_app_role()` function that trusts only server-controlled `app_metadata` **and** an active `admin_profiles` row, and a trigger that writes an `admin_audit_logs` entry (actor, action, changed fields, before and after data) for every admin insert, update, or delete. Browsers cannot insert audit rows themselves.
-- **Verified Sessions in SSR Hooks**: `hooks.server.ts` re-verifies the user with `auth.getUser()` instead of trusting cookie payloads, refreshes stale sessions once, and adds long-lived cache headers to static assets.
-- **Public Experience**: A landing page with hero video, GSAP and Lenis motion, a service showcase, FAQ, a WhatsApp chatbot widget, and a **Universal Search** (`Ctrl/Cmd + K`) that highlights matches on public pages and is blocked on `/admin`.
+1. **Officers update records or upload spreadsheets**: Staff sign in to the admin console to add, edit, bulk delete, or import permit queues via CSV, with row by row checks catching missing registration numbers, invalid dates, or mismatched permit stages.
+2. **Database rules enforce privacy and accountability**: Every write is verified by database level access policies and recorded automatically in an audit trail, while public reads strip out internal fields and expose only safe summary columns.
+3. **Applicants check progress anytime**: Citizens and companies search, filter, sort, or export live queues and decree announcements across three service tracks without calling the office, with legacy internal labels automatically mapped to the right stage.
 
-![SIKOPLING Admin-to-Public Data Flow](/projects/sikopling/data-flow.svg)
+![SIKOPLING Admin to Public Data Flow](/projects/sikopling/data-flow.svg)
 
-### Sanitized Public Queue
+## Operational Capabilities & Public Service Impact
 
-Below is the server-side query from `src/lib/server/public-queue.ts` that feeds the public queue. Only whitelisted columns are selected, and statuses are mapped per document type:
+Because SIKOPLING is a trialed prototype rather than a live deployed mandate, the table below separates verified system capabilities from their operational value:
 
-```typescript
-const { data, error } = await supabase
-	.from(tableName as 'monitoring_perling')
-	.select(
-		`no_registrasi, tanggal_masuk, instansi, kegiatan, jenis_layanan:${jenisColumn}, posisi, status, tanggal_update`
-	)
-	.order('tanggal_update', { ascending: false, nullsFirst: false })
-	.limit(300)
+| Area | Verified Prototype Capability | What It Means for Agency Operations |
+| --- | --- | --- |
+| **Self service transparency** | Public search, filters, `Ctrl/Cmd + K` global search, CSV export, and live completion counters across 3 permit queues and 3 decree boards | Reduces repetitive status calls and counter visits by showing document stage and current desk position 24/7 |
+| **Faster officer updates** | Validated CSV import (auto detects `,` or `;` delimiters with line by line error reports), bulk deletes, and CSV export | Replaces slow manual one by one entry and prevents broken dates or invalid statuses from reaching public tables |
+| **Privacy by design** | Server side queries whitelist only 8 public columns for `perling` and `pertek` (7 for integration), keeping internal fields off the browser | Enables open public monitoring without exposing internal remarks or sensitive administrative data |
+| **Governance and auditability** | Two tier `admin` and `super_admin` roles via PostgreSQL RLS plus database triggers logging every change across all 7 tables | Gives leadership a tamper resistant record of who changed what and when, which client browsers cannot forge |
 
-return (data ?? []).map((row) => ({
-	registrationNo: row.no_registrasi ?? '-',
-	agency: row.instansi ?? '-',
-	activity: row.kegiatan ?? '-',
-	documentType: row.jenis_layanan ?? '-',
-	position: asQueuePosition(row.posisi),
-	progressStatus:
-		layanan === 'perling'
-			? mapPerlingStatus(row.status, row.jenis_layanan) // AMDAL vs non-AMDAL flow
-			: mapPertekStatus(row.status),
-	progressUpdatedDate: row.tanggal_update ?? row.tanggal_masuk
-}))
-```
+### Operational Value at Rollout
 
-### Admin Role From a Trusted Source
+If adopted into daily agency operations, the system targets two measurable operational KPIs:
 
-Below is the role check from `supabase/migrations/20260824090000_harden_admin_role_source.sql`. A role in user-editable metadata is ignored; the account must also have an active admin profile:
+- **Lower front desk inquiry volume**: Moving routine status checks to self service lookup reduces daily status calls and counter visits, letting officers focus on document review and technical hearings.
+- **Less weekly reporting overhead**: Normalizing AMDAL, UKL UPL, technical approval, and decree data into one audited schema cuts manual spreadsheet reconciliation hours while giving department heads reliable backlog visibility.
 
-```sql
-create or replace function public.current_app_role()
-returns text
-language sql
-stable
-security definer
-set search_path = public, auth
-as $$
-  select case
-    when exists (
-      select 1
-      from public.admin_profiles p
-      where p.id = auth.uid()
-        and p.is_active = true
-        and p.role = role_data.role
-    ) then role_data.role
-    else 'anonymous'
-  end
-  from (
-    select coalesce(
-      nullif(lower(trim(auth.jwt() -> 'app_metadata' ->> 'role')), ''),
-      nullif(lower(trim(auth.jwt() -> 'app_metadata' ->> 'user_role')), '')
-    ) as role
-  ) role_data;
-$$;
-```
+## Technical Highlights & Trade Offs
 
-### Public and Admin Surfaces
+Full source code and the live prototype are linked above. Key engineering decisions include:
 
-| Area                   | Routes                                             | Access                  | Key Capabilities                                         |
-| ---------------------- | -------------------------------------------------- | ----------------------- | -------------------------------------------------------- |
-| **Public queue**       | `/layanan/perling`, `/layanan/pertek`              | Anyone                  | Search, filter, sort, paginate, CSV export               |
-| **Announcements**      | `/pengumuman/perling`, `/pertek`, `/integrasi`     | Anyone                  | Published notices per service                            |
-| **Admin console**      | `/admin/dashboard`, `/admin/layanan/*`             | Active `admin` role     | Metrics, CRUD, bulk delete, status and position updates  |
-| **Bulk data**          | `/admin/api/[layanan]/import`, `/export`           | Active `admin` role     | Validated CSV import with per-row errors, CSV export     |
-| **Governance**         | `/admin/audit-log`, `/admin/akun`                  | `super_admin` only      | Trigger-written audit trail, admin account management    |
-
-## Impact
-
-Delivered a working public service portal for the provincial environmental agency: applicants can check their application stage online at any time, and officers maintain the queue from one console with bulk CSV tools instead of updating records one by one. Access control and audit logging are enforced in the database itself, so the public view stays limited to safe fields and every admin change remains traceable.
+- **Data schema and status normalization**: Designed six Supabase PostgreSQL tables (`monitoring_*` and `pengumuman_*` for `perling`, `pertek`, and `integrasi`) and server side mappers in `public-queue.ts` that normalize legacy officer labels into separate AMDAL (12 stage FKA and Andal RKL RPL) and non AMDAL tracks while feeding homepage counters via parallel `head: true` exact counts.
+- **Admin console and tolerant CSV ingestion**: Built officer CRUD pages, multi page bulk actions, server side filtering and sorting, and `/admin/api/[layanan]/import`, which parses quoted cells, detects `,` or `;` delimiters, validates ISO dates and allowed statuses, and reports failing rows individually instead of rejecting an entire upload.
+- **Database enforced security and SSR auth**: `hooks.server.ts` verifies users with `auth.getUser()` and a single token refresh fallback rather than trusting cookie payloads; PostgreSQL `current_app_role()` checks server controlled `app_metadata` plus an active `admin_profiles` row, and `write_admin_audit_log()` triggers capture before/after diffs while client inserts to `admin_audit_logs` are revoked.
+- **Automated testing**: Includes Vitest unit tests (`universal-search.test.ts`) and Playwright E2E tests (`home.e2e.ts`, `admin-table.e2e.ts`) covering responsive navigation, reduced motion behavior, and seeded Supabase admin table workflows.
+- **Known trade offs**: Public queue and announcement queries currently cap output at `.limit(300)` rows sorted by latest update, which fits active queues during trials but will need server side pagination once multi year archives grow; CSV imports also insert row by row rather than batch upserting, favoring clear per row error feedback over peak throughput on very large files.

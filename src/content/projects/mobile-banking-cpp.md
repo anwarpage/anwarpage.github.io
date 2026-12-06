@@ -1,69 +1,56 @@
 ---
-title: Mobile Banking CLI - Transaction & Search Algorithm in C++
-description: A command-line banking simulation in C++ implementing sequential credential lookup, in-memory balance transitions, and struct-based transaction history.
+title: Mobile Banking CLI
+description: A text based banking simulator built in C++ to practice login lookup, safe balance updates, and transaction history.
 date: 2024-06-19
 category: Systems
-tags: C++, Sequential Search, Data Structures, Algorithm & Logic, CLI Simulation
+tags: C++, Algorithms, Data Structures, CLI Simulation, Flowgorithm
 image: /projects/mobile-banking-cpp/cover.avif
 githubUrl: https://github.com/mkaspulanwar/Mobile-Banking-Algoritm-With-Cpp
 team: M. Kaspul Anwar | https://github.com/anwarpage
-techStack: C++, C++ Standard Library (iostream & string), Struct & 2D Array, Flowgorithm
+techStack: C++, C++ Standard Library (iostream, string), Struct & 2D Array, Flowgorithm
 ---
 
-Mobile Banking CLI is a command-line transaction simulation written in C++ to model core retail banking workflows (card-and-PIN authentication, balance inquiries, cash deposits, balance-checked withdrawals, and statement mutation logs) using fundamental in-memory data structures and control-flow algorithms without an external database.
+Mobile Banking CLI is a text based banking simulator built as a solo introductory C++ project to model everyday retail banking steps inside a terminal. Users sign in with a card number and access code, check their balance, make deposits or withdrawals, inspect account info, and view a chronological log of session transactions without relying on an external database.
+
+Before writing code, I mapped the complete control flow visually in Flowgorithm (`Mobile_Banking_Flowchart.fprg`) and translated it into a 193 line C++ program to practice organizing user state, enforcing rules like preventing overdrafts, and structuring nested session loops cleanly.
+
+## Demo Video
 
 https://youtu.be/-okEDTQCMsQ?si=LRvHrMOpqRUrJWM9
 
-## Problem to Solve
+## The Programming Exercise
 
-Model a complete multi-user banking session in a standalone C++ console program by organizing customer credentials, live account balances, and chronological transaction logs using core data structures (`2D arrays` and `structs`), while enforcing valid state transitions (such as preventing overdraft withdrawals) across nested login and transaction loops.
+Even a simple banking menu combines several core programming fundamentals that must stay consistent throughout a session:
 
-## Solution Approach
+- **Matching user credentials**: Finding the right customer record from multiple stored accounts without hardcoding a separate branch for each user.
+- **Protecting account balances**: Preventing withdrawals that exceed the current balance while keeping stored balances synchronized after every action.
+- **Tracking transaction history**: Recording each completed deposit or withdrawal in order so the user can review a statement at any time during the session.
 
-The control flow was first mapped in Flowgorithm (`.fprg`) and implemented in `mobile-banking.cpp` around two primary data structures and a nested `do-while` session loop:
+## How It Works
 
-- **2D Array Account Table (`string akses[4][4]`)**: Stores four pre-registered customer accounts in memory, where each row maps `[0] kode_akses`, `[1] nomor_kartu`, `[2] nama_pengguna`, and `[3] saldo`.
-- **Sequential Search Authentication**: During login, a linear scan (`for (int i = 0; i < 4; ++i)`) checks whether the submitted `nomor_kartu` and `kode_akses` match a row in `akses`. On match, `index_ditemukan = i` binds the active session to that customer's record.
-- **Numeric Parsing & Overdraft Validation (`<string>`)**: Since balances are stored as strings inside the 2D array, deposits (`Setoran`) and withdrawals (`Tarik Tunai`) convert values with `std::stoi()`, check `if (tarikan > saldo_sekarang)` to block insufficient-balance withdrawals, and serialize the updated balance back via `std::to_string()`.
-- **Append-Only Mutation Log (`struct Transaksi mutasi[100]`)**: Every completed deposit or withdrawal appends a typed `Transaksi` record (`jenis`, `tanggal`, `jumlah`) at `mutasi[jumlah_transaksi++]`, allowing the `Mutasi Rekening` menu to iterate and print the full session statement.
+The program organizes customer accounts in a 2D array and session statements in a structured array inside nested `do while` loops:
+
+1. **Authenticate via sequential search**: The user enters a card number and access code, and a linear scan checks all four pre registered account rows to bind the active session index.
+2. **Transact with balance validation**: Inside the account menu, users check balances, deposit cash, or withdraw funds with a guard check blocking withdrawals larger than the current balance.
+3. **Inspect live session history**: Every successful deposit or withdrawal appends a typed `Transaksi` entry (type, date, amount) that can be listed on demand from the `Mutasi Rekening` menu.
 
 ![Mobile Banking Authentication & Transaction Flow](/projects/mobile-banking-cpp/workflow.svg)
 
-### Sequential Search & Transaction State Update
+## Foundations Practiced & Engineering Value
 
-Below is the core credential lookup and withdrawal validation logic from `mobile-banking.cpp`:
+As an introductory algorithm and data structure project rather than a production banking system, its purpose is practicing clean state management from flowchart to code:
 
-```cpp
-struct Transaksi {
-	string jenis, tanggal, jumlah;
-};
+| Area | Verified Implementation | Engineering Skill Demonstrated |
+| --- | --- | --- |
+| **Algorithmic lookup** | Linear search across a `4 × 4` account table (`akses[4][4]`) storing access code, card number, name, and balance | Applies sequential search (`O(n)`) to authenticate and index multi user records |
+| **Safe state transitions** | Converts string balances with `std::stoi()`, blocks `tarikan > saldo_sekarang`, and writes updates via `std::to_string()` | Enforces business invariants before mutating shared account state |
+| **Structured audit log** | Append only `struct Transaksi mutasi[100]` storing transaction type, date, and amount | Models heterogeneous transaction records with typed structs for ordered reporting |
+| **Flowchart driven design** | Authored first in Flowgorithm (`Mobile_Banking_Flowchart.fprg`) before translating to 193 lines of C++ | Practices separating control flow design from language syntax |
 
-// 1. Sequential Search across the 4x4 account matrix
-for (int i = 0; i < 4; ++i) {
-	if (akses[i][0] == kode_akses && akses[i][1] == nomor_kartu) {
-		ditemukan = true;
-		index_ditemukan = i;
-		break;
-	}
-}
+## Technical Highlights & Trade Offs
 
-// 2. Balance-checked withdrawal & struct mutation logging
-int saldo_sekarang = stoi(akses[index_ditemukan][3]);
-int tarikan = stoi(jumlah_tarikan);
+Full source code and the Flowgorithm diagram are linked above (`mobile-banking.cpp`, 193 lines). Key implementation notes and honest limitations include:
 
-if (tarikan > saldo_sekarang) {
-	cout << "Saldo tidak mencukupi untuk melakukan penarikan." << endl;
-} else {
-	saldo_sekarang -= tarikan;
-	akses[index_ditemukan][3] = to_string(saldo_sekarang);
-
-	mutasi[jumlah_transaksi].jenis = "Tarik Tunai";
-	mutasi[jumlah_transaksi].tanggal = "08-06-2024";
-	mutasi[jumlah_transaksi].jumlah = jumlah_tarikan;
-	jumlah_transaksi++;
-}
-```
-
-## Impact
-
-Demonstrated how foundational data structures (`2D arrays` and `structs`) and linear search algorithms work together to maintain consistent state across multi-step user sessions, bridging visual flowchart design in Flowgorithm with working C++ implementation.
+- **Minimal standard library footprint**: Uses only `<iostream>` and `<string>` for input, parsing, and formatted terminal output, plus `system("cls")` to reset screens between menus.
+- **Nested session flow**: Separates the outer login loop from the inner transaction loop so a user can run multiple operations before deciding whether to sign in again or exit.
+- **Known trade offs**: All balances and mutations live strictly in memory (resetting on exit, capped at 100 entries, with a hardcoded date string `08-06-2024`). Numeric inputs assume valid integers via `std::stoi()` without exception or negative amount checks, `ditemukan` is not reset across repeated login attempts, simulated loading uses a CPU spin loop instead of a timer sleep, and secondary menu items (account registration, PIN change, virtual account) remain UI placeholders.
