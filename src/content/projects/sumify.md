@@ -10,9 +10,9 @@ githubUrl: GitHub (Backend) | https://github.com/hennykartika/sumify-ai, GitHub 
 techStack: Python, DeepSeek LLM, faster-whisper, FastAPI, PostgreSQL, SQLAlchemy & Alembic, Celery & Redis, MinIO, Playwright, Kotlin, Jetpack Compose, Retrofit & OkHttp, DataStore
 ---
 
-Sumify AI is a collaborative prototype built by a three person team for managers, small teams, and students who run meetings in Indonesian or English. Rather than handing back a wall of raw transcript text, it turns a voice recording into a structured document that lists key decisions, next steps, and who owns each task.
+Sumify AI is a three person prototype built for managers, small teams, and students running meetings in Indonesian or English. Instead of returning raw transcripts, it turns voice recordings into structured documents listing key decisions, action items, and owners.
 
-My primary focus was the AI summarization layer, designing the structured LLM prompts, output validation, and automated PDF report pipeline that turn raw transcripts into reliable documents, alongside building the Android client so users can record audio and receive reports in one flow.
+I led the AI summarization layer (structured LLM prompts, output validation, and automated PDF report generation) and built the Kotlin Android client so users can record audio and export reports in one flow.
 
 ## Demo Video
 
@@ -20,42 +20,56 @@ https://youtube.com/shorts/O9PHaKJbLDA
 
 ## The Business Problem
 
-Teams often spend 30 to 45 minutes after a meeting replaying audio and writing minutes by hand. Important decisions get lost in chat threads, and follow ups stall because task owners and deadlines are never written down clearly. Meanwhile, commercial AI meeting tools charge monthly per seat or rely on per minute cloud transcription APIs that quickly inflate operating costs for growing teams.
+Manual meeting follow up drains team focus and commercial tools quickly add overhead:
+
+- **Slow manual recaps**: Teams spend `30` to `45` minutes replaying recordings and typing minutes by hand.
+- **Lost accountability**: Decisions disappear into chat threads because task owners and deadlines are never recorded clearly.
+- **High recurring API costs**: Commercial note takers charge per seat or rely on per minute cloud transcription APIs that squeeze margins.
 
 ## Value Proposition & How It Works
 
-Sumify AI turns spoken discussions into a client ready report in three simple steps:
+Sumify AI turns spoken discussions into a client ready report in three steps:
 
-1. **Record or upload on Android**: Capture a meeting directly from your phone or pick an existing audio file, then choose a Simple, Business, or Study summary layout.
-2. **Local transcription and structured AI summary**: The backend transcribes speech locally without external audio API fees, skips silent pauses, and formats the discussion into key points, decisions, and an assigned task table in the same language as the meeting.
-3. **Download and reuse anytime**: The result is rendered into a branded A4 PDF with an AI accuracy disclaimer, stored for offline history on mobile, and can be re exported later without running the AI again.
+1. **Record or upload on Android**: Capture a meeting on mobile or upload audio, then pick a Simple, Business, or Study layout.
+2. **Transcribe locally & summarize**: The backend transcribes speech locally with zero audio API fees, trims silent pauses, and formats decisions and task tables in the meeting's language.
+3. **Export & reuse anytime**: The result renders into a branded A4 PDF with an AI disclaimer, saves offline on mobile, and re exports without re running the LLM.
 
 ![Sumify AI Recording, Processing & PDF Pipeline](/projects/sumify/system-pipeline.svg)
 
 ## Performance & Business Value
 
-Below is how the verified prototype metrics translate into practical business value:
+Verified prototype benchmarks (measured locally on CPU alongside documented sync run timings) translate directly into practical business value:
 
 | Area | Verified System Metric | What It Means for the Business |
 | --- | --- | --- |
-| **Turnaround speed** | ~30 seconds per summary tested end to end | Turns 30 to 45 minutes of manual recapping into a finished report ready before the next call |
-| **Transcription cost** | Local CPU Whisper `base` (~150 MB, `int8`, configurable to `tiny`) | Zero per minute speech API bills and no external `ffmpeg` dependency, protecting operating margins |
-| **LLM cost flexibility** | OpenAI compatible client swappable via 3 `.env` lines (Gemini free tier or DeepSeek) | Avoids vendor lock in and keeps per meeting text summarization costs minimal |
-| **Report reliability** | Strict JSON prompt rules, missing field defaults, and cached PDF regeneration | Reduces messy or invented fields and lets teams re export PDFs without paying for another AI call |
+| **Turnaround speed** | `~14.2x` faster than real time local transcription (`~4.2 s` per `1` min audio), `1.6` to `2.8 s` PDF render, `~30 s` typical sync flow with LLM | Cuts `30` to `45` minutes of manual recapping down to a finished report ready before the next call |
+| **Transcription cost** | Local CPU Whisper `base` (`~150 MB`, `int8`, configurable to `tiny`) | Zero per minute speech API bills and no external `ffmpeg` dependency |
+| **LLM flexibility** | OpenAI compatible client swappable via `3` `.env` lines (Gemini or DeepSeek) | Avoids vendor lock in and keeps per meeting text costs minimal |
+| **Report reliability** | `6/6` malformed LLM output edge cases handled, HTML XSS escaping verified, cached PDF reuse | Prevents broken layouts from messy model responses and avoids duplicate AI billing |
 
 ### Commercial & Revenue Potential
 
-If packaged for organizations, the architecture supports clear unit economics:
+The low cost architecture fits two realistic business drivers:
 
-- **Reclaims team capacity**: Saving 30 minutes of note taking per meeting across a 10 person team recovers hours each week for billable client work and delivery.
-- **High margin SaaS fit**: Eliminating per minute cloud transcription removes the largest variable cost in AI note takers, enabling a freemium or per seat team plan (free simple notes, paid branded business PDFs and shared workspaces).
+- **Reclaims team capacity**: Saving `30` minutes per meeting across a `10` person team recovers hours weekly for billable delivery.
+- **High margin SaaS fit**: Eliminating per minute speech API bills enables a freemium or per seat model (free simple notes, paid branded business PDFs and shared workspaces).
 
 ## Technical Highlights & Trade Offs
 
-Full source code is linked above for both repositories. Key engineering decisions include:
+Full source code for both repositories is linked above.
 
-- **LLM summarization and prompt engineering (my ML scope)**: Built three template schemas (`simple`, `business`, `study`) with Indonesian and English language matching, markdown fence stripping in `parse_json_response`, and a normalization layer that fills missing fields so imperfect model output never breaks report rendering.
-- **PDF report engine (my backend scope)**: Built `PDFTemplateHandler` and `PDFGeneratorService` with HTML escaping, flexible key mapping for PIC and action assignment tables, and Playwright A4 rendering run off the async loop via `asyncio.to_thread`.
-- **Android client (my mobile scope)**: Single activity Kotlin and Jetpack Compose app (MVVM, Retrofit, DataStore, `DownloadManager`), offline history, built in demo mode, unit tests covering repository and onboarding flows, and build time HTTPS enforcement for release builds.
-- **Async orchestration (team scope)**: Layered FastAPI backend backed by MinIO, PostgreSQL (SQLAlchemy async + Alembic), local `faster-whisper` (`beam_size=1`, `vad_filter=True`), and dedicated Celery queues (`transcription`, `summarization`, `pdf_generation`) with automatic `asyncio` fallback.
-- **Known trade offs**: Running Whisper `base` on CPU prioritizes zero API cost over peak accuracy in noisy rooms and would need GPU workers for heavy concurrent traffic; formal WER and ROUGE quality benchmarks are also not yet measured.
+### System & Benchmark Specs
+
+| Component | Verified Detail |
+| --- | --- |
+| **LLM summarization (my ML scope)** | Three JSON schemas (`simple`, `business`, `study`) with Indonesian/English matching, `parse_json_response` markdown fence stripping, and missing field normalization (`6/6` edge cases passed: clean, fenced, wrapped text, partial keys, invalid text, and array fallback) |
+| **PDF engine (my backend scope)** | `PDFTemplateHandler` and `PDFGeneratorService` with verified HTML XSS escaping, flexible PIC/action table mapping, and Playwright A4 rendering via `asyncio.to_thread` |
+| **Android client (my mobile scope)** | Single activity Kotlin & Jetpack Compose app (MVVM, Retrofit, DataStore, `DownloadManager`), offline history, demo mode, unit tests, and release HTTPS enforcement |
+| **Async backend (team scope)** | Layered FastAPI, MinIO, PostgreSQL (async SQLAlchemy + Alembic), local `faster-whisper` (`beam_size=1`, `vad_filter=True`), and `3` Celery queues with `asyncio` fallback |
+| **Local CPU benchmarks** | `faster-whisper` `base` (`int8`, 8 thread CPU, no GPU) on an `84.6 s` speech clip: **`5.97 s` median** (`0.071` RTF, `1.02 s` cold load); Playwright A4 PDF (`5` warm runs): **`1.59 s` `simple`** (`93.1 KB`) and **`2.77 s` `business`** (`95.3 KB`, HTML `<1.1 ms`); LLM API latency remains external |
+
+### Key Engineering Trade Offs
+
+- **CPU transcription accuracy vs cost**: Running Whisper `base` on CPU eliminates cloud API bills, but trades peak accuracy in noisy rooms and requires GPU workers for heavy concurrency.
+- **Per request Chromium launch**: `PDFGeneratorService` launches a fresh headless Chromium per export (`1.6` to `2.8 s`); pooling a persistent browser instance would cut PDF latency sharply under load.
+- **Unbenchmarked NLP quality**: Formal WER transcription and ROUGE summarization benchmarks are not yet recorded in the repository.
