@@ -1,7 +1,7 @@
 ---
 title: Telegram Child Fall Detection System with ESP32
 shortTitle: Child Fall Detection
-description: A real-time child fall monitoring system combining ESP32-CAM MJPEG streaming, MediaPipe pose kinematics, multi-frame sequence stitching, and asynchronous Telegram alerts.
+description: A child safety monitor that spots falls from low cost camera video and sends six frame alerts to caregivers.
 date: 2025-03-01
 category: Machine Learning
 tags: Computer Vision, Pose Estimation, Fall Detection, IoT, ESP32-CAM
@@ -11,75 +11,59 @@ team: M. Kaspul Anwar | https://github.com/anwarpage, Andri Rahmadani | https://
 techStack: Python, MediaPipe Pose, OpenCV, NumPy, ESP32-CAM (C/C++), AsyncIO & aiohttp, Telegram Bot API
 ---
 
-Telegram Child Fall Detection System is an end-to-end computer vision and IoT safety monitoring prototype built to detect child fall incidents in real time and immediately dispatch visual evidence to caregivers via Telegram. It pairs a low-cost **AI-Thinker ESP32-CAM** video stream with **MediaPipe Pose** kinematic analysis in Python.
+Telegram Child Fall Detection System is a real time computer vision and IoT safety prototype that monitors a room from a low cost camera and alerts caregivers on Telegram when a child falls.
+
+In this team project, I owned the **real time computer vision pipeline and camera integration**, upgrading a basic single frame detector to multi frame pose tracking, six frame alert grids, and live room streaming.
+
+## Demo Video
 
 https://youtu.be/9MAKYy4xKGU
 
-## Problem to Solve
+## The Problem
 
-Building a reliable fall monitoring system for home or daycare environments using an affordable microcontroller camera introduces three practical engineering challenges:
+Affordable home and daycare safety monitoring faces three practical barriers:
 
-- **High False-Positive Rate on Static Posture**: Children frequently crouch, bend over, or sit on the floor. Judging a fall solely from a bounding-box aspect ratio on a single frame triggers constant false alarms.
-- **Single-Frame Alert Ambiguity**: Sending a single blurry frame when an alert triggers rarely gives a caregiver enough context to tell whether the child actually fell or simply lay down.
-- **Blocking Network I/O in Video Loops**: Uploading alert photos to the Telegram API synchronously inside an OpenCV `while cap.isOpened()` loop freezes frame capture and drops incoming camera frames for several seconds.
+- **Constant false alarms**: Young children crouch, sit, and play on the floor, triggering naive single frame posture checks repeatedly.
+- **Ambiguous single snapshots**: One blurry still image rarely tells a caregiver whether a child actually fell or simply lay down.
+- **High commercial hardware cost**: Dedicated smart nursery monitors remain costly for small daycares and everyday households.
 
-## Solution Approach
+## Value Proposition & How It Works
 
-The system splits the workload between an embedded C/C++ camera streamer on the ESP32-CAM and a stateful Python pose-kinematics pipeline (`FallDetector`):
+The prototype turns an affordable camera into an automated safety watch in three steps:
 
-- **ESP32-CAM MJPEG HTTP Stream (`esp32cam/camera/camera.ino`)**: Configures the `OV2640` sensor on the AI-Thinker board in `PIXFORMAT_JPEG` (`FRAMESIZE_QVGA`, JPEG quality `10`) using dual PSRAM frame buffers (`fb_count = 2`, `CAMERA_GRAB_LATEST`) at a `20 MHz` clock, serving a continuous MJPEG stream over Wi-Fi at `http://<device-ip>:81/stream`.
-- **MediaPipe 9-Keypoint Kinematic Tracking (`backend/fall_detector.py`)**: Consumes the MJPEG stream via `cv2.VideoCapture` and runs `mp.solutions.pose.Pose` (`min_detection_confidence=0.6`, `min_tracking_confidence=0.6`). Extracts 9 anatomical keypoints (`NOSE`, left/right `SHOULDER`, `HIP`, `KNEE`, and `ANKLE`) and tracks frame-to-frame midpoint displacement (`dx, dy`) and acceleration (`ax, ay`) for the shoulders, hips, and knees.
-- **4-Criteria Biomechanical Filter & Temporal Debouncing**: Evaluates four posture and motion rules per frame, requiring **at least 3 of 4 criteria** (`criteria_count >= 3`) across **3 consecutive frames** (`fall_frames_threshold = 3`) to confirm a fall, followed by a **10-frame recovery cooldown** (`recovery_frames_threshold = 10`) to prevent duplicate alert spam.
-- **2×3 Sequence Evidence Grid & Async Telegram Dispatch (`backend/telegram_utils.py`)**: Maintains a rolling 15-frame ring buffer (`frame_buffer`). Upon fall confirmation, `save_fall_image()` stitches the 5 preceding frames plus the current annotated frame into a `2×3` chronological sequence image (`Frame 1` to `Frame 6`) and dispatches `/sendMessage` and `/sendPhoto` non-blockingly via `asyncio.create_task()` and `aiohttp.ClientSession`.
+1. **Stream live room video**: A compact WiFi camera broadcasts continuous room footage to a local monitoring station.
+2. **Verify posture and motion**: Pose tracking checks body orientation, downward movement, and floor position across three consecutive frames before confirming a fall.
+3. **Send six frame visual proof**: Caregivers receive an immediate Telegram alert showing six chronological frames of the incident.
 
-![Child Fall Detection Kinematic & Alert Pipeline](/projects/childfall-detection/pipeline-workflow.svg)
+![Child Fall Detection Workflow](/projects/childfall-detection/pipeline-workflow.svg)
 
-### Multi-Criteria Kinematic Evaluation & Temporal Gate
+## Verified Capabilities & Commercial Potential
 
-Below is the core fall-confirmation logic from `backend/fall_detector.py`:
+This prototype pairs pretrained pose estimation with motion rules verified via live video demos, with no labeled benchmark dataset or commercial users yet:
 
-```python
-# 1. Posture aspect ratio: body becomes wider than tall when horizontal
-criteria_1 = height_width_ratio < self.normal_posture_ratio          # < 0.4
+| Area | Verified System Capability | Safety & Business Value |
+| --- | --- | --- |
+| **Multi frame filter** | `4` posture and motion rules (`>= 3/4`) across `3` frames + `10` frame cooldown | Reduces single frame false alarms during normal play |
+| **Visual context** | `15` frame ring buffer stitched into a `2x3` (`6` frame) Telegram alert | Lets caregivers judge urgency in seconds |
+| **Low cost capture** | Commodity `ESP32-CAM` streaming `QVGA` video over local WiFi | Cuts hardware cost versus proprietary smart cameras |
 
-# 2. Downward vertical hip velocity
-criteria_2 = vertical_velocity > self.vertical_velocity_threshold    # dy > 0.04
+### Commercial & AI Expansion Potential
 
-# 3. Downward vertical hip acceleration
-criteria_3 = vertical_acceleration > self.vertical_acceleration_threshold  # ay > 0.01
+- **Smart nursery & daycare fit**: Hardened into a local edge hub, the design fits affordable home kits or subscription monitoring for kindergartens and daycare centers.
+- **Trained ML roadmap**: Replacing rule thresholds with a lightweight temporal classifier trained on labeled fall datasets would unlock measurable precision, recall, and false alarm rates.
 
-# 4. Low center of mass within the camera frame
-criteria_4 = hip_mid[1] > frame.shape[0] * 0.6                       # lower 40% of frame
+## Technical Highlights & Trade Offs
 
-# Require at least 3 of 4 criteria simultaneously
-criteria_count = sum([criteria_1, criteria_2, criteria_3, criteria_4])
-potential_fall = criteria_count >= 3
+### System & Architecture Specs
 
-# Temporal debouncing across consecutive frames
-if potential_fall:
-    self.fall_frames_counter += 1
-else:
-    self.fall_frames_counter = max(0, self.fall_frames_counter - 1)
+| Component | Verified Detail |
+| --- | --- |
+| **Camera stream** | AI Thinker `ESP32-CAM` (`OV2640`, `QVGA`, JPEG quality `10`, dual PSRAM buffers, `CAMERA_GRAB_LATEST`, `20 MHz` clock) serving HTTP MJPEG on `:81/stream` |
+| **Pose kinematics** | Python, OpenCV, and pretrained `MediaPipe Pose` (`9` keypoints, `0.6` confidence); checks `H/W < 0.40`, hip `dy > 0.04`, `ay > 0.01`, and `hip_y > 60%` frame height |
+| **Alerts & scope** | `15` frame ring buffer stitching `2x3` grids + async `aiohttp` Telegram module built on branch `feat/integrasicam` of a private team repository |
 
-is_falling = self.fall_frames_counter >= self.fall_frames_threshold  # >= 3 frames
+### Key Engineering Trade Offs
 
-if is_falling and not self.previous_fall_status:
-    asyncio.run(self.save_fall_image(frame))
-    self.previous_fall_status = True
-    self.recovery_counter = 0
-```
-
-### Biomechanical & Temporal Threshold Parameters
-
-| Parameter / Rule                    | Threshold Value       | Role in Pipeline                                                                 |
-| ----------------------------------- | --------------------- | -------------------------------------------------------------------------------- |
-| `normal_posture_ratio` (`H / W`)    | `< 0.40`              | Detects transition from upright standing/walking posture to horizontal posture.  |
-| `vertical_velocity_threshold`       | `dy > 0.04`           | Captures rapid downward hip midpoint displacement between frames.                |
-| `vertical_acceleration_threshold`   | `ay > 0.01`           | Filters out slow, controlled sitting or kneeling movements.                      |
-| `hip_mid[1]` Vertical Position      | `> 60%` frame height  | Verifies the subject's pelvis has dropped toward the floor plane.                |
-| `fall_frames_threshold`             | `3` consecutive frames| Suppresses single-frame landmark jitter before triggering an alert.              |
-| `frame_buffer` / Sequence Grid      | `15` frames (`2×3` out)| Stitches `Frame 1..6` so caregivers can inspect the motion leading up to the fall.|
-
-## Impact
-
-Delivered a working IoT + Computer Vision safety prototype that turns a low-cost **ESP32-CAM** into an automated fall monitor, combining multi-criteria pose kinematics, temporal frame debouncing, and non-blocking `aiohttp` Telegram alerts with 6-frame chronological photo evidence.
+- **Rule based vs trained metrics**: Pretrained pose tracking plus heuristic thresholds were tested on live demos without a labeled fall test set, leaving precision, recall, and false positive rate unmeasured.
+- **Coordinate scale & async wiring**: Velocity and acceleration checks compare pixel deltas against normalized style thresholds (`0.04`, `0.01`), making posture ratio and floor height dominate; `asyncio.run()` and `aiohttp` photo uploads need event loop hardening before production.
+- **Unmerged branch & config hygiene**: Live camera and kinematic upgrades live on `feat/integrasicam` separate from the FastAPI upload wrapper on `main`, and credentials require strict environment variable loading before deployment.
