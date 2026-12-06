@@ -24,7 +24,7 @@ const PROJECT_SCHEMA = {
   shortTitle: 'string',
   description: 'string',
   date: 'string',
-  category: 'string',
+  category: 'list',
   image: 'string',
   liveUrl: 'string',
   githubUrl: 'list',
@@ -52,7 +52,7 @@ export type ProjectSummary = {
   date: string;
   dateLabel: string;
   year: string;
-  category: string;
+  categories: string[];
   imageUrl: string | null;
   liveUrl: string | null;
   githubLinks: ProjectGithubLink[];
@@ -107,7 +107,8 @@ const getAllProjects = loadContent((): StoredProject[] =>
       const description =
         asString(fm.description) ||
         extractDescription(file.body, 'Project notes and implementation details.');
-      const category = asString(fm.category) || 'Systems';
+      const parsedCategories = asList(fm.category);
+      const categories = parsedCategories.length > 0 ? parsedCategories : ['Systems'];
 
       return {
         slug: file.slug,
@@ -116,7 +117,7 @@ const getAllProjects = loadContent((): StoredProject[] =>
         date,
         dateLabel: formatMonthYear(date),
         year: formatYear(date),
-        category,
+        categories,
         imageUrl: sanitizeSafeUrl(fm.image),
         liveUrl: sanitizeSafeUrl(fm.liveUrl),
         githubLinks: asGithubLinks(fm.githubUrl),

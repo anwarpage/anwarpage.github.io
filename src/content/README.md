@@ -33,7 +33,7 @@ title: Full Project Title - Subtitle
 shortTitle: Short Name            # Optional: label shown on homepage
 description: One-sentence summary.
 date: 2026-05-01                  # Required: YYYY-MM-DD
-category: Machine Learning        # Machine Learning | Web | Mobile | Systems
+category: Machine Learning        # Machine Learning | Web | Mobile | Systems (comma-separated for multiple)
 image: /projects/<slug>/cover.avif
 liveUrl: https://example.com      # Optional
 githubUrl: https://github.com/... # Supports multiple: "Label | URL, Label 2 | URL 2"

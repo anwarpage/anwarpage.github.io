@@ -25,7 +25,9 @@ function slugifyCategory(label: string): string {
 function buildCategoryOptions(projects: ProjectCardItem[]): CategoryOption[] {
   const counts = new Map<string, number>();
   for (const project of projects) {
-    counts.set(project.category, (counts.get(project.category) ?? 0) + 1);
+    for (const category of project.categories) {
+      counts.set(category, (counts.get(category) ?? 0) + 1);
+    }
   }
 
   const orderedLabels: string[] = [];
@@ -93,7 +95,7 @@ export function ProjectGallery({
     () =>
       activeCategory === ALL_CATEGORY
         ? projects
-        : projects.filter((project) => project.category === activeCategory),
+        : projects.filter((project) => project.categories.includes(activeCategory)),
     [activeCategory, projects]
   );
 

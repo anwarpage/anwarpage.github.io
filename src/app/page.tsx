@@ -20,13 +20,13 @@ export default function HomePage() {
   const featuredProjects: ProjectCardItem[] = homePage.featuredProjectSlugs
     .map((slug) => projects.find((item) => item.slug === slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
-    .map(({ slug, title, shortTitle, year, date, category, description, imageUrl }) => ({
+    .map(({ slug, title, shortTitle, year, date, categories, description, imageUrl }) => ({
       slug,
       title,
       shortTitle,
       year,
       date,
-      category,
+      categories,
       description,
       imageUrl
     }));

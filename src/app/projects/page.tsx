@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   const projects: ProjectCardItem[] = getPublishedProjects().map(
-    ({ slug, title, shortTitle, year, date, category, description, imageUrl }) => ({
+    ({ slug, title, shortTitle, year, date, categories, description, imageUrl }) => ({
       slug,
       title,
       shortTitle,
       year,
       date,
-      category,
+      categories,
       description,
       imageUrl
     })

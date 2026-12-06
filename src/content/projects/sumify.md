@@ -2,7 +2,7 @@
 title: Sumify AI - Meeting Summarizer
 description: An Android meeting assistant backed by a FastAPI pipeline that turns recorded or uploaded meeting audio into transcripts, structured summaries, and downloadable PDF reports.
 date: 2026-09-13
-category: Machine Learning
+category: Machine Learning, Mobile
 tags: AI, NLP, Speech Recognition, Summarization, Android
 team: M. Kaspul Anwar | https://github.com/anwarpage, Andri Rahmadani | https://github.com/AndriRahmadani12, Henny Kartika | https://github.com/hennykartika
 image: /projects/sumify/cover.avif

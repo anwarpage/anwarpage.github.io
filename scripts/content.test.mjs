@@ -33,6 +33,12 @@ test('parseFrontmatter strips matching quotes only and preserves body', () => {
 
   const coerced = coerceFrontmatter(attributes, { title: 'string', draft: 'boolean' });
   assert.equal(coerced.draft, false);
+
+  const multiCategory = coerceFrontmatter(
+    { category: 'Machine Learning, Mobile, mobile' },
+    { category: 'list' }
+  );
+  assert.deepEqual(multiCategory.category, ['Machine Learning', 'Mobile']);
 });
 
 test('splitRespectingQuotes handles quoted commas, parentheses, and semicolons', () => {
