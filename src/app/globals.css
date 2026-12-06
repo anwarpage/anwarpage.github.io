@@ -138,7 +138,7 @@ body {
 
 .site-shell:has([data-wide-page]) {
   max-width: 96rem; /* 1536px adaptive wide gallery canvas */
-  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+  padding-inline: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .site-shell:has([data-wide-page]) .reading-column {
