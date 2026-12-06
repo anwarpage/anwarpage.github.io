@@ -14,6 +14,10 @@ Flappy Bird C++ is a playable arcade game that runs directly inside the Windows 
 
 I built this early project to understand how real time interactive software works beneath modern frameworks: reading keyboard input without freezing the screen, moving objects smoothly across a fixed grid, and checking collisions reliably every tenth of a second.
 
+## Demo Video
+
+https://youtube.com/shorts/Ze6hFGmVAGE?si=gyQyxqI06lNxj6cq
+
 ## The Engineering Challenge
 
 A standard C++ console program is built for turn based text prompts, not live action games. Making a responsive arcade loop inside a raw terminal required solving three core mechanics by hand:
