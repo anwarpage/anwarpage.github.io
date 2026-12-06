@@ -192,7 +192,7 @@ export default function HomePage() {
                     {post.title}
                   </span>
                 </h3>
-                <p className="mt-1.5 line-clamp-2 text-pretty font-body text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+                <p className="mt-1.5 text-pretty font-body text-[14px] leading-[1.6] text-[var(--text-secondary)]">
                   {post.description}
                 </p>
               </div>
