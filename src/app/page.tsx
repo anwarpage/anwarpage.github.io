@@ -66,6 +66,7 @@ export default function HomePage() {
               alt={avatar.alt}
               fill
               preload
+              fetchPriority="high"
               sizes="64px"
               className="object-cover transition-transform duration-500 ease-[var(--ease-ui)] group-hover:scale-[1.04]"
             />

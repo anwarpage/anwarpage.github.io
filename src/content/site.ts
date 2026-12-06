@@ -26,7 +26,7 @@ const portraits = [
 ] as const;
 
 export const homePage = {
-  avatar: portraits[2],
+  avatar: { src: '/profile/avatar.avif', alt: portraits[2].alt },
   introParagraphs: [
     "I'm a final-year Information Technology student at Antasari State Islamic University Banjarmasin. I help teams and organizations build practical AI solutions, automate repetitive work, and ship reliable software.",
     'Most of my work sits between computer vision, data systems, and web engineering. I care about keeping systems small and dependable, and I write about the trade-offs behind them.'

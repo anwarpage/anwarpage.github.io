@@ -29,7 +29,8 @@ const laBelleAurore = La_Belle_Aurore({
   subsets: ['latin'],
   weight: ['400'],
   variable: '--font-la-belle-aurore',
-  display: 'swap'
+  display: 'swap',
+  preload: false
 });
 
 export const metadata: Metadata = {

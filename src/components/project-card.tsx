@@ -24,6 +24,7 @@ export function ProjectCard({
   return (
     <Link
       href={`/${project.slug}`}
+      prefetch={false}
       className="work-card group flex flex-col rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] p-2 no-underline"
     >
       {project.imageUrl && (
