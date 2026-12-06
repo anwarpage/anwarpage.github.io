@@ -1,107 +1,68 @@
 ---
-title: Suara - Public Aspiration & Policy Voting Platform
-description: A native Android e-democracy app where citizens register with their NIK, read public policies, cast one vote per policy, discuss it, and send aspirations to government agencies.
+title: SUARA
+shortTitle: Suara
+description: A mobile civic prototype where citizens read public policies, cast one vote per policy, and send agency reports.
 date: 2025-12-12
 category: Mobile
-tags: Civic Tech, E-Democracy, Public Policy, Android
+tags: Civic Tech, Public Policy, Public Service, Android
+team: M. Kaspul Anwar | https://github.com/anwarpage
 image: /projects/suara/cover.avif
 githubUrl: https://github.com/anwarpage/SUARA-230104040212-TUGASAKHIR
-team: M. Kaspul Anwar | https://github.com/anwarpage
-techStack: Kotlin, Jetpack Compose, MVVM & StateFlow, Kotlin Coroutines, Navigation Compose, Appwrite (Auth, Databases, Storage)
+techStack: Kotlin, Jetpack Compose, Material 3, MVVM & StateFlow, Kotlin Coroutines, Navigation Compose, Appwrite
 ---
 
-SUARA (_Sistem untuk Aspirasi Rakyat_) is a native Android e-democracy app that gives citizens one place to follow public policies, vote on them, and send aspirations to the agencies responsible. It is built with **Kotlin** and **Jetpack Compose** in an MVVM architecture, using **Appwrite** for authentication, data, and file storage.
+SUARA (*Sistem untuk Aspirasi Rakyat*) is a native Android civic prototype built for a Mobile Programming final exam. Prioritizing core citizen features under an exam deadline, it lets users browse public policies, cast one vote per policy, and submit photo backed agency reports.
 
-## Problem to Solve
+I built the citizen mobile client solo from screen design through cloud data integration. The project remains an unfinished prototype: only the citizen app is built, the community Stream tab is incomplete, and no admin or agency portal exists yet.
 
-Public consultation is only meaningful when the people taking part are real and every voice counts exactly once. An MVP for policy participation had to solve three things:
+## The Operational Problem
 
-- **One Citizen, One Voice**: Anonymous polls are easy to flood. Participation needs to be tied to a verifiable identity so each person votes only once per policy.
-- **Policies Citizens Can Actually Read**: Announcements are scattered across agency websites. Citizens need a single feed with clear context, category filters, and visible public sentiment.
-- **Aspirations That Reach the Right Desk**: Complaints sent through social media rarely reach the agency in charge. Reports need a target institution, supporting evidence, and a trackable status.
+Civic participation stalls when policy drafts stay scattered and citizen complaints lack clear structure:
 
-## Solution Approach
+- **Flooded anonymous polls**: Open polls lose credibility when participation is not tied to one account per citizen.
+- **Scattered policy updates**: Draft policies sit across separate portals, leaving public sentiment hard to gauge.
+- **Untracked social complaints**: Reports posted on social media rarely reach the responsible agency with clear proof.
 
-The app is organized around four participation flows, each backed by an Appwrite collection:
+## Value Proposition & How It Works
 
-- **NIK-Based Registration**: Sign-up requires a valid **16-digit NIK** and a password of at least 8 characters. The NIK becomes the Appwrite **account ID** and the ID of the user's profile document, which is readable and editable only by its owner. A second account with the same NIK is rejected by Appwrite itself.
-- **Policy Feed & Detail**: Policies from ministries and regional agencies are grouped by category, with a **Trending** sort ranked by votes plus comments. For each policy, votes and comments are fetched **in parallel** with coroutines (`async`/`await`) to show the agree percentage directly on the feed card.
-- **One-Vote-Per-Policy Voting**: Each vote is stored as a document keyed by `policy_id` and `user_id`. Voting again **updates** that document instead of creating a new one, so a citizen can change their mind without being counted twice through the app. The detail screen shows agree/disagree sentiment, the user's own choice, and a public comment thread.
-- **Aspiration Reports**: Citizens choose the target agency, write a title and description, and can attach a **photo as evidence** (uploaded to Appwrite Storage). Every report starts as `pending` and can be filtered by status (Waiting, In Progress, Done). Reports are publicly readable, but only their author can edit or delete them.
+The completed citizen loop covers three core steps:
 
-![SUARA Participation Flow on Appwrite](/projects/suara/participation-flow.svg)
+1. **Register once per national ID**: Citizens sign up with a 16 digit Indonesian national ID (`NIK`) so duplicate accounts under the same number are rejected.
+2. **Read, vote, and discuss policies**: Users filter drafts by category or trending activity, check live agree percentages, cast or update one vote, and comment publicly.
+3. **Send photo backed agency reports**: Citizens select a target agency, attach photo proof, and filter reports by waiting, in progress, or resolved status.
 
-### One Vote Per Citizen
+![SUARA Citizen Participation Flow](/projects/suara/participation-flow.svg)
 
-Below is the voting logic from `data/remote/AppwriteService.kt`. An existing vote for the same policy and user is updated; otherwise a new one is created:
+## Operational Capabilities & Public Service Impact
 
-```kotlin
-suspend fun submitVote(policyId: String, userId: String, status: String): Boolean {
-    return try {
-        val existingDocId = getUserVoteDocumentId(policyId, userId)
+Because SUARA is an unfinished citizen side prototype rather than a deployed government system, verified features map to potential civic gains once paired with an agency back office:
 
-        if (existingDocId != null) {
-            databases.updateDocument(
-                databaseId = AppwriteConfig.DATABASE_ID,
-                collectionId = "votes",
-                documentId = existingDocId,
-                data = mapOf("status" to status)
-            )
-        } else {
-            databases.createDocument(
-                databaseId = AppwriteConfig.DATABASE_ID,
-                collectionId = "votes",
-                documentId = ID.unique(),
-                data = mapOf(
-                    "policy_id" to policyId,
-                    "user_id" to userId,
-                    "status" to status
-                )
-            )
-        }
-        true
-    } catch (e: Exception) {
-        e.printStackTrace()
-        false
-    }
-}
-```
+| Area | Verified Citizen App Capability | Potential Service Benefit |
+| --- | --- | --- |
+| **Accountable sign up** | 16 digit `NIK` bound to one account ID and private profile | Blocks casual duplicate accounts during citizen registration |
+| **Policy sentiment** | Category and trending feed, single updatable vote, and comments | Makes public support readable in seconds |
+| **Structured intake** | Agency routed report form, photo uploads, and status filters | Replaces scattered social posts with documented records |
 
-### NIK as the Account Identity
+### Planned Next Phase
 
-Below is the registration step from `ui/viewmodel/RegistrationViewModel.kt`. The validated NIK is used as both the account ID and the owner-only profile document ID:
+- **Admin & agency dashboard**: Build a back office so government staff can publish policies, review citizen reports, and update ticket statuses.
+- **Complete remaining mobile tabs**: Connect the community Stream feed, notifications, and profile editing to live data.
 
-```kotlin
-appwriteService.account.create(
-    userId = _nik.value, // 16-digit NIK, validated before submit
-    email = _email.value,
-    password = _password.value,
-    name = _nama.value
-)
+## Technical Highlights & Trade Offs
 
-appwriteService.databases.createDocument(
-    databaseId = DATABASE_ID,
-    collectionId = "users",
-    documentId = _nik.value,
-    data = mapOf("nama" to _nama.value, "email" to _email.value),
-    permissions = listOf(
-        Permission.read(Role.user(_nik.value)),
-        Permission.update(Role.user(_nik.value)),
-        Permission.delete(Role.user(_nik.value))
-    )
-)
-```
+Full Android source code and 10 interface screenshots are linked in the repository above.
 
-### Appwrite Data Model
+### System & Architecture Specs
 
-| Collection        | Key Fields                                         | Who Can Write              | Purpose                                  |
-| ----------------- | -------------------------------------------------- | -------------------------- | ---------------------------------------- |
-| `users`           | NIK (document ID), `nama`, `email`                 | Owner only                 | Citizen profile tied to a single NIK     |
-| `policies`        | `institution`, `category`, `title`, `content`      | Not editable from the app  | Public policy feed and detail            |
-| `votes`           | `policy_id`, `user_id`, `status`                   | Voter, upserted by the app | Agree / disagree sentiment               |
-| `policy_comments` | `policy_id`, `user_id`, `user_name`, `message`     | Users in the app           | Public discussion per policy             |
-| `aspirations`     | `institution`, `title`, `description`, `image_id`  | Author (edit / delete)     | Reports to agencies with photo evidence  |
+| Component | Verified Detail |
+| --- | --- |
+| **Android stack** | Kotlin `2.0.21`, Jetpack Compose (BOM `2024.09.00`, Material `3`), Navigation Compose, Coil `2.6`, MVVM + `StateFlow`, `minSdk 24` / `targetSdk 36` |
+| **Cloud backend** | Appwrite Android SDK `5.1.0` across `5` collections (`users`, `policies`, `votes`, `policy_comments`, `aspirations`) and `1` photo storage bucket |
+| **Auth & ownership** | 16 digit `NIK` acts as `userId` and owner only `users` document ID; `MainViewModel` checks active sessions at launch while auth flows clear stale sessions |
+| **Concurrency & voting** | `PolicyViewModel` fetches `votes` and `policy_comments` concurrently via Coroutines `async`/`awaitAll`; `submitVote` updates existing `(policy_id, user_id)` rows |
 
-## Impact
+### Key Engineering Trade Offs
 
-Delivered a working Android MVP that covers the full participation loop: a citizen registers with their NIK, reads a policy, votes once, joins the discussion, and sends an aspiration with photo evidence to the responsible agency. The next steps toward production are enforcing one vote per citizen with a unique index on (`policy_id`, `user_id`), moving vote tallies to a server-side aggregate (the app currently counts votes on the device from the first page of results), adding pagination to comments, and connecting the community **Stream** feed, which still uses sample posts, to live data.
+- **Client side identity & voting**: Registration checks 16 digit format locally without civil registry verification, and single vote enforcement relies on client lookup then update instead of a server unique index on `(policy_id, user_id)`.
+- **On device tallying**: `fetchPolicies()` fans out parallel `votes` and `policy_comments` reads per policy and counts votes from Appwrite's default page limit rather than server side aggregates.
+- **Exam deadline scope**: Login requires email (`NIK` login deferred), `StreamScreen`, `NotificationScreen`, and `EditProfileScreen` use sample data, Appwrite IDs live in source, and tests remain at default templates.
