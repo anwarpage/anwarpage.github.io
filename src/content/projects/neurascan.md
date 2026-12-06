@@ -12,7 +12,7 @@ techStack: Python, PyTorch, Ultralytics YOLO11n-seg, OpenCV, NumPy, FastAPI, HTM
 
 NeuraScan is a browser based brain MRI screening prototype that checks a scan across four categories (**Glioma**, **Meningioma**, **Pituitary**, and **No Tumor**) and highlights suspected tumor regions directly on the image. Instead of returning a bare text label, it displays the original scan beside the outlined result with a confidence score and processing time as a visual aid to support human review rather than replace a specialist.
 
-Built in a cross university collaboration with Andri Rahmadani and Henny Kartika, I annotated over half of the MRI segmentation dataset (with Andri and Henny completing the remaining labels) and participated in model selection and training experiments. On the application side, I built the web frontend (upload, URL fetch, sample scans, and side by side viewer) and integrated it with the FastAPI inference backend.
+Built in a cross university collaboration with Andri Rahmadani and Henny Kartika, I handled over half of the MRI mask annotation across the four tumor classes (with Andri and Henny completing the rest) and collaborated on `YOLO11n-seg` model selection and training experiments. To bring the model out of notebooks into a testable workflow, I also built the browser screening interface and integrated it with the FastAPI inference service.
 
 ## Demo Video
 
