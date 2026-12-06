@@ -1,40 +1,75 @@
 ---
-title: SILIRA - Faculty Aspiration & Response Portal
+title: SILIRA
 shortTitle: Silira
-description: A student aspiration and complaint portal for the Student Representative Council (DPM), Faculty of Da'wah and Communication Sciences, featuring no-login ticket tracking, three-tier privacy controls, and a response dashboard for student council administrators.
+description: A student aspiration portal where students track reports with a ticket code and council staff manage follow ups.
 date: 2024-11-09
 category: Web
-tags: Civic Tech, Public Service, Student Government, Laravel, Full-Stack
+tags: Civic Tech, Public Service, Student Government, Full Stack
 team: M. Kaspul Anwar | https://github.com/anwarpage
 institution: Student Representative Council (DPM), Faculty of Da'wah and Communication Sciences
 image: /projects/silira/cover.avif
 githubUrl: https://github.com/anwarpage/silira
-techStack: PHP, Laravel, Blade, Tailwind CSS, SQLite, MySQL, JavaScript, PHPUnit
+techStack: PHP 8.3, Laravel 13, Blade, Tailwind CSS 4, MySQL 8, DomPDF, JavaScript, PHPUnit
 ---
 
-SILIRA (*Sistem Integrasi Layanan Interaksi dan Respon Aspirasi*) is a faculty-level aspiration and complaint portal built for the work program of the Student Representative Council (DPM), Faculty of Da'wah and Communication Sciences. Inspired by Indonesia's national public complaint platform `lapor.go.id`, it gives students a direct way to submit aspirations, complaints, or information requests without needing to create an account.
+SILIRA (*Sistem Integrasi Layanan Interaksi dan Respon Aspirasi*) is a web portal prototype built for the Student Representative Council (DPM), Faculty of Da'wah and Communication Sciences. Students submit campus aspirations or complaints without creating an account and track official updates with a ticket code.
 
-## Why Not a Plain Form
+I built the prototype solo from its native PHP version through its Laravel refactor, owning the database schema, privacy and PIN controls, analytics dashboard, report exports, and automated feature tests.
 
-A standard Google Form only collects one-way entries into a spreadsheet. For a student council handling real faculty issues, three practical gaps show up quickly:
+## Demo Video
 
-- **No Status Visibility**: Once a student clicks submit on a plain form, they have no way of knowing whether their report was read, forwarded to faculty leadership, or resolved.
-- **One-Way Communication**: Follow-up questions or extra evidence end up scattered across personal chats instead of staying attached to the report.
-- **No Structured Privacy**: Sensitive complaints need to stay confidential, while general campus suggestions benefit from public transparency.
+https://youtu.be/8jpctfBY6JU?si=33JdqYruXAxuXwjz
 
-## Key Features
+## The Operational Problem
 
-### Public Portal (No Login Required)
-- **Report Submission**: Supports three classifications (`Aspirasi`, `Pengaduan`, `Permintaan Informasi`), searchable faculty categories, optional incident date/location, and file attachments (images or PDF up to 5 MB).
-- **Unique Ticket Code**: Every submission generates a trackable code (`SLR-YYYY-XXXXXX`) with one-click copy and a printable receipt.
-- **Status Tracking & Two-Way Replies**: Students enter their ticket code to view progress (`Menunggu` → `Diverifikasi` → `Diproses` → `Selesai` / `Ditolak`), read official DPM responses, and send follow-up clarifications or evidence directly on the ticket page.
-- **Three Privacy Modes**: Reporters choose between **Publik** (shown on the public feed with name), **Anonim** (shown on the feed without identity), or **Rahasia** (hidden from the public feed, accessible only via ticket code and DPM admins).
+Plain online forms collect one way entries into spreadsheets. For a campus council handling real faculty issues, three bottlenecks appear fast:
 
-### DPM Admin Portal
-- **Operational Dashboard**: Tracks report totals, completion rate, category distribution, and pending verification queues.
-- **Report Management & Responses**: Search and filter by status, category, or month; update ticket statuses; post official public replies or private internal DPM notes; contact reporters directly via WhatsApp; and edit or delete records.
-- **Filtered CSV Export & Master Data**: Exports report summaries matching active filters (UTF-8 BOM for Excel) alongside management pages for categories and admin accounts.
+- **No status visibility**: Students cannot see whether a report was read, escalated, or resolved.
+- **Scattered follow ups**: Clarifications and extra proof get buried in personal chats instead of staying with the case.
+- **All or nothing privacy**: Sensitive complaints need confidentiality, while routine campus suggestions benefit from public transparency.
 
-## Project History
+## Value Proposition & How It Works
 
-SILIRA started in November 2024 as a lightweight native PHP and MySQLi prototype (preserved under the `v1-php-native` Git tag). It was later refactored into Laravel with Blade, Tailwind CSS, SQLite/MySQL migrations, and PHPUnit feature tests to properly handle authentication, privacy isolation, and ticket workflows.
+SILIRA turns one way feedback forms into an auditable, two way campus service:
+
+1. **Submit without an account**: Students pick a category, privacy tier (Public, Anonymous, or Confidential), and optional proof (`5 MB` max), receiving a ticket code (`SLR-YYYY-XXXXXXXX`), `6` char PIN, and PDF receipt.
+2. **Council reviews and responds**: Authenticated DPM officers update stages from waiting to resolved, post official replies, or save internal notes hidden from students.
+3. **Track and export reports**: Students check live timelines or send PIN verified replies, while officers filter analytics and export CSV, Excel, or PDF summaries.
+
+![SILIRA Student to Council Workflow](/projects/silira/ticket-workflow.svg)
+
+## Operational Capabilities & Campus Service Impact
+
+SILIRA is at the prototyping stage rather than broadly deployed. Verified capabilities map directly to campus service gains:
+
+| Area | Verified Prototype Capability | What It Means for Council Operations |
+| --- | --- | --- |
+| **Zero login tracking** | Ticket lookup, printable A4 PDF receipt, `4` stage timeline, PIN verified replies, and hidden internal notes | Cuts repetitive status messages and keeps every clarification in one history |
+| **Three tier privacy** | Public feed, Anonymous feed masking reporter names across replies, and Confidential tickets locked by private `6` char PINs | Protects whistleblowers on sensitive cases while keeping everyday suggestions open |
+| **One click reporting** | Built in analytics (`Summary`, `Per Question`, `Individual`) with filtered CSV, multi sheet Excel, and A4 PDF exports | Replaces manual semester spreadsheet recaps with ready to share council reports |
+
+### Operational Value at Rollout
+
+If adopted daily by the council, the portal targets two practical operational outcomes:
+
+- **Auditable council handovers**: Timestamped verification and resolution logs keep case context intact when officers rotate each academic year.
+- **Lower reporting overhead**: Automatic turnaround averages and filtered exports let officers resolve issues instead of compiling tables.
+
+## Technical Highlights & Trade Offs
+
+Full source code is linked above; the November 2024 native PHP version stays archived under the `v1-php-native` Git tag.
+
+### System & Architecture Specs
+
+| Component | Verified Detail |
+| --- | --- |
+| **Stack & schema** | PHP `8.3`, Laravel `13`, Blade, Tailwind CSS `4`, MySQL `8.0`, DomPDF; `4` tables (`users`, `categories`, `reports`, `report_responses`) with composite status and privacy indexes |
+| **Privacy & files** | Bcrypt `6` char PINs guard confidential views and replies; private local uploads (`JPG`/`PNG`/`WEBP`/`PDF`) stream via `AttachmentController` with `nosniff` headers and `DB::afterCommit` cleanup |
+| **Analytics & exports** | `ReportAnalyticsService` aggregates KPIs in MySQL (`O(1)` PHP memory), streams CSV and `2` sheet SpreadsheetML Excel via `cursor()`, and escapes `=`, `+`, `-`, `@` formula cells |
+| **Hardening & tests** | `EnsureSuperAdmin` RBAC, `5` rate limiters (`5/min` login, `5/10min` submit, `30/min` lookup), `SecurityHeaders`, and `26` PHPUnit tests (`6` workflow, `13` security, `7` analytics) with `ci.yml` |
+
+### Key Engineering Trade Offs
+
+- **MySQL specific analytics**: `ReportAnalyticsService` uses `TIMESTAMPDIFF`, `WEEKDAY`, and `DATE_FORMAT`, tying runtime and tests to MySQL 8.0 instead of SQLite.
+- **Per Question cap & `.xls` format**: The lazy loaded question view caps grouping at `2,000` rows in PHP, and Excel exports stream XML SpreadsheetML `2003` to stay lightweight.
+- **Manual notifications**: Updates rely on ticket lookup, one time PIN receipts, and `wa.me` links rather than email or WhatsApp APIs, so reporters must save their receipt.
