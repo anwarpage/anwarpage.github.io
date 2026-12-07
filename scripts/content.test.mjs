@@ -9,6 +9,7 @@ import {
   splitRespectingQuotes,
   stripQuotes
 } from '../src/lib/frontmatter.ts';
+import { formatDateRange } from '../src/content/site.ts';
 import { renderMarkdownToHtml } from '../src/lib/markdown.ts';
 
 test('parseFrontmatter strips matching quotes only and preserves body', () => {
@@ -117,4 +118,35 @@ test('renderMarkdownToHtml embeds standalone YouTube URLs but leaves code blocks
   assert.match(html, /<code class="language-txt">[\s\S]*9MAKYy4xKGU[\s\S]*<\/code>/);
   assert.doesNotMatch(html, /<script/i);
   assert.doesNotMatch(html, /onerror=/i);
+});
+
+test('formatDateRange formats ISO YYYY-MM ranges and LinkedIn-style inclusive durations', () => {
+  const fixedNow = new Date(2026, 11, 7); // Dec 2026
+  assert.deepEqual(formatDateRange('2021-08', '2023-06'), {
+    period: 'Aug 2021 - Jun 2023',
+    duration: '1 yr 11 mos'
+  });
+  assert.deepEqual(formatDateRange('2025-04', '2026-01'), {
+    period: 'Apr 2025 - Jan 2026',
+    duration: '10 mos'
+  });
+  assert.deepEqual(formatDateRange('2024-08', '2024-08'), {
+    period: 'Aug 2024',
+    duration: '1 mo'
+  });
+  assert.deepEqual(formatDateRange('2022-01', '2022-12'), {
+    period: 'Jan 2022 - Dec 2022',
+    duration: '1 yr'
+  });
+  assert.deepEqual(formatDateRange('2022-01', '2023-12'), {
+    period: 'Jan 2022 - Dec 2023',
+    duration: '2 yrs'
+  });
+  assert.deepEqual(formatDateRange('2023-09', undefined, fixedNow), {
+    period: 'Sep 2023 - Present',
+    duration: '3 yrs 4 mos'
+  });
+  assert.deepEqual(formatDateRange('2023-06', '2021-08'), {
+    period: 'Jun 2023 - Aug 2021'
+  });
 });

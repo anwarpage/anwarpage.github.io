@@ -75,33 +75,119 @@ export const socialLinks = [
   { label: 'Instagram', href: 'https://instagram.com/mkaspulanwar' }
 ] as const;
 
-export const experiences = [
-  {
-    period: 'Aug 2026 to Jan 2027',
-    role: 'Data Analyst / Scientist Intern',
-    org: 'Badan Pusat Statistik (BPS)',
-    location: 'Martapura, Indonesia',
-    points: [
-      'Working with regional statistical datasets, exploratory analysis, and automated reporting workflows.'
-    ]
-  },
-  {
-    period: 'Jun 2025 to Dec 2025',
-    role: 'Google Cloud Arcade Facilitator',
-    org: 'Google Cloud Skills Boost',
-    location: 'Remote',
-    points: [
-      'Completed the Machine Learning Engineer path covering Vertex AI, BigQuery ML, and MLOps across 12 hands-on labs.',
-      'Facilitated weekly study groups for 30+ participants with practical walkthroughs and troubleshooting guides.'
-    ]
-  }
-] as const;
+export type EmploymentType =
+  | 'Full-time'
+  | 'Part-time'
+  | 'Internship'
+  | 'Contract'
+  | 'Freelance'
+  | 'Self-employed'
+  | 'Apprenticeship';
 
-export interface OrganizationEntry {
-  period: string;
+export type WorkMode = 'On-site' | 'Hybrid' | 'Remote';
+
+export type Month =
+  | '01'
+  | '02'
+  | '03'
+  | '04'
+  | '05'
+  | '06'
+  | '07'
+  | '08'
+  | '09'
+  | '10'
+  | '11'
+  | '12';
+
+export type YearMonth = `${number}-${Month}`;
+
+export interface ExperienceEntry {
+  start: YearMonth;
+  end?: YearMonth;
   role: string;
   org: string;
+  employmentType?: EmploymentType;
+  location: string;
+  workMode?: WorkMode;
+  points: readonly string[];
+}
+
+const MONTH_LABELS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec'
+] as const;
+
+function parseYearMonth(ym: YearMonth): { year: number; month: number } {
+  const [y, m] = ym.split('-').map(Number);
+  return { year: y, month: m - 1 };
+}
+
+function labelYearMonth(ym: YearMonth): string {
+  const { year, month } = parseYearMonth(ym);
+  return `${MONTH_LABELS[month]} ${year}`;
+}
+
+// shortcut: omitted `end` ("Present") resolves at static build time; rebuild when a new month starts.
+export function formatDateRange(
+  start: YearMonth,
+  end?: YearMonth,
+  now = new Date()
+): { period: string; duration?: string } {
+  const s = parseYearMonth(start);
+  const e = end ? parseYearMonth(end) : { year: now.getFullYear(), month: now.getMonth() };
+  const period = !end
+    ? `${labelYearMonth(start)} - Present`
+    : start === end
+      ? labelYearMonth(start)
+      : `${labelYearMonth(start)} - ${labelYearMonth(end)}`;
+
+  // LinkedIn counts start and end months inclusively (e.g. May to Jun = 2 mos).
+  const totalMonths = (e.year - s.year) * 12 + (e.month - s.month) + 1;
+  if (totalMonths < 1) return { period };
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts: string[] = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? 'yr' : 'yrs'}`);
+  if (months > 0) parts.push(`${months} ${months === 1 ? 'mo' : 'mos'}`);
+  return { period, duration: parts.join(' ') };
+}
+
+export const experiences: readonly ExperienceEntry[] = [
+  {
+    start: '2021-08',
+    end: '2023-06',
+    role: 'Trolley Machine Operator (prev. Production Worker & Field Tally)',
+    org: 'PT Basirih Industrial Corporation',
+    employmentType: 'Full-time',
+    location: 'Banjarmasin, Indonesia',
+    workMode: 'On-site',
+    points: [
+      'Started as a production worker supporting operators in the Sander section, then moved into a Field Tally role recording daily production output and worker attendance across the factory floor.',
+      'Later operated the Trolley machine, coordinating directly with teams across sections to keep material supply moving without interruptions.'
+    ]
+  }
+];
+
+export interface OrganizationEntry {
+  start: YearMonth;
+  end?: YearMonth;
+  role: string;
+  org: string;
+  employmentType?: EmploymentType;
   location?: string;
+  workMode?: WorkMode;
   points: readonly string[];
 }
 
@@ -118,7 +204,7 @@ export const honors: readonly HonorEntry[] = [];
 
 export const education = [
   {
-    period: 'Sep 2023 to Present',
+    period: 'Sep 2023 - Present',
     degree: 'B.Sc. in Information Technology (S.Kom)',
     school: 'Antasari State Islamic University Banjarmasin',
     meta: 'GPA 3.90 / 4.00',
@@ -126,7 +212,7 @@ export const education = [
       'Focus on machine learning, natural language processing for low-resource regional languages, database systems, and software engineering.'
   },
   {
-    period: 'Jun 2018 to Jun 2021',
+    period: 'Jun 2018 - Jun 2021',
     degree: 'Science & Mathematics (MIPA)',
     school: 'SMA Islam Al Mazaya Banjarmasin',
     meta: 'GPA 3.80 / 4.00',
