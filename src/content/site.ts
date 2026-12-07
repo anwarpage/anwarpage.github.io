@@ -198,7 +198,20 @@ export interface HonorEntry {
   note?: string;
 }
 
-export const organizations: readonly OrganizationEntry[] = [];
+export const organizations: readonly OrganizationEntry[] = [
+  {
+    start: '2025-04',
+    end: '2026-01',
+    role: 'Vice President',
+    org: 'Information Technology Student Association (HMIT UIN Antasari)',
+    location: 'Banjarbaru, Indonesia',
+    workMode: 'Hybrid',
+    points: [
+      'Co-led a 47-member student association on the 5-person executive board (BPH), coordinating 5 departments and 8 teams across research & technology, digital creative, external relations, entrepreneurship, and student affairs.',
+      'Initiated an inter-university benchmarking visit with the Information Technology study program at Universitas Lambung Mangkurat (ULM) to exchange organizational practices across campuses.'
+    ]
+  }
+];
 
 export const honors: readonly HonorEntry[] = [];
 

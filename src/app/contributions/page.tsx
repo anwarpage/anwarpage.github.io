@@ -71,20 +71,6 @@ export default function ContributionsPage() {
         </p>
       </header>
 
-      <figure className="mb-10 rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-6 py-7 sm:px-8 sm:py-8">
-        <blockquote className="font-script text-[25px] leading-[1.48] text-[var(--text-heading)] sm:text-[29px]">
-          <p className="text-pretty">
-            &ldquo;{contributionsQuote.lines[0]}
-            <br className="hidden sm:inline" /> {contributionsQuote.lines[1]}&rdquo;
-          </p>
-        </blockquote>
-
-        <figcaption className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-body text-[11.5px] text-[var(--text-nav)]">
-          <span>{contributionsQuote.author}</span>
-          <span className="text-[var(--text-nav)]/70">{contributionsQuote.source}</span>
-        </figcaption>
-      </figure>
-
       <section aria-labelledby="experience-heading">
         <h2 id="experience-heading" className="section-heading mb-5">
           Experience
@@ -136,6 +122,20 @@ export default function ContributionsPage() {
           </ol>
         </section>
       )}
+
+      <figure className="mt-12 rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-6 py-7 sm:px-8 sm:py-8">
+        <blockquote className="font-script text-[25px] leading-[1.48] text-[var(--text-heading)] sm:text-[29px]">
+          <p className="text-pretty">
+            &ldquo;{contributionsQuote.lines[0]}
+            <br className="hidden sm:inline" /> {contributionsQuote.lines[1]}&rdquo;
+          </p>
+        </blockquote>
+
+        <figcaption className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-body text-[11.5px] text-[var(--text-nav)]">
+          <span>{contributionsQuote.author}</span>
+          <span className="text-[var(--text-nav)]/70">{contributionsQuote.source}</span>
+        </figcaption>
+      </figure>
     </article>
   );
 }
