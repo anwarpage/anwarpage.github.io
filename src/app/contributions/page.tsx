@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { BackBar } from '@/components/back-bar';
+import { buildPageMetadata } from '@/content/seo';
 import {
   contributionsQuote,
   experiences,
@@ -13,10 +14,11 @@ import {
 } from '@/content/site';
 import { getLastUpdated } from '@/lib/git-dates';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Where I've contributed",
-  description: `Work experience, organizations, and honors of ${profile.name}.`
-};
+  description: `Work experience, organizations, and honors of ${profile.name}.`,
+  path: '/contributions'
+});
 
 function ContributionItem({ item }: { item: ExperienceEntry | OrganizationEntry }) {
   const { period, duration } = formatDateRange(item.start, item.end);

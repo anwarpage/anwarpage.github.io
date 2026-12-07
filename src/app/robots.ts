@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { profile } from '@/content/site';
+import { siteSeo } from '@/content/seo';
 
 export const dynamic = 'force-static';
 
@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/'
     },
-    sitemap: `${profile.siteUrl}/sitemap.xml`
+    sitemap: `${siteSeo.siteUrl}/sitemap.xml`
   };
 }

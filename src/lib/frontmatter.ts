@@ -273,10 +273,10 @@ export function coerceFrontmatter(
 export function sanitizeSafeUrl(value: unknown): string | null {
   if (typeof value !== 'string') return null;
   const trimmed = value.trim();
-  if (!trimmed) return null;
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) return null;
 
   if (trimmed.startsWith('/')) {
-    if (trimmed.startsWith('//') || trimmed.startsWith('/\\')) return null;
+    if (trimmed.startsWith('//') || trimmed.includes('\\')) return null;
     return trimmed;
   }
 

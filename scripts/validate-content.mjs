@@ -9,6 +9,7 @@ const RESERVED_SLUGS = new Set([
   'blog',
   'beliefs',
   'contributions',
+  'contact',
   'sitemap.xml',
   'robots.txt'
 ]);
@@ -48,6 +49,26 @@ function isValidIsoDate(value) {
 }
 
 const errors = [];
+
+function checkSafeUrlField(rawValue, sourceFile, fieldLabel) {
+  if (!rawValue) return;
+  const trimmed = rawValue.trim();
+  if (!trimmed) return;
+  if (trimmed.startsWith('/')) {
+    if (trimmed.startsWith('//') || trimmed.includes('\\')) {
+      errors.push(`${sourceFile}: unsafe relative URL in ${fieldLabel} "${trimmed}"`);
+    }
+    return;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      errors.push(`${sourceFile}: disallowed URL scheme in ${fieldLabel} "${trimmed}"`);
+    }
+  } catch {
+    errors.push(`${sourceFile}: invalid URL in ${fieldLabel} "${trimmed}"`);
+  }
+}
 
 function checkLocalAsset(assetPath, sourceFile, fieldLabel) {
   if (!assetPath || !assetPath.startsWith('/')) return;
@@ -90,7 +111,16 @@ function validateCollection(subdir, { checkReservedSlug = false } = {}) {
     }
 
     if (attributes.image) {
+      checkSafeUrlField(attributes.image, rel, 'frontmatter image');
       checkLocalAsset(attributes.image, rel, 'frontmatter image');
+    }
+
+    if (attributes.liveUrl) {
+      checkSafeUrlField(attributes.liveUrl, rel, 'frontmatter liveUrl');
+    }
+
+    if (attributes.mediumUrl) {
+      checkSafeUrlField(attributes.mediumUrl, rel, 'frontmatter mediumUrl');
     }
 
     // Check local markdown image references ![alt](/projects/...)

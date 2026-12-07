@@ -8,7 +8,7 @@ Minimalist editorial personal website for **M. Kaspul Anwar**, built with Next.j
 | --- | --- |
 | Homepage bio, role, featured projects, social links, experiences, education, toolkit, footer tagline | `src/content/site.ts` |
 | Beliefs & principles (`/beliefs`) | `src/content/beliefs.md` |
-| Project case studies (`/projects` & `/<slug>`) | `src/content/projects/<slug>.md` |
+| Project case studies (`/projects` & `/projects/<slug>`) | `src/content/projects/<slug>.md` |
 | Project cover images & diagrams | `public/projects/<slug>/` |
 | Blog / Medium essays (`/blog`) | `src/content/blog/<slug>.md` |
 | Homepage layout / JSX | `src/app/page.tsx` |

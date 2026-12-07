@@ -10,6 +10,7 @@ import {
   stripQuotes
 } from '../src/lib/frontmatter.ts';
 import { formatDateRange } from '../src/content/site.ts';
+import { escapeScriptJson } from '../src/lib/jsonld.ts';
 import { renderMarkdownToHtml } from '../src/lib/markdown.ts';
 
 test('parseFrontmatter strips matching quotes only and preserves body', () => {
@@ -100,6 +101,41 @@ test('sanitizeSafeUrl allows http(s) and relative paths, blocks javascript and p
   assert.equal(sanitizeSafeUrl('javascript:alert(1)'), null);
   assert.equal(sanitizeSafeUrl('//evil.com/x.png'), null);
   assert.equal(sanitizeSafeUrl('/\\evil.com'), null);
+  assert.equal(sanitizeSafeUrl('/path\\evil'), null);
+  assert.equal(sanitizeSafeUrl('/ok\nnewline'), null);
+});
+
+test('escapeScriptJson neutralizes script breakout and line separator characters', () => {
+  const payload = JSON.stringify({
+    name: '</script><script>alert(1)</script>&\u2028\u2029'
+  });
+  const escaped = escapeScriptJson(payload);
+  assert.doesNotMatch(escaped, /<\/script>/i);
+  assert.doesNotMatch(escaped, /[<>]/);
+  assert.doesNotMatch(escaped, /&/);
+  assert.doesNotMatch(escaped, /[\u2028\u2029]/);
+  assert.deepEqual(JSON.parse(escaped), JSON.parse(payload));
+});
+
+test('renderMarkdownToHtml blocks XSS, dangerous schemes, and untrusted iframes', () => {
+  const md = [
+    '[bad](javascript:alert(1))',
+    '[proto](//evil.example/phish)',
+    '<img src="data:image/svg+xml;base64,PHN2Zz4=" onerror="alert(1)">',
+    '<iframe src="https://evil.example/embed" allow="camera; microphone"></iframe>',
+    '<iframe src="https://www.youtube-nocookie.com/embed/9MAKYy4xKGU" allow="camera; geolocation"></iframe>',
+    '<button type="submit" onclick="alert(1)">Send</button>',
+    '<span style="background:url(javascript:alert(1))">styled</span>'
+  ].join('\n\n');
+
+  const html = renderMarkdownToHtml(md);
+  assert.doesNotMatch(html, /javascript:/i);
+  assert.doesNotMatch(html, /evil\.example/i);
+  assert.doesNotMatch(html, /data:image/i);
+  assert.doesNotMatch(html, /onerror=|onclick=/i);
+  assert.doesNotMatch(html, /camera|microphone|geolocation/i);
+  assert.doesNotMatch(html, /type="submit"/i);
+  assert.match(html, /<iframe[^>]+src="https:\/\/www\.youtube-nocookie\.com\/embed\/9MAKYy4xKGU"/);
 });
 
 test('renderMarkdownToHtml embeds standalone YouTube URLs but leaves code blocks untouched', () => {

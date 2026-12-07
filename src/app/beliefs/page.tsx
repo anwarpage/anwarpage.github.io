@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import { BackBar } from '@/components/back-bar';
 import { MarkdownArticle } from '@/components/markdown-article';
+import { buildPageMetadata } from '@/content/seo';
 import { profile } from '@/content/site';
 import { getBeliefsPage } from '@/lib/beliefs';
 import { getLastUpdated } from '@/lib/git-dates';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'What I believe',
-  description: `Values and principles ${profile.name} lives by.`
-};
+  description: `Values and principles ${profile.name} lives by.`,
+  path: '/beliefs'
+});
 
 export default function BeliefsPage() {
   const beliefs = getBeliefsPage();

@@ -5,7 +5,7 @@ export const profile = {
   location: 'Indonesia',
   timezone: 'UTC+8',
   email: 'mkaspulanwar2002@gmail.com',
-  siteUrl: 'https://anwarpage.github.io',
+  siteUrl: 'https://anwar.page',
   siteDescription:
     'M. Kaspul Anwar, engineer and writer working across machine learning, data, and software.',
   footerTagline: 'Keep it simple, deliver faster.'

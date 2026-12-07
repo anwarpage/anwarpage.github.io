@@ -2,14 +2,16 @@ import type { Metadata } from 'next';
 import { BackBar } from '@/components/back-bar';
 import type { ProjectCardItem } from '@/components/project-card';
 import { ProjectGallery } from '@/components/project-gallery';
+import { buildPageMetadata } from '@/content/seo';
 import { pageIntro, profile } from '@/content/site';
 import { getLastUpdated } from '@/lib/git-dates';
 import { getPublishedProjects } from '@/lib/projects';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "What I've built",
-  description: `Selected projects built by ${profile.name}.`
-};
+  description: `Selected projects built by ${profile.name}.`,
+  path: '/projects'
+});
 
 export default function ProjectsPage() {
   const projects: ProjectCardItem[] = getPublishedProjects().map(

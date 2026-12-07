@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { BackBar } from '@/components/back-bar';
+import { buildPageMetadata } from '@/content/seo';
 import { bioCopy, education, expertiseAreas, profile, toolkitGroups } from '@/content/site';
 import { getLastUpdated } from '@/lib/git-dates';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Who I am',
-  description: `Background, education, and focus of ${profile.name}.`
-};
+  description: `Background, education, and focus of ${profile.name}.`,
+  path: '/about'
+});
 
 export default function AboutPage() {
   const updated = getLastUpdated(['src/content/site.ts']);

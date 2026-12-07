@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CopyEmailButton } from '@/components/copy-email-button';
@@ -5,6 +6,7 @@ import type { ProjectCardItem } from '@/components/project-card';
 import { SocialIcon } from '@/components/social-icon';
 import { ThemeSwitch } from '@/components/theme-switch';
 import { WorkShowcase } from '@/components/work-showcase';
+import { siteSeo } from '@/content/seo';
 import {
   contentNavLinks,
   homePage,
@@ -14,6 +16,12 @@ import {
 } from '@/content/site';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getPublishedProjects } from '@/lib/projects';
+
+export const metadata: Metadata = {
+  title: { absolute: siteSeo.defaultTitle },
+  description: siteSeo.description,
+  alternates: { canonical: '/' }
+};
 
 export default function HomePage() {
   const projects = getPublishedProjects();

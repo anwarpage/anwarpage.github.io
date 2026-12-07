@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { BackBar } from '@/components/back-bar';
+import { buildPageMetadata } from '@/content/seo';
 import { mediumProfileUrl, pageIntro, profile } from '@/content/site';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getLastUpdated } from '@/lib/git-dates';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "What I've written",
-  description: `Essays by ${profile.name}.`
-};
+  description: `Essays by ${profile.name}.`,
+  path: '/blog'
+});
 
 export default function BlogPage() {
   const posts = getPublishedBlogPosts();

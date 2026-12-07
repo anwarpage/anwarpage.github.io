@@ -16,6 +16,38 @@ function escapeHtml(value: string): string {
 const YOUTUBE_URL_RE =
   /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})(?:\S*)?$/;
 
+const YOUTUBE_EMBED_SRC_RE =
+  /^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/[a-zA-Z0-9_-]{11}(?:\?[a-zA-Z0-9_=&%-]*)?$/;
+
+const SAFE_IFRAME_ALLOW =
+  'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+
+const CONTROL_CHAR_RE = /[\u0000-\u001F\u007F]/;
+
+function isSafeMarkdownHref(rawHref: string | null | undefined): boolean {
+  if (!rawHref) return false;
+  const href = rawHref.trim();
+  if (!href || CONTROL_CHAR_RE.test(href)) return false;
+
+  if (href.startsWith('#')) return true;
+  if (href.startsWith('/')) {
+    return !href.startsWith('//') && !href.includes('\\');
+  }
+
+  if (href.toLowerCase().startsWith('mailto:')) {
+    const address = href.slice('mailto:'.length);
+    const domain = address.split('@')[1] ?? '';
+    return /^[a-z0-9-]+(\.[a-z]{2,})+$/i.test(domain);
+  }
+
+  try {
+    const parsed = new URL(href);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 const renderer = new Renderer();
 
 renderer.paragraph = function ({ text, tokens }) {
@@ -35,15 +67,11 @@ renderer.code = ({ text, lang }) => {
 
 renderer.link = function ({ href, title, tokens }) {
   const text = this.parser.parseInline(tokens);
-  if (href?.startsWith('mailto:')) {
-    const address = href.slice('mailto:'.length);
-    const domain = address.split('@')[1] ?? '';
-    if (!/^[a-z0-9-]+(\.[a-z]{2,})+$/i.test(domain)) {
-      return text;
-    }
+  if (!isSafeMarkdownHref(href)) {
+    return text;
   }
   const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
-  return `<a href="${escapeHtml(href ?? '')}"${titleAttr}>${text}</a>`;
+  return `<a href="${escapeHtml((href ?? '').trim())}"${titleAttr}>${text}</a>`;
 };
 
 const markdown = new Marked({
@@ -115,9 +143,17 @@ export function renderMarkdownToHtml(content: string): string {
   const html = typeof rawHtml === 'string' ? rawHtml : '';
 
   const sanitized = sanitizeHtml(html, {
+    disallowedTagsMode: 'discard',
+    enforceHtmlBoundary: true,
     allowedTags,
     allowedAttributes,
     allowedClasses,
+    allowedSchemes: ['http', 'https', 'mailto'],
+    allowedSchemesByTag: {
+      img: ['http', 'https'],
+      iframe: ['https']
+    },
+    allowProtocolRelative: false,
     allowedStyles: {
       span: {
         color: [/^var\(--sh-[a-z-]+\)$/]
@@ -129,7 +165,8 @@ export function renderMarkdownToHtml(content: string): string {
       'www.youtube-nocookie.com',
       'youtube-nocookie.com'
     ],
-    exclusiveFilter: (frame) => frame.tag === 'iframe' && !frame.attribs.src,
+    exclusiveFilter: (frame) =>
+      frame.tag === 'iframe' && !YOUTUBE_EMBED_SRC_RE.test(frame.attribs.src ?? ''),
     transformTags: {
       a: sanitizeHtml.simpleTransform('a', {
         target: '_blank',
@@ -139,12 +176,24 @@ export function renderMarkdownToHtml(content: string): string {
         loading: 'lazy',
         decoding: 'async'
       }),
+      button: (_tagName, attribs) => ({
+        tagName: 'button',
+        attribs: {
+          ...attribs,
+          type: 'button'
+        }
+      }),
       iframe: (_tagName, attribs) => ({
         tagName: 'iframe',
         attribs: {
-          ...attribs,
+          src: attribs.src ?? '',
+          title: attribs.title || 'Embedded video',
+          allow: SAFE_IFRAME_ALLOW,
           loading: 'lazy',
-          referrerpolicy: 'strict-origin-when-cross-origin'
+          referrerpolicy: 'strict-origin-when-cross-origin',
+          ...(Object.prototype.hasOwnProperty.call(attribs, 'allowfullscreen')
+            ? { allowfullscreen: '' }
+            : {})
         }
       }),
       input: (_tagName, attribs) => ({
