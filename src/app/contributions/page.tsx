@@ -18,11 +18,12 @@ export const metadata: Metadata = {
   description: `Work experience, organizations, and honors of ${profile.name}.`
 };
 
-const META_PILL_CLASS =
-  'inline-flex items-center rounded-full border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-2 py-[1px] text-[11px] leading-[1.45] font-medium text-[var(--text-secondary)]';
-
 function ContributionItem({ item }: { item: ExperienceEntry | OrganizationEntry }) {
   const { period, duration } = formatDateRange(item.start, item.end);
+  const place =
+    item.location && item.workMode
+      ? `${item.location} (${item.workMode})`
+      : item.location || item.workMode;
 
   return (
     <li>
@@ -30,27 +31,18 @@ function ContributionItem({ item }: { item: ExperienceEntry | OrganizationEntry 
         {item.role}
       </h3>
 
-      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-body">
-        <span className="text-[14.5px] leading-[1.45] font-medium text-[var(--text-copy)]">
-          {item.org}
-        </span>
-        {item.employmentType && <span className={META_PILL_CLASS}>{item.employmentType}</span>}
-      </div>
-
-      <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 font-body text-[12.5px] leading-[1.45] tabular-nums">
-        <span className="font-medium text-[var(--text-secondary)]">{period}</span>
-        {duration && <span className="text-[var(--text-nav)]">({duration})</span>}
+      <p className="mt-0.5 font-body text-[14.5px] leading-[1.45] font-medium text-[var(--text-copy)]">
+        {item.employmentType ? `${item.org}, ${item.employmentType}` : item.org}
       </p>
 
-      {(item.location || item.workMode) && (
-        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-body">
-          {item.location && (
-            <span className="text-[12.5px] leading-[1.45] text-[var(--text-nav)]">
-              {item.location}
-            </span>
-          )}
-          {item.workMode && <span className={META_PILL_CLASS}>{item.workMode}</span>}
-        </div>
+      <p className="mt-0.5 font-body text-[13px] leading-[1.45] tabular-nums text-[var(--text-nav)]">
+        {duration ? `${period} (${duration})` : period}
+      </p>
+
+      {place && (
+        <p className="mt-0.5 font-body text-[13px] leading-[1.45] text-[var(--text-nav)]">
+          {place}
+        </p>
       )}
 
       {item.points.length > 0 && (
@@ -128,10 +120,10 @@ export default function ContributionsPage() {
                 <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
                   {item.title}
                 </h3>
-                <p className="mt-0.5 font-body text-[14px] leading-[1.45] font-medium text-[var(--text-copy)]">
+                <p className="mt-0.5 font-body text-[14.5px] leading-[1.45] font-medium text-[var(--text-copy)]">
                   {item.issuer}
                 </p>
-                <p className="mt-0.5 font-body text-[12.5px] leading-[1.45] tabular-nums text-[var(--text-nav)]">
+                <p className="mt-0.5 font-body text-[13px] leading-[1.45] tabular-nums text-[var(--text-nav)]">
                   {item.year}
                 </p>
                 {item.note && (
