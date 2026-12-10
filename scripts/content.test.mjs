@@ -12,6 +12,16 @@ import {
 import { formatDateRange } from '../src/content/site.ts';
 import { escapeScriptJson } from '../src/lib/jsonld.ts';
 import { renderMarkdownToHtml } from '../src/lib/markdown.ts';
+import {
+  clampBound,
+  computeSafeRestZones,
+  FOOTER_EDGE_MARGIN,
+  getNearestSafeRestX,
+  isInZones,
+  PET_WIDTH,
+  pickRandomSafeRestX,
+  VIEWPORT_EDGE_MARGIN
+} from '../src/lib/desk-pet-zones.ts';
 
 test('parseFrontmatter strips matching quotes only and preserves body', () => {
   const raw = [
@@ -185,4 +195,40 @@ test('formatDateRange formats ISO YYYY-MM ranges and LinkedIn-style inclusive du
   assert.deepEqual(formatDateRange('2023-06', '2021-08'), {
     period: 'Jun 2023 - Aug 2021'
   });
+});
+
+test('desk-pet zone math keeps resting positions outside desktop content and handles narrow/wide fallbacks', () => {
+  // Desktop editorial column (1280px viewport, 624px centered main content)
+  const zones = computeSafeRestZones(1280, VIEWPORT_EDGE_MARGIN, false, { left: 320, right: 944 });
+  assert.deepEqual(zones, [
+    { min: 16, max: 250 },
+    { min: 958, max: 1208 }
+  ]);
+  assert.equal(isInZones(600, zones), false);
+  assert.equal(isInZones(120, zones), true);
+  assert.equal(isInZones(1050, zones), true);
+
+  const fromLeftContent = getNearestSafeRestX(400, 1280, VIEWPORT_EDGE_MARGIN, zones, () => 0.5);
+  assert.equal(isInZones(fromLeftContent, zones), true);
+  assert.ok(fromLeftContent <= 250);
+
+  const fromRightContent = getNearestSafeRestX(880, 1280, VIEWPORT_EDGE_MARGIN, zones, () => 0.5);
+  assert.equal(isInZones(fromRightContent, zones), true);
+  assert.ok(fromRightContent >= 958);
+
+  const randomSpot = pickRandomSafeRestX(1280, 100, VIEWPORT_EDGE_MARGIN, zones, true, () => 0.5);
+  assert.equal(isInZones(randomSpot, zones), true);
+
+  // Wide gallery / narrow desktop fallback: hugs outer edges instead of center
+  const wideZones = computeSafeRestZones(800, VIEWPORT_EDGE_MARGIN, false, { left: 32, right: 768 });
+  assert.deepEqual(wideZones, [
+    { min: 16, max: 36 },
+    { min: 708, max: 728 }
+  ]);
+  assert.equal(isInZones(380, wideZones), false);
+
+  // Mobile footer & ultra-small viewport clamp safety
+  const footerZones = computeSafeRestZones(360, FOOTER_EDGE_MARGIN, true, null);
+  assert.deepEqual(footerZones, [{ min: 4, max: 300 }]);
+  assert.equal(clampBound(-20, PET_WIDTH, 40, FOOTER_EDGE_MARGIN), 4);
 });

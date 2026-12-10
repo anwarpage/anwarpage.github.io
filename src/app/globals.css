@@ -323,6 +323,32 @@ body {
   }
 }
 
+@keyframes desk-pet-chute-open {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.25, 0.15);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.1, 1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes desk-pet-hint-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .desk-pet-float {
   animation: desk-pet-float 950ms var(--ease-enter) both;
 }
@@ -335,11 +361,22 @@ body {
   animation: desk-pet-zzz 2.4s ease-in-out infinite;
 }
 
+.desk-pet-chute-open {
+  transform-origin: center bottom;
+  animation: desk-pet-chute-open 280ms var(--ease-ui) both;
+}
+
+.desk-pet-hint {
+  animation: desk-pet-hint-in 260ms var(--ease-enter) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-enter,
   .desk-pet-float,
   .desk-pet-pop,
-  .desk-pet-zzz {
+  .desk-pet-zzz,
+  .desk-pet-chute-open,
+  .desk-pet-hint {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
