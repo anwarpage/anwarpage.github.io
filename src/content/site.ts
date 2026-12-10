@@ -59,7 +59,7 @@ export const contributionsQuote = {
 export const bioCopy = {
   longParagraphs: [
     'I am M. Kaspul Anwar, a final-year Information Technology student (GPA 3.90 / 4.00) focused on turning machine learning experiments into reliable software people can actually use.',
-    'Alongside academic research in computer vision and NLP for low-resource regional languages, I intern as a Data Analyst & Scientist at Badan Pusat Statistik (BPS) Martapura and previously served as a Google Cloud Arcade Facilitator guiding 30+ learners through Vertex AI, BigQuery ML, and MLOps.',
+    'Alongside academic research in computer vision and NLP for low-resource regional languages, I work as a Data & Software Engineering Intern at Badan Pusat Statistik (BPS) Kabupaten Banjar and previously served as a Google Cloud Arcade Facilitator guiding 30+ learners through Vertex AI, BigQuery ML, and MLOps.',
     'Outside code, I care deeply about writing things down clearly, keeping systems smaller than they need to be, and building with patience.'
   ],
   portraits
@@ -165,6 +165,19 @@ export function formatDateRange(
 }
 
 export const experiences: readonly ExperienceEntry[] = [
+  {
+    start: '2026-08',
+    role: 'Data & Software Engineering Intern',
+    org: 'Badan Pusat Statistik (BPS) Kabupaten Banjar',
+    employmentType: 'Internship',
+    location: 'Martapura, Indonesia',
+    workMode: 'On-site',
+    points: [
+      'Built a local Python lookup tool (FastAPI, indexed SQLite, Tkinter) over 160,000+ business records to replace slow portal checks and Excel VLOOKUP bottlenecks during KBLI cleaning, and configured batch scripts and UI.Vision RPA workflows to handle bulk NIK updates and locked-record rollbacks.',
+      'Cleaned and reconciled 5,000+ missing identity records across 20 sub-districts alongside a fellow intern for the 2026 Economic Census (SE2026), resolved 230+ survey anomalies, standardized 605 KBLI business entries and 104 addresses, and completed 200 entity-matching and false-match checks for the Statistical Business Register (SBR).',
+      'Designed and built the MVP of PRISMA, an internal internship management system (Laravel, PostgreSQL) with multi-role RBAC, protected PDF archives, two-way blind reviews, and automated feature tests, after pivoting from an initial Auto-EDA concept to address an operational need at the office.'
+    ]
+  },
   {
     start: '2021-08',
     end: '2023-06',
