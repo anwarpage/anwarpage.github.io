@@ -597,6 +597,11 @@ export default function DeskPetCanvas({
       const p = physRef.current;
       const now = performance.now();
       const currY = window.scrollY;
+      if (document.documentElement.dataset.scrollLock === 'true') {
+        lastScrollY = currY;
+        lastScrollTs = now;
+        return;
+      }
       const dtSec = Math.max(0.016, (now - lastScrollTs) / 1000);
       const speed = Math.abs(currY - lastScrollY) / dtSec;
       lastScrollY = currY;

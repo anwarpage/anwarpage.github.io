@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { BackBar } from '@/components/back-bar';
+import { ContributionPhotos, ContributionPoints } from '@/components/contribution-entry';
 import { buildPageMetadata } from '@/content/seo';
 import {
   contributionsQuote,
@@ -9,18 +10,24 @@ import {
   organizations,
   pageIntro,
   profile,
-  type ExperienceEntry,
-  type OrganizationEntry
+  type ContributionEntry,
+  type HonorEntry
 } from '@/content/site';
 import { getLastUpdated } from '@/lib/git-dates';
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Where I've contributed",
-  description: `Work experience, organizations, and honors of ${profile.name}.`,
+  description: `Work experience, organizations, volunteering, and honors of ${profile.name}.`,
   path: '/contributions'
 });
 
-function ContributionItem({ item }: { item: ExperienceEntry | OrganizationEntry }) {
+function ContributionItem({
+  item,
+  preloadPhotos = false
+}: {
+  item: ContributionEntry;
+  preloadPhotos?: boolean;
+}) {
   const { period, duration } = formatDateRange(item.start, item.end);
   const place =
     item.location && item.workMode
@@ -47,13 +54,29 @@ function ContributionItem({ item }: { item: ExperienceEntry | OrganizationEntry 
         </p>
       )}
 
-      {item.points.length > 0 && (
-        <ul className="square-list mt-2.5 space-y-1.5 text-pretty text-[15px] leading-[1.68] text-[var(--text-copy)] sm:text-[15.5px] sm:leading-[1.7]">
-          {item.points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-      )}
+      <ContributionPoints points={item.points} />
+      <ContributionPhotos photos={item.photos} preload={preloadPhotos} />
+    </li>
+  );
+}
+
+function HonorItem({ item }: { item: HonorEntry }) {
+  return (
+    <li>
+      <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
+        {item.title}
+      </h3>
+
+      <p className="mt-0.5 font-body text-[14.5px] leading-[1.45] font-medium text-[var(--text-copy)]">
+        {item.issuer}
+      </p>
+
+      <p className="mt-0.5 font-body text-[13px] leading-[1.45] tabular-nums text-[var(--text-nav)]">
+        {item.year}
+      </p>
+
+      <ContributionPoints points={item.points} />
+      <ContributionPhotos photos={item.photos} />
     </li>
   );
 }
@@ -64,11 +87,11 @@ export default function ContributionsPage() {
   return (
     <article className="reading-column">
       <BackBar updated={updated} />
-      <header className="mb-8">
+      <header className="hero-enter mb-10" style={{ ['--enter-delay' as string]: '0ms' }}>
         <h1 className="font-heading text-[34px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
           Where I&apos;ve contributed
         </h1>
-        <p className="mt-2 text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
+        <p className="mt-2 text-pretty text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
           {pageIntro.contributions}
         </p>
       </header>
@@ -77,19 +100,23 @@ export default function ContributionsPage() {
         <h2 id="experience-heading" className="section-heading mb-5">
           Experience
         </h2>
-        <ol className="space-y-7">
-          {experiences.map((item) => (
-            <ContributionItem key={`${item.org}-${item.start}`} item={item} />
+        <ol className="flex flex-col gap-9 sm:gap-10">
+          {experiences.map((item, index) => (
+            <ContributionItem
+              key={`${item.org}-${item.start}`}
+              item={item}
+              preloadPhotos={index === 0}
+            />
           ))}
         </ol>
       </section>
 
       {organizations.length > 0 && (
-        <section aria-labelledby="organizations-heading" className="mt-10">
+        <section aria-labelledby="organizations-heading" className="mt-14 sm:mt-16">
           <h2 id="organizations-heading" className="section-heading mb-5">
-            Organizations &amp; Community
+            Organizations &amp; Volunteering
           </h2>
-          <ol className="space-y-7">
+          <ol className="flex flex-col gap-9 sm:gap-10">
             {organizations.map((item) => (
               <ContributionItem key={`${item.org}-${item.start}`} item={item} />
             ))}
@@ -98,34 +125,19 @@ export default function ContributionsPage() {
       )}
 
       {honors.length > 0 && (
-        <section aria-labelledby="honors-heading" className="mt-10">
+        <section aria-labelledby="honors-heading" className="mt-14 sm:mt-16">
           <h2 id="honors-heading" className="section-heading mb-5">
             Honors &amp; Awards
           </h2>
-          <ol className="space-y-5">
+          <ol className="flex flex-col gap-9 sm:gap-10">
             {honors.map((item) => (
-              <li key={`${item.title}-${item.year}`}>
-                <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
-                  {item.title}
-                </h3>
-                <p className="mt-0.5 font-body text-[14.5px] leading-[1.45] font-medium text-[var(--text-copy)]">
-                  {item.issuer}
-                </p>
-                <p className="mt-0.5 font-body text-[13px] leading-[1.45] tabular-nums text-[var(--text-nav)]">
-                  {item.year}
-                </p>
-                {item.note && (
-                  <p className="mt-2 text-pretty text-[15px] leading-[1.68] text-[var(--text-copy)] sm:text-[15.5px] sm:leading-[1.7]">
-                    {item.note}
-                  </p>
-                )}
-              </li>
+              <HonorItem key={`${item.title}-${item.year}`} item={item} />
             ))}
           </ol>
         </section>
       )}
 
-      <figure className="mt-12 rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-6 py-7 sm:px-8 sm:py-8">
+      <figure className="mt-14 rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-6 py-7 sm:mt-16 sm:px-8 sm:py-8">
         <blockquote className="font-script text-[25px] leading-[1.48] text-[var(--text-heading)] sm:text-[29px]">
           <p className="text-pretty">
             &ldquo;{contributionsQuote.lines[0]}

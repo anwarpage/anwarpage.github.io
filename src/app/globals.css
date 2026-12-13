@@ -186,6 +186,96 @@ body {
     filter 240ms var(--ease-ui);
 }
 
+.contribution-photo-img {
+  transition: transform 550ms var(--ease-ui);
+}
+
+.disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms var(--ease-ui),
+    opacity 200ms var(--ease-ui);
+}
+
+.disclosure-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.disclosure-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@keyframes lightbox-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lightbox-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.contribution-lightbox {
+  overscroll-behavior: contain;
+}
+
+.contribution-lightbox[open] {
+  animation: lightbox-panel-in 200ms var(--ease-enter) both;
+}
+
+.contribution-lightbox::backdrop {
+  background: rgba(18, 18, 17, 0.76);
+}
+
+.contribution-lightbox[open]::backdrop {
+  animation: lightbox-backdrop-in 180ms var(--ease-ui) both;
+}
+
+.dark .contribution-lightbox::backdrop {
+  background: rgba(8, 8, 7, 0.86);
+}
+
+.lightbox-close-btn {
+  transition: transform 180ms var(--ease-ui);
+}
+
+.lightbox-close-icon {
+  transition: transform 220ms var(--ease-ui);
+}
+
+.lightbox-close-btn:active {
+  transform: scale(0.94);
+  transition-duration: 90ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-close-btn:hover {
+    transform: scale(1.06);
+  }
+
+  .lightbox-close-btn:hover .lightbox-close-icon {
+    transform: rotate(90deg);
+  }
+
+  .lightbox-close-btn:active {
+    transform: scale(0.94);
+  }
+}
+
 .work-card:focus-visible {
   outline: 2px solid var(--text-heading);
   outline-offset: 2px;
@@ -383,6 +473,8 @@ body {
   }
 
   .tactile-btn,
+  .lightbox-close-btn,
+  .lightbox-close-icon,
   .work-card,
   .writing-row,
   .dir-link {
@@ -392,6 +484,15 @@ body {
 
   .work-card-img {
     transition-property: filter !important;
+    transform: none !important;
+  }
+
+  .contribution-photo-img,
+  .disclosure-panel,
+  .contribution-lightbox[open],
+  .contribution-lightbox[open]::backdrop {
+    animation: none !important;
+    transition: none !important;
     transform: none !important;
   }
 }
