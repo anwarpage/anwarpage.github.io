@@ -100,7 +100,7 @@ export function TechIcon({ name }: { name: string }) {
         alt=""
         width={meta.wide ? 20 : 16}
         height={16}
-        className={`max-h-full max-w-full object-contain ${toneClass}`}
+        className={`h-full w-full object-contain ${toneClass}`}
       />
     </span>
   );
