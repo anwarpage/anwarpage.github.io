@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import {
-  Atkinson_Hyperlegible,
-  La_Belle_Aurore,
-  Schibsted_Grotesk
-} from 'next/font/google';
+import { Google_Sans_Code, Google_Sans_Flex, La_Belle_Aurore } from 'next/font/google';
 import { DeskPet } from '@/components/desk-pet';
 import { Providers } from '@/components/providers';
 import { SiteFooter } from '@/components/site-footer';
@@ -12,19 +8,23 @@ import { profile } from '@/content/site';
 import { escapeScriptJson } from '@/lib/jsonld';
 import './globals.css';
 
-const schibstedGrotesk = Schibsted_Grotesk({
+const googleSansFlex = Google_Sans_Flex({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-schibsted-grotesk',
-  display: 'swap'
+  weight: 'variable',
+  axes: ['ROND', 'slnt'],
+  variable: '--font-google-sans-flex',
+  display: 'swap',
+  fallback: ['ui-sans-serif', 'system-ui', 'sans-serif']
 });
 
-const atkinsonHyperlegible = Atkinson_Hyperlegible({
+const googleSansCode = Google_Sans_Code({
   subsets: ['latin'],
-  weight: ['400', '700'],
+  weight: 'variable',
   style: ['normal', 'italic'],
-  variable: '--font-atkinson-hyperlegible',
-  display: 'swap'
+  variable: '--font-google-sans-code',
+  display: 'swap',
+  preload: false,
+  fallback: ['ui-monospace', 'SFMono-Regular', 'SF Mono', 'Menlo', 'Consolas', 'monospace']
 });
 
 const laBelleAurore = La_Belle_Aurore({
@@ -107,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${schibstedGrotesk.variable} ${atkinsonHyperlegible.variable} ${laBelleAurore.variable}`}
+      className={`${googleSansFlex.variable} ${googleSansCode.variable} ${laBelleAurore.variable}`}
     >
       <head>
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />

@@ -36,7 +36,7 @@ export default function ProjectsPage() {
         projects={projects}
         header={
           <>
-            <h1 className="font-heading text-[34px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
+            <h1 className="font-heading text-[34px] leading-[1.15] font-[620] tracking-[-0.025em] text-[var(--text-heading)] sm:text-[38px]">
               What I&apos;ve built
             </h1>
             <p className="mt-2 max-w-xl text-[15px] leading-[1.68] text-[var(--text-secondary)] sm:text-[15.5px] sm:leading-[1.7]">

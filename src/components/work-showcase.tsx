@@ -54,7 +54,7 @@ export function WorkShowcase({
           href="/projects"
           className="work-card group mt-4 flex min-h-11 w-full flex-col gap-0.5 rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-4 py-3.5 no-underline sm:flex-row sm:items-center sm:justify-between sm:gap-4"
         >
-          <span className="font-heading text-[15.5px] font-semibold tracking-[-0.02em] text-[var(--text-heading)] decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
+          <span className="font-heading text-[15.5px] font-[550] tracking-[-0.015em] text-[var(--text-heading)] decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
             Browse all {totalCount} projects
           </span>
           <span className="font-body text-[13px] tabular-nums text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-heading)]">

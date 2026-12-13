@@ -12,7 +12,7 @@ Minimalist editorial personal website for **M. Kaspul Anwar**, built with Next.j
 | Project cover images & diagrams | `public/projects/<slug>/` |
 | Blog / Medium essays (`/blog`) | `src/content/blog/<slug>.md` |
 | Homepage layout / JSX | `src/app/page.tsx` |
-| Visual tokens & typography (`Schibsted Grotesk` + `Atkinson Hyperlegible` + `La Belle Aurore`) | `src/app/globals.css` & `BRAND_GUIDELINES.md` |
+| Visual tokens & typography (`Google Sans Flex` + `Google Sans Code` + `La Belle Aurore`) | `src/app/globals.css`, `src/app/layout.tsx` & `BRAND_GUIDELINES.md` |
 
 ## Commands
 

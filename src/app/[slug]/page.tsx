@@ -42,7 +42,7 @@ export default async function LegacyProjectRedirectPage({
       <meta httpEquiv="refresh" content={`0;url=${target}`} />
       <StaticRedirect to={target} />
       <BackBar href="/projects" label="Projects" />
-      <h1 className="font-heading text-[28px] leading-[1.2] font-bold tracking-[-0.03em] text-[var(--text-heading)]">
+      <h1 className="font-heading text-[28px] leading-[1.2] font-[620] tracking-[-0.025em] text-[var(--text-heading)]">
         Redirecting to {project.shortTitle}…
       </h1>
       <p className="mt-2 text-[15px] text-[var(--text-secondary)]">

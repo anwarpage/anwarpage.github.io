@@ -86,7 +86,7 @@ export default function HomePage() {
           <div className="min-w-0">
             <h1
               id="hero-heading"
-              className="font-heading text-[24px] leading-[1.16] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[28px]"
+              className="font-heading text-[24px] leading-[1.16] font-[620] tracking-[-0.025em] text-[var(--text-heading)] sm:text-[28px]"
             >
               {profile.name}
             </h1>
@@ -214,7 +214,7 @@ export default function HomePage() {
               </div>
 
               <div className="min-w-0">
-                <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)] sm:text-[17px]">
+                <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-[550] tracking-[-0.015em] text-[var(--text-heading)] sm:text-[17px]">
                   <span className="decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
                     {post.title}
                   </span>

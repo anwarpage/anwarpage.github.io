@@ -104,7 +104,7 @@ export default async function ProjectPage({
         className="hero-enter mb-6 sm:mb-7"
         style={{ ['--enter-delay' as string]: '0ms' }}
       >
-        <h1 className="text-balance font-heading text-[32px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
+        <h1 className="text-balance font-heading text-[32px] leading-[1.15] font-[620] tracking-[-0.025em] text-[var(--text-heading)] sm:text-[38px]">
           {project.title}
         </h1>
         <time

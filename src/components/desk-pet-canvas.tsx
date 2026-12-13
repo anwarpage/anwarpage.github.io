@@ -1553,7 +1553,7 @@ export default function DeskPetCanvas({
             aria-hidden="true"
             className={`${
               emote.kind === 'pop' ? 'desk-pet-pop' : 'desk-pet-float'
-            } pointer-events-none absolute z-20 ${emoteTopClass} ${headSideClass} font-mono text-[12px] font-semibold leading-none text-[var(--text-heading)]`}
+            } pointer-events-none absolute z-20 ${emoteTopClass} ${headSideClass} font-body text-[12px] font-[550] leading-none text-[var(--text-heading)]`}
           >
             {emote.symbol}
           </span>
@@ -1562,7 +1562,7 @@ export default function DeskPetCanvas({
         {showSleepingZ && !emote && !reducedMotion && (
           <span
             aria-hidden="true"
-            className={`desk-pet-zzz pointer-events-none absolute top-2 z-20 ${zzzSideClass} font-mono text-[10px] leading-none text-[var(--text-nav)]`}
+            className={`desk-pet-zzz pointer-events-none absolute top-2 z-20 ${zzzSideClass} font-body text-[10px] leading-none text-[var(--text-nav)]`}
           >
             z
           </span>

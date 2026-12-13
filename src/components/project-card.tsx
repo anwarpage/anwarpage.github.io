@@ -42,7 +42,7 @@ export function ProjectCard({
 
       <div className="flex flex-1 flex-col justify-between px-2.5 pt-3.5 pb-2 sm:px-2 sm:pt-3 sm:pb-1.5">
         <div>
-          <h3 className="font-heading text-[17px] leading-[1.3] font-semibold tracking-[-0.02em] text-[var(--text-heading)] sm:text-[16.5px]">
+          <h3 className="font-heading text-[17px] leading-[1.3] font-[550] tracking-[-0.015em] text-[var(--text-heading)] sm:text-[16.5px]">
             {project.shortTitle}
           </h3>
 

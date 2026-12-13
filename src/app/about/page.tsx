@@ -19,7 +19,7 @@ export default function AboutPage() {
     <article className="reading-column">
       <BackBar updated={updated} />
       <header className="mb-8">
-        <h1 className="font-heading text-[34px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
+        <h1 className="font-heading text-[34px] leading-[1.15] font-[620] tracking-[-0.025em] text-[var(--text-heading)] sm:text-[38px]">
           Who I am
         </h1>
       </header>
@@ -62,7 +62,7 @@ export default function AboutPage() {
         {education.map((item) => (
           <div key={item.school}>
             <div className="flex flex-col justify-between gap-0.5 sm:flex-row sm:items-baseline">
-              <h3 className="text-[16.5px] font-semibold text-[var(--text-heading)]">
+              <h3 className="text-[16.5px] font-[550] tracking-[-0.015em] text-[var(--text-heading)]">
                 {item.school}
               </h3>
               <span className="font-body text-[13px] text-[var(--text-nav)]">{item.period}</span>
@@ -84,7 +84,7 @@ export default function AboutPage() {
         <ul className="square-list space-y-2.5 text-[15.5px] leading-[1.7] text-[var(--text-copy)]">
           {expertiseAreas.map((area) => (
             <li key={area.title}>
-              <strong className="font-semibold text-[var(--text-heading)]">{area.title}:</strong>{' '}
+              <strong className="font-[550] text-[var(--text-heading)]">{area.title}:</strong>{' '}
               {area.detail}
             </li>
           ))}

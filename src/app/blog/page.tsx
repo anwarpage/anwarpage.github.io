@@ -19,7 +19,7 @@ export default function BlogPage() {
     <article className="reading-column">
       <BackBar updated={updated} />
       <header className="mb-8">
-        <h1 className="font-heading text-[34px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
+        <h1 className="font-heading text-[34px] leading-[1.15] font-[620] tracking-[-0.025em] text-[var(--text-heading)] sm:text-[38px]">
           What I&apos;ve written
         </h1>
         <p className="mt-2 text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
@@ -44,7 +44,7 @@ export default function BlogPage() {
               </div>
 
               <div className="min-w-0">
-                <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)] sm:text-[17px]">
+                <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-[550] tracking-[-0.015em] text-[var(--text-heading)] sm:text-[17px]">
                   <span className="decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
                     {post.title}
                   </span>

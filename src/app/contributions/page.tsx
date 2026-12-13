@@ -35,7 +35,7 @@ function ContributionItem({
 
   return (
     <li>
-      <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
+      <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-[550] tracking-[-0.015em] text-[var(--text-heading)]">
         {item.role}
       </h3>
 
@@ -62,7 +62,7 @@ function ContributionItem({
 function HonorItem({ item }: { item: HonorEntry }) {
   return (
     <li>
-      <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-heading)]">
+      <h3 className="text-pretty font-heading text-[16.5px] leading-[1.35] font-[550] tracking-[-0.015em] text-[var(--text-heading)]">
         {item.title}
       </h3>
 
@@ -87,7 +87,7 @@ export default function ContributionsPage() {
     <article className="reading-column">
       <BackBar updated={updated} />
       <header className="hero-enter mb-10" style={{ ['--enter-delay' as string]: '0ms' }}>
-        <h1 className="font-heading text-[34px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
+        <h1 className="font-heading text-[34px] leading-[1.15] font-[620] tracking-[-0.025em] text-[var(--text-heading)] sm:text-[38px]">
           Where I&apos;ve contributed
         </h1>
         <p className="mt-2 text-pretty text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">

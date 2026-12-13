@@ -20,7 +20,7 @@ export default function BeliefsPage() {
     <article className="reading-column">
       <BackBar updated={updated} />
       <header className="mb-8">
-        <h1 className="font-heading text-[34px] leading-[1.15] font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[38px]">
+        <h1 className="font-heading text-[34px] leading-[1.15] font-[620] tracking-[-0.025em] text-[var(--text-heading)] sm:text-[38px]">
           {beliefs.title}
         </h1>
         <p className="mt-2 text-[15.5px] leading-[1.7] text-[var(--text-secondary)]">
