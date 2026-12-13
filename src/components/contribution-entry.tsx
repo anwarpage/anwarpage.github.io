@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useId, useRef, useState } from 'react';
-import type { ContributionPhoto } from '@/content/site';
+import type { ContributionPhoto } from '@/content/contributions';
 
 const SCROLL_KEYS = new Set([
   'ArrowUp',

@@ -8,11 +8,10 @@ import {
   formatDateRange,
   honors,
   organizations,
-  pageIntro,
-  profile,
   type ContributionEntry,
   type HonorEntry
-} from '@/content/site';
+} from '@/content/contributions';
+import { pageIntro, profile } from '@/content/site';
 import { getLastUpdated } from '@/lib/git-dates';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -82,7 +81,7 @@ function HonorItem({ item }: { item: HonorEntry }) {
 }
 
 export default function ContributionsPage() {
-  const updated = getLastUpdated(['src/content/site.ts']);
+  const updated = getLastUpdated(['src/content/contributions.ts']);
 
   return (
     <article className="reading-column">

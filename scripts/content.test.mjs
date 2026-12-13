@@ -9,7 +9,7 @@ import {
   splitRespectingQuotes,
   stripQuotes
 } from '../src/lib/frontmatter.ts';
-import { formatDateRange } from '../src/content/site.ts';
+import { formatDateRange } from '../src/content/contributions.ts';
 import { escapeScriptJson } from '../src/lib/jsonld.ts';
 import { renderMarkdownToHtml } from '../src/lib/markdown.ts';
 import {

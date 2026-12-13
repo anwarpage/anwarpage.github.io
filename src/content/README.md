@@ -7,7 +7,8 @@ All portfolio content is managed directly in VS Code and committed to Git — no
 - `src/content/projects/<slug>.md` — Project case studies (listed on `/projects`, rendered at `/<slug>`)
 - `src/content/blog/<slug>.md` — Blog / Medium essay entries (listed on `/` and `/blog`)
 - `src/content/beliefs.md` — Beliefs & principles page (rendered at `/beliefs`)
-- `src/content/site.ts` — Profile, homepage intro, featured project slugs, page intros, experiences, education, toolkit, and social links
+- `src/content/site.ts` — Profile, homepage intro, featured project slugs, page intros, education, toolkit, and social links
+- `src/content/contributions.ts` — Work experiences, organizations, honors, quote, and date-range formatting (rendered at `/contributions`)
 - `public/projects/<slug>/` — All cover images (`cover.avif` / `cover.png`) and diagrams for that project
 
 ## Quick Commands
