@@ -1,5 +1,5 @@
 ---
-title: SIKOPLING
+title: Sikopling
 description: A public portal where applicants check environmental permit status online and officers manage queues in one place.
 date: 2026-04-01
 category: Web

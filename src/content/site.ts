@@ -78,7 +78,7 @@ export const socialLinks = [
   { label: 'LinkedIn', href: 'https://linkedin.com/in/mkaspulanwar' },
   { label: 'Medium', href: mediumProfileUrl },
   { label: 'YouTube', href: 'https://www.youtube.com/@mkaspulanwar' },
-  { label: 'Instagram', href: 'https://instagram.com/mkaspulanwar' }
+  { label: 'Instagram', href: 'https://instagram.com/letanwar' }
 ] as const;
 
 export const education = [
