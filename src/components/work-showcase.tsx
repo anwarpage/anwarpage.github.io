@@ -1,20 +1,46 @@
 import Link from 'next/link';
 import { ProjectCard, type ProjectCardItem } from '@/components/project-card';
 
+const categoryListFormatter = new Intl.ListFormat('en', {
+  style: 'long',
+  type: 'conjunction'
+});
+
+function formatCategoryList(categories: readonly string[]): string {
+  return categoryListFormatter.format(
+    categories.map((cat) => (cat === 'Machine Learning' ? 'ML' : cat))
+  );
+}
+
 export function WorkShowcase({
   projects,
-  totalCount
+  totalCount,
+  remainingCategories = []
 }: {
   projects: ProjectCardItem[];
   totalCount: number;
+  remainingCategories?: readonly string[];
 }) {
   if (projects.length === 0) return null;
 
+  const remainingCount = Math.max(0, totalCount - projects.length);
+  const categorySummary = formatCategoryList(remainingCategories);
+  const remainingText = categorySummary
+    ? `${remainingCount} more across ${categorySummary}`
+    : `${remainingCount} more in the archive`;
+
   return (
     <div>
-      <h2 id="project-heading" className="section-heading mb-5">
-        Selected work
-      </h2>
+      <div className="mb-5 flex items-baseline justify-between gap-4">
+        <h2 id="project-heading" className="section-heading">
+          Selected work
+        </h2>
+        {remainingCount > 0 && (
+          <p className="font-body text-[13px] tabular-nums text-[var(--text-nav)]">
+            {projects.length} of {totalCount}
+          </p>
+        )}
+      </div>
 
       {/* Crafted 2x2 equal-proportion grid */}
       <div className="work-grid grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4">
@@ -23,15 +49,18 @@ export function WorkShowcase({
         ))}
       </div>
 
-      {totalCount > projects.length && (
-        <p className="mt-3 font-body text-[14px] text-[var(--text-secondary)] sm:mt-5">
-          <Link
-            href="/projects"
-            className="soft-link inline-flex min-h-11 items-center tabular-nums sm:min-h-0"
-          >
-            View all {totalCount} projects
-          </Link>
-        </p>
+      {remainingCount > 0 && (
+        <Link
+          href="/projects"
+          className="work-card group mt-4 flex min-h-11 w-full flex-col gap-0.5 rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-4 py-3.5 no-underline sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+        >
+          <span className="font-heading text-[15.5px] font-semibold tracking-[-0.02em] text-[var(--text-heading)] decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
+            Browse all {totalCount} projects
+          </span>
+          <span className="font-body text-[13px] tabular-nums text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--text-heading)]">
+            {remainingText}
+          </span>
+        </Link>
       )}
     </div>
   );

@@ -2,9 +2,9 @@
 
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { ProjectCard, type ProjectCardItem } from '@/components/project-card';
+import { sortProjectCategories } from '@/content/site';
 
 const ALL_CATEGORY = 'All';
-const PREFERRED_CATEGORY_ORDER = ['Machine Learning', 'Web', 'Mobile', 'Systems'] as const;
 
 const GALLERY_IMAGE_SIZES =
   '(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) calc(50vw - 40px), (max-width: 1280px) calc(33.33vw - 38px), 348px';
@@ -30,20 +30,9 @@ function buildCategoryOptions(projects: ProjectCardItem[]): CategoryOption[] {
     }
   }
 
-  const orderedLabels: string[] = [];
-  for (const preferred of PREFERRED_CATEGORY_ORDER) {
-    if (counts.has(preferred)) {
-      orderedLabels.push(preferred);
-    }
-  }
-
-  const extraLabels = Array.from(counts.keys())
-    .filter((label) => !orderedLabels.includes(label))
-    .sort((a, b) => a.localeCompare(b));
-
   return [
     { label: ALL_CATEGORY, slug: '', count: projects.length },
-    ...[...orderedLabels, ...extraLabels].map((label) => ({
+    ...sortProjectCategories(counts.keys()).map((label) => ({
       label,
       slug: slugifyCategory(label),
       count: counts.get(label) ?? 0

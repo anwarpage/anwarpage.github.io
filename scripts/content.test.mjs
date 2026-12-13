@@ -10,6 +10,7 @@ import {
   stripQuotes
 } from '../src/lib/frontmatter.ts';
 import { formatDateRange } from '../src/content/contributions.ts';
+import { sortProjectCategories } from '../src/content/site.ts';
 import { escapeScriptJson } from '../src/lib/jsonld.ts';
 import { renderMarkdownToHtml } from '../src/lib/markdown.ts';
 import {
@@ -231,4 +232,12 @@ test('desk-pet zone math keeps resting positions outside desktop content and han
   const footerZones = computeSafeRestZones(360, FOOTER_EDGE_MARGIN, true, null);
   assert.deepEqual(footerZones, [{ min: 4, max: 300 }]);
   assert.equal(clampBound(-20, PET_WIDTH, 40, FOOTER_EDGE_MARGIN), 4);
+});
+
+test('sortProjectCategories orders preferred categories first, deduplicates, and sorts extras alphabetically', () => {
+  assert.deepEqual(
+    sortProjectCategories(['Systems', 'Robotics', 'Web', 'Data', 'Machine Learning', 'Web']),
+    ['Machine Learning', 'Web', 'Systems', 'Data', 'Robotics']
+  );
+  assert.deepEqual(sortProjectCategories([]), []);
 });

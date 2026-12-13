@@ -52,7 +52,7 @@ export function ProjectCard({
         </div>
 
         <div className="mt-3.5 flex items-center justify-between gap-3 font-body text-[12.5px] text-[var(--text-nav)] sm:text-[12px]">
-          <span className="truncate">{project.categories.join(' · ')}</span>
+          <span className="truncate">{project.categories.join(', ')}</span>
           <time dateTime={project.date} className="shrink-0 tabular-nums">
             {project.year}
           </time>

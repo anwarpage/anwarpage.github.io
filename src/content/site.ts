@@ -25,12 +25,27 @@ const portraits = [
   { src: '/profile/profile-3.avif', alt: 'M. Kaspul Anwar candid portrait' }
 ] as const;
 
+export const PREFERRED_CATEGORY_ORDER = ['Machine Learning', 'Web', 'Mobile', 'Systems'] as const;
+
+const PREFERRED_CATEGORY_SET: ReadonlySet<string> = new Set(PREFERRED_CATEGORY_ORDER);
+
+export function sortProjectCategories(categories: Iterable<string>): string[] {
+  const unique = new Set(categories);
+  return [
+    ...PREFERRED_CATEGORY_ORDER.filter((cat) => unique.has(cat)),
+    ...Array.from(unique)
+      .filter((cat) => !PREFERRED_CATEGORY_SET.has(cat))
+      .sort((a, b) => a.localeCompare(b))
+  ];
+}
+
 export const homePage = {
   avatar: { src: '/profile/avatar.avif', alt: portraits[2].alt },
   introParagraphs: [
     "I'm a final-year Information Technology student at Antasari State Islamic University Banjarmasin. I help teams and organizations build practical AI solutions, automate repetitive work, and ship reliable software.",
     'Most of my work sits between computer vision, data systems, and web engineering. I care about keeping systems small and dependable, and I write about the trade-offs behind them.'
   ],
+  aboutCtaLabel: 'Read my background',
   featuredProjectSlugs: [
     'sumify',
     'sikopling',

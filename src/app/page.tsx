@@ -12,7 +12,8 @@ import {
   homePage,
   mediumProfileUrl,
   profile,
-  socialLinks
+  socialLinks,
+  sortProjectCategories
 } from '@/content/site';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getPublishedProjects } from '@/lib/projects';
@@ -38,6 +39,12 @@ export default function HomePage() {
       description,
       imageUrl
     }));
+  const featuredSlugSet = new Set(featuredProjects.map((item) => item.slug));
+  const remainingProjects = projects.filter((item) => !featuredSlugSet.has(item.slug));
+  const remainingCategories = sortProjectCategories(
+    remainingProjects.flatMap((item) => item.categories)
+  );
+  const exploreLinks = contentNavLinks.filter((item) => item.slug !== 'about');
   const posts = getPublishedBlogPosts();
   const { avatar } = homePage;
 
@@ -64,11 +71,7 @@ export default function HomePage() {
           className="hero-enter flex items-center gap-4"
           style={{ ['--enter-delay' as string]: '0ms' }}
         >
-          <Link
-            href="/about"
-            aria-label={`About ${profile.name}`}
-            className="group relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] sm:h-16 sm:w-16"
-          >
+          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] sm:h-16 sm:w-16">
             <Image
               src={avatar.src}
               alt={avatar.alt}
@@ -76,9 +79,9 @@ export default function HomePage() {
               preload
               fetchPriority="high"
               sizes="64px"
-              className="object-cover transition-transform duration-500 ease-[var(--ease-ui)] group-hover:scale-[1.04]"
+              className="object-cover"
             />
-          </Link>
+          </div>
 
           <div className="min-w-0">
             <h1
@@ -97,11 +100,26 @@ export default function HomePage() {
           className="hero-enter mt-6 space-y-3.5 text-[15px] leading-[1.68] text-[var(--text-copy)] sm:space-y-4 sm:text-[15.5px] sm:leading-[1.72]"
           style={{ ['--enter-delay' as string]: '70ms' }}
         >
-          {homePage.introParagraphs.map((paragraph, index) => (
-            <p key={index} className="text-pretty">
-              {paragraph}
-            </p>
-          ))}
+          {homePage.introParagraphs.map((paragraph, index) => {
+            const isLast = index === homePage.introParagraphs.length - 1;
+            return (
+              <p key={index} className="text-pretty">
+                {paragraph}
+                {isLast && (
+                  <>
+                    {' '}
+                    <Link
+                      href="/about"
+                      className="soft-link whitespace-nowrap font-medium text-[var(--text-heading)]"
+                    >
+                      {homePage.aboutCtaLabel}
+                    </Link>
+                    .
+                  </>
+                )}
+              </p>
+            );
+          })}
         </div>
 
         {/* 2-column editorial directory on desktop; compact action bar + inset grouped surface on mobile */}
@@ -117,16 +135,13 @@ export default function HomePage() {
               Explore
             </p>
             <ul className="dir-list grid grid-cols-2 gap-2 sm:block sm:space-y-0.5">
-              {contentNavLinks.map((item) => (
-                  <li
-                    key={item.slug}
-                    className={item.slug === 'contributions' ? 'col-span-2 sm:col-span-1' : undefined}
-                  >
+              {exploreLinks.map((item) => (
+                  <li key={item.slug}>
                     <Link
                       href={`/${item.slug}`}
-                      className="dir-link group flex min-h-11 w-full items-center rounded-xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-3.5 py-2 font-body text-[13.5px] font-medium text-[var(--text-copy)] no-underline active:border-[var(--line-strong)] hover:text-[var(--text-heading)] sm:inline-flex sm:min-h-0 sm:w-auto sm:rounded sm:border-0 sm:bg-transparent sm:px-0 sm:py-1 sm:text-[14.5px] sm:font-normal"
+                      className="dir-link group flex h-full min-h-11 w-full items-center rounded-xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] px-3 py-2 font-body text-[13.5px] font-medium text-[var(--text-copy)] no-underline active:border-[var(--line-strong)] hover:text-[var(--text-heading)] sm:inline-flex sm:h-auto sm:min-h-0 sm:w-auto sm:rounded sm:border-0 sm:bg-transparent sm:px-0 sm:py-1 sm:text-[14.5px] sm:font-normal"
                     >
-                      <span className="truncate decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
+                      <span className="leading-[1.35] decoration-[var(--line-strong)] decoration-1 underline-offset-[0.22em] group-hover:underline">
                         {item.label}
                       </span>
                     </Link>
@@ -171,7 +186,11 @@ export default function HomePage() {
 
       {/* Selected Work: Crafted 2x2 equal grid */}
       <section aria-labelledby="project-heading" className="mt-14 sm:mt-20">
-        <WorkShowcase projects={featuredProjects} totalCount={projects.length} />
+        <WorkShowcase
+          projects={featuredProjects}
+          totalCount={projects.length}
+          remainingCategories={remainingCategories}
+        />
       </section>
 
       {/* Writing */}

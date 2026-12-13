@@ -516,18 +516,20 @@ body {
 }
 
 /* Subtle leerob-style link underlines */
-.soft-link {
-  color: var(--text-copy);
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
+@layer components {
+  .soft-link {
+    color: var(--text-copy);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
 
-.soft-link:hover {
-  color: var(--text-heading);
-  text-decoration-color: var(--text-heading);
+  .soft-link:hover {
+    color: var(--text-heading);
+    text-decoration-color: var(--text-heading);
+  }
 }
 
 /* Long-form markdown styling for case studies & notes */
