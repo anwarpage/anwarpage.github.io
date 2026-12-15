@@ -148,6 +148,19 @@ export const experiences: readonly ContributionEntry[] = [
         alt: 'Standing in safety helmet and uniform beside a production machine on the PT Basirih factory floor'
       }
     ]
+  },
+  {
+    start: '2019-08',
+    end: '2021-06',
+    role: 'Web & Content Administrator',
+    org: 'Caripengetahuan.id',
+    employmentType: 'Part-time',
+    location: 'Banjarmasin, Indonesia',
+    workMode: 'Remote',
+    points: [
+      'Co-built and ran a high-school Indonesian education blog with a classmate on Blogger using a customized paid template, growing organic reach to 1.2M+ total readers (peaking at 1,080+ concurrent online visitors) and earning Google AdSense approval to generate ad revenue.',
+      'Monitored search performance and live visitor behavior with Google Search Console, Google Analytics, and real-time traffic tracking to guide article planning, on-page SEO, and reading experience updates.'
+    ]
   }
 ];
 
@@ -168,6 +181,28 @@ export const organizations: readonly ContributionEntry[] = [
         src: '/contributions/hmit-1.avif',
         alt: 'Group portrait of HMIT UIN Antasari student association members in organization jackets'
       }
+    ]
+  },
+  {
+    start: '2024-01',
+    end: '2024-06',
+    role: 'Student Assistant (Web & Accreditation Data)',
+    org: 'Information Technology Study Program, UIN Antasari',
+    location: 'Banjarbaru, Indonesia',
+    points: [
+      'Reviewed, organized, and validated 50+ institutional accreditation documents against BAN-PT standards alongside faculty and administrative staff, supporting the study program in achieving its "Baik" accreditation rating.',
+      'Maintained and restructured pages on the official Information Technology study program website to improve content completeness and accessibility for students and visitors.'
+    ]
+  },
+  {
+    start: '2023-11',
+    end: '2024-06',
+    role: 'Vice Coordinator',
+    org: 'KIP Kuliah Scholarship Management, 2023 Cohort',
+    location: 'Banjarbaru, Indonesia',
+    points: [
+      'Reviewed and validated 450+ scholarship usage reports from 2023 cohort awardees using Microsoft Excel and structured document-checking workflows to ensure reporting accuracy and compliance.',
+      'Coordinated report verification, revision follow-ups, and approval documentation alongside university scholarship administrators.'
     ]
   }
 ];

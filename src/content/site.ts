@@ -65,7 +65,7 @@ export const pageIntro = {
 export const bioCopy = {
   longParagraphs: [
     'I am M. Kaspul Anwar, a final-year Information Technology student (GPA 3.90 / 4.00) focused on turning machine learning experiments into reliable software people can actually use.',
-    'Alongside academic research in computer vision and NLP for low-resource regional languages, I work as a Data & Software Engineering Intern at Badan Pusat Statistik (BPS) Kabupaten Banjar and previously served as a Google Cloud Arcade Facilitator guiding 30+ learners through Vertex AI, BigQuery ML, and MLOps.',
+    'Alongside academic research in computer vision and NLP for low-resource regional languages, I work as a Data & Software Engineering Intern at Badan Pusat Statistik (BPS) Kabupaten Banjar and completed the Machine Learning path of Google Cloud Arcade Facilitator 2025 across 106+ hands-on labs covering Vertex AI, BigQuery, and cloud infrastructure.',
     'Outside code, I care deeply about writing things down clearly, keeping systems smaller than they need to be, and building with patience.'
   ],
   portraits
