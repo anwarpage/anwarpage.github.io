@@ -22,10 +22,12 @@ export const metadata: Metadata = buildPageMetadata({
 
 function ContributionItem({
   item,
-  preloadPhotos = false
+  preloadPhotos = false,
+  defaultExpanded = false
 }: {
   item: ContributionEntry;
   preloadPhotos?: boolean;
+  defaultExpanded?: boolean;
 }) {
   const { period, duration } = formatDateRange(item.start, item.end);
   const place =
@@ -53,7 +55,7 @@ function ContributionItem({
         </p>
       )}
 
-      <ContributionPoints points={item.points} />
+      <ContributionPoints points={item.points} defaultExpanded={defaultExpanded} />
       <ContributionPhotos photos={item.photos} preload={preloadPhotos} />
     </li>
   );
@@ -105,6 +107,7 @@ export default function ContributionsPage() {
               key={`${item.org}-${item.start}`}
               item={item}
               preloadPhotos={index === 0}
+              defaultExpanded={index === 0}
             />
           ))}
         </ol>

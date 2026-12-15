@@ -14,8 +14,14 @@ const SCROLL_KEYS = new Set([
   ' '
 ]);
 
-export function ContributionPoints({ points }: { points: readonly string[] }) {
-  const [expanded, setExpanded] = useState(false);
+export function ContributionPoints({
+  points,
+  defaultExpanded = false
+}: {
+  points: readonly string[];
+  defaultExpanded?: boolean;
+}) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
   const panelId = useId();
 
   if (points.length === 0) return null;

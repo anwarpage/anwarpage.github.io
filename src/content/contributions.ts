@@ -210,20 +210,12 @@ export const organizations: readonly ContributionEntry[] = [
 export const honors: readonly HonorEntry[] = [
   {
     year: 'Sep 2024',
-    title: '1st Best Novelty in Science and Technology — The 8th Borneo Undergraduate Academic Forum (BUAF)',
+    title:
+      '1st Best Novelty & 3rd Best Presentation in Science and Technology — The 8th Borneo Undergraduate Academic Forum (BUAF)',
     issuer: 'Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda',
     points: [
-      'Awarded 1st Best Novelty in the Science and Technology panel at the 8th Borneo Undergraduate Academic Forum (BUAF) for my research paper, "Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin."',
-      'The paper examined the cost efficiency of on-premises, cloud, and hybrid infrastructure models for higher education institutions in Banjarmasin, presented under the forum theme "Shaping the Future of Borneo: The Role of Islamic Higher Education."'
-    ]
-  },
-  {
-    year: 'Sep 2024',
-    title: '3rd Best Presentation in Science and Technology — The 8th Borneo Undergraduate Academic Forum (BUAF)',
-    issuer: 'Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda',
-    points: [
-      'Awarded 3rd Best Presentation in the Science and Technology panel at the 8th Borneo Undergraduate Academic Forum (BUAF) for presenting my research paper, "Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin."',
-      'The presentation communicated a comparative analysis of on-premises, cloud, and hybrid infrastructure models and their potential to improve IT cost efficiency within higher education institutions in Banjarmasin.'
+      'Awarded 1st Best Novelty and 3rd Best Presentation in the Science and Technology panel at the 8th Borneo Undergraduate Academic Forum (BUAF) for my research paper, "Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin."',
+      'Examined and presented a comparative cost-efficiency analysis of on-premises, cloud, and hybrid IT infrastructure models for higher education institutions in Banjarmasin under the forum theme "Shaping the Future of Borneo: The Role of Islamic Higher Education."'
     ]
   },
   {
