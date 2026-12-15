@@ -158,7 +158,7 @@ export const experiences: readonly ContributionEntry[] = [
     location: 'Banjarmasin, Indonesia',
     workMode: 'Remote',
     points: [
-      'Co-built and ran a high-school Indonesian education blog with a classmate on Blogger using a customized paid template, growing organic reach to 1.2M+ total readers (peaking at 1,080+ concurrent online visitors) and earning Google AdSense approval to generate ad revenue.',
+      'Co-built and managed an Indonesian education blog with a classmate during high school on Blogger using a customized paid template, growing organic reach to 1.2M+ total readers (peaking at 1,080+ concurrent online visitors) and earning Google AdSense approval to generate ad revenue.',
       'Monitored search performance and live visitor behavior with Google Search Console, Google Analytics, and real-time traffic tracking to guide article planning, on-page SEO, and reading experience updates.'
     ]
   }
