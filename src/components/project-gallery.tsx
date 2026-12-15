@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { ProjectCard, type ProjectCardItem } from '@/components/project-card';
 import { sortProjectCategories } from '@/content/site';
 
@@ -56,6 +56,7 @@ export function ProjectGallery({
 }) {
   const categories = useMemo(() => buildCategoryOptions(projects), [projects]);
   const [activeCategory, setActiveCategory] = useState<string>(ALL_CATEGORY);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const syncFromUrl = () => {
@@ -87,6 +88,50 @@ export function ProjectGallery({
         : projects.filter((project) => project.categories.includes(activeCategory)),
     [activeCategory, projects]
   );
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-gallery-card]'));
+    if (cards.length === 0) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      for (const card of cards) {
+        card.dataset.reveal = 'visible';
+      }
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let batchIndex = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          el.style.setProperty('--reveal-delay', `${Math.min(batchIndex * 45, 180)}ms`);
+          el.dataset.reveal = 'visible';
+          observer.unobserve(el);
+          batchIndex++;
+        }
+      },
+      { rootMargin: '0px 0px -32px 0px', threshold: 0.05 }
+    );
+
+    const viewportCutoff = window.innerHeight * 0.98;
+    for (const card of cards) {
+      if (card.dataset.reveal === 'visible') continue;
+      if (card.getBoundingClientRect().top < viewportCutoff) {
+        card.dataset.reveal = 'visible';
+      } else {
+        card.dataset.reveal = 'pending';
+        observer.observe(card);
+      }
+    }
+
+    return () => observer.disconnect();
+  }, [filteredProjects]);
 
   return (
     <div>
@@ -134,14 +179,18 @@ export function ProjectGallery({
         {filteredProjects.length === 1 ? 'project' : 'projects'}.
       </p>
 
-      <div className="work-grid grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+      <div
+        ref={gridRef}
+        className="work-grid grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4"
+      >
         {filteredProjects.map((project, index) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            preload={index < 4}
-            imageSizes={GALLERY_IMAGE_SIZES}
-          />
+          <div key={project.slug} data-gallery-card="" className="gallery-reveal flex">
+            <ProjectCard
+              project={project}
+              loading={index < 2 ? 'eager' : 'lazy'}
+              imageSizes={GALLERY_IMAGE_SIZES}
+            />
+          </div>
         ))}
       </div>
     </div>

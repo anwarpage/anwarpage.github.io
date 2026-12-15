@@ -112,23 +112,10 @@ body {
   font-family: var(--font-body);
   font-size: 15.5px;
   line-height: 1.7;
-  font-variation-settings: 'ROND' var(--font-rond), 'slnt' 0;
-  font-synthesis-style: none;
+  font-variation-settings: 'ROND' var(--font-rond);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-@layer base {
-  em,
-  i {
-    font-style: italic;
-    font-variation-settings: 'ROND' var(--font-rond), 'slnt' -10;
-  }
-}
-
-.italic {
-  font-variation-settings: 'ROND' var(--font-rond), 'slnt' -10;
 }
 
 code,
@@ -137,7 +124,6 @@ pre,
 .font-script,
 .editorial-prose blockquote {
   font-variation-settings: normal;
-  font-synthesis-style: auto;
 }
 
 .site-shell {
@@ -381,6 +367,19 @@ pre,
   animation: hero-rise 620ms var(--ease-enter) var(--enter-delay, 0ms) both;
 }
 
+.gallery-reveal[data-reveal='pending'] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.gallery-reveal[data-reveal='visible'] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 420ms var(--ease-enter) var(--reveal-delay, 0ms),
+    transform 420ms var(--ease-enter) var(--reveal-delay, 0ms);
+}
+
 @keyframes desk-pet-float {
   0% {
     opacity: 0;
@@ -506,10 +505,12 @@ pre,
 
   .contribution-photo-img,
   .disclosure-panel,
+  .gallery-reveal,
   .contribution-lightbox[open],
   .contribution-lightbox[open]::backdrop {
     animation: none !important;
     transition: none !important;
+    opacity: 1 !important;
     transform: none !important;
   }
 }

@@ -11,9 +11,9 @@ import './globals.css';
 const googleSansFlex = Google_Sans_Flex({
   subsets: ['latin'],
   weight: 'variable',
-  axes: ['ROND', 'slnt'],
+  axes: ['ROND'],
   variable: '--font-google-sans-flex',
-  display: 'swap',
+  display: 'optional',
   fallback: ['ui-sans-serif', 'system-ui', 'sans-serif']
 });
 
@@ -22,7 +22,7 @@ const googleSansCode = Google_Sans_Code({
   weight: 'variable',
   style: ['normal', 'italic'],
   variable: '--font-google-sans-code',
-  display: 'swap',
+  display: 'fallback',
   preload: false,
   fallback: ['ui-monospace', 'SFMono-Regular', 'SF Mono', 'Menlo', 'Consolas', 'monospace']
 });
@@ -31,7 +31,7 @@ const laBelleAurore = La_Belle_Aurore({
   subsets: ['latin'],
   weight: ['400'],
   variable: '--font-la-belle-aurore',
-  display: 'swap',
+  display: 'fallback',
   preload: false
 });
 

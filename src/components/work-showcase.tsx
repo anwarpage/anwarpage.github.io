@@ -44,8 +44,8 @@ export function WorkShowcase({
 
       {/* Crafted 2x2 equal-proportion grid */}
       <div className="work-grid grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} preload={index < 2} />
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
 

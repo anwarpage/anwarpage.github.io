@@ -14,18 +14,18 @@ export interface ProjectCardItem {
 
 export function ProjectCard({
   project,
-  preload = false,
+  loading = 'lazy',
   imageSizes = '(max-width: 640px) calc(100vw - 48px), 288px'
 }: {
   project: ProjectCardItem;
-  preload?: boolean;
+  loading?: 'lazy' | 'eager';
   imageSizes?: string;
 }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
       prefetch={false}
-      className="work-card group flex flex-col rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] p-2 no-underline"
+      className="work-card group flex w-full flex-col rounded-2xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] p-2 no-underline"
     >
       {project.imageUrl && (
         <div className="relative aspect-video w-full overflow-hidden rounded-[10px] border border-[var(--line-subtle)] bg-[var(--bg)]">
@@ -33,7 +33,8 @@ export function ProjectCard({
             src={project.imageUrl}
             alt={project.title}
             fill
-            preload={preload}
+            loading={loading}
+            decoding="async"
             sizes={imageSizes}
             className="work-card-img object-cover group-hover:scale-[1.025]"
           />
