@@ -1,4 +1,4 @@
-# anwarv1
+# anwarpage.github.io
 
 Minimalist editorial personal website for **M. Kaspul Anwar**, built with Next.js 16 (App Router, static export), React 19, TypeScript, and Tailwind CSS v4.
 
