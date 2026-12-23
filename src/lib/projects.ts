@@ -141,6 +141,15 @@ export function getPublishedProjects(): ProjectSummary[] {
   });
 }
 
+export function getProjectSummaryBySlug(slug: string): ProjectSummary | null {
+  const normalized = normalizeSlug(slug);
+  const project = getAllProjects().find((item) => item.slug === normalized);
+  if (!project) return null;
+  const { body: _omit, ...summary } = project;
+  void _omit;
+  return summary;
+}
+
 export function getProjectBySlug(slug: string): ProjectDetail | null {
   const normalized = normalizeSlug(slug);
   const project = getAllProjects().find((item) => item.slug === normalized);

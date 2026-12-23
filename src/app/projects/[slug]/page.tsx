@@ -8,7 +8,11 @@ import { TechIcon } from '@/components/tech-icon';
 import { siteSeo } from '@/content/seo';
 import { profile } from '@/content/site';
 import { escapeScriptJson } from '@/lib/jsonld';
-import { getProjectBySlug, getPublishedProjects } from '@/lib/projects';
+import {
+  getProjectBySlug,
+  getProjectSummaryBySlug,
+  getPublishedProjects
+} from '@/lib/projects';
 
 export const dynamicParams = false;
 
@@ -22,7 +26,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = getProjectSummaryBySlug(slug);
   if (!project) return { title: 'Not Found', robots: { index: false, follow: false } };
 
   const path = `/projects/${project.slug}`;

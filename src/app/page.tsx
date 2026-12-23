@@ -12,8 +12,7 @@ import {
   homePage,
   mediumProfileUrl,
   profile,
-  socialLinks,
-  sortProjectCategories
+  socialLinks
 } from '@/content/site';
 import { getPublishedBlogPosts } from '@/lib/blog';
 import { getPublishedProjects } from '@/lib/projects';
@@ -39,11 +38,6 @@ export default function HomePage() {
       description,
       imageUrl
     }));
-  const featuredSlugSet = new Set(featuredProjects.map((item) => item.slug));
-  const remainingProjects = projects.filter((item) => !featuredSlugSet.has(item.slug));
-  const remainingCategories = sortProjectCategories(
-    remainingProjects.flatMap((item) => item.categories)
-  );
   const exploreLinks = contentNavLinks.filter((item) => item.slug !== 'about');
   const posts = getPublishedBlogPosts();
   const { avatar } = homePage;
@@ -193,7 +187,6 @@ export default function HomePage() {
         <WorkShowcase
           projects={featuredProjects}
           totalCount={projects.length}
-          remainingCategories={remainingCategories}
         />
       </section>
 
@@ -203,9 +196,19 @@ export default function HomePage() {
         className="hero-enter mt-14 sm:mt-20"
         style={{ ['--enter-delay' as string]: '230ms' }}
       >
-        <h2 id="writing-heading" className="section-heading mb-5">
-          Writing
-        </h2>
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="writing-heading" className="section-heading">
+            Writing
+          </h2>
+          {posts.length > homePage.maxWritingPosts && (
+            <Link
+              href="/blog"
+              className="soft-link -my-2.5 shrink-0 py-2.5 font-body text-[14px] tabular-nums sm:my-0 sm:py-0"
+            >
+              All {posts.length} essays
+            </Link>
+          )}
+        </div>
 
         <div className="writing-list space-y-6 sm:space-y-5">
           {posts.slice(0, homePage.maxWritingPosts).map((post) => (
@@ -234,17 +237,6 @@ export default function HomePage() {
             </a>
           ))}
         </div>
-
-        {posts.length > homePage.maxWritingPosts && (
-          <p className="mt-4 font-body text-[14px] text-[var(--text-secondary)] sm:mt-5">
-            <Link
-              href="/blog"
-              className="soft-link inline-flex min-h-11 items-center tabular-nums sm:min-h-0"
-            >
-              View all {posts.length} essays
-            </Link>
-          </p>
-        )}
       </section>
     </article>
   );

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BackBar } from '@/components/back-bar';
 import { StaticRedirect } from '@/components/static-redirect';
-import { getProjectBySlug, getPublishedProjects } from '@/lib/projects';
+import { getProjectSummaryBySlug, getPublishedProjects } from '@/lib/projects';
 
 export const dynamicParams = false;
 
@@ -17,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = getProjectSummaryBySlug(slug);
   if (!project) return { title: 'Not Found', robots: { index: false, follow: false } };
   return {
     title: project.title,
@@ -32,7 +32,7 @@ export default async function LegacyProjectRedirectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = getProjectSummaryBySlug(slug);
   if (!project) notFound();
 
   const target = `/projects/${project.slug}`;
