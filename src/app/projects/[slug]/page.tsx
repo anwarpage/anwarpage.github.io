@@ -118,7 +118,7 @@ export default async function ProjectPage({
       {project.imageUrl && (
         <div
           className="hero-enter relative mb-7 aspect-video w-full overflow-hidden rounded-xl border border-[var(--line-subtle)] bg-[var(--surface-subtle)] sm:mb-8"
-          style={{ ['--enter-delay' as string]: '50ms' }}
+          style={{ ['--enter-delay' as string]: '90ms' }}
         >
           <Image
             src={project.imageUrl}
@@ -134,7 +134,7 @@ export default async function ProjectPage({
       <section
         aria-label="Project overview"
         className="hero-enter mb-11 sm:mb-12"
-        style={{ ['--enter-delay' as string]: '100ms' }}
+        style={{ ['--enter-delay' as string]: '180ms' }}
       >
         <p className="text-pretty font-body text-[15.5px] leading-[1.7] text-[var(--text-secondary)] sm:text-[16px] sm:leading-[1.72]">
           {project.description}

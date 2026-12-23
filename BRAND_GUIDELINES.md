@@ -6,22 +6,22 @@ Panduan identitas visual (tipografi dan warna) untuk website personal dan karya 
 
 ## 1. Karakter Visual
 
-- **Arah desain:** *Scandinavian Minimalist / Modern Product Builder* — jujur, bersih, fokus pada keterbacaan tulisan panjang, dengan karakter modern tech berujung sedikit membulat dan sentuhan manusiawi melalui aksen tulisan tangan.
-- **Prinsip utama:** Disiplin menggunakan **1 keluarga variable sans modern (`Google Sans Flex`, `ROND: 60`)** untuk seluruh struktur heading & isi, dipadukan dengan **`Google Sans Code`** (lazy-loaded) untuk kode dan **1 aksen tulisan tangan (`La Belle Aurore`)**—kohesif, presisi, dan bebas klise font generik/template.
+- **Arah desain:** *Scandinavian Minimalist / Modern Product Builder* — jujur, bersih, fokus pada keterbacaan tulisan panjang, dengan karakter modern tech yang presisi dan sentuhan manusiawi melalui aksen tulisan tangan.
+- **Prinsip utama:** Disiplin menggunakan **1 keluarga variable sans modern (`Geist`)** untuk seluruh struktur heading & isi, dipadukan dengan **`Geist Mono`** (lazy-loaded) yang satu DNA untuk kode dan **1 aksen tulisan tangan (`La Belle Aurore`)**—ringan, tajam, dan tanpa *workaround* fallback manual.
 
 ---
 
 ## 2. Tipografi (Final)
 
-Konfigurasi font **Google Sans Flex** (*variable*, axis `ROND`, `display: 'optional'`), **Google Sans Code** (*variable*, `preload: false`, `display: 'fallback'`), dan **La Belle Aurore** (`preload: false`, `display: 'fallback'`) dimuat melalui `next/font/google` di `src/app/layout.tsx` (otomatis di-subset `latin` dan di-self-host saat build), lalu dipetakan ke CSS token di `src/app/globals.css`.
+Konfigurasi font **Geist** (*variable*, `display: 'swap'`, *auto-fallback* metrik bawaan `next/font/google`), **Geist Mono** (*variable*, `preload: false`, `display: 'swap'`), dan **La Belle Aurore** (`preload: false`, `display: 'swap'`) dimuat melalui `next/font/google` di `src/app/layout.tsx` (otomatis di-subset `latin` dan di-self-host saat build), lalu dipetakan ke CSS token di `src/app/globals.css`.
 
 ### Daftar Font Utama
 
 | Peran | Font | Weight & Style | Token CSS / Tailwind | Penggunaan |
 | :--- | :--- | :--- | :--- | :--- |
-| **Heading** | **Google Sans Flex** *(Variable, `ROND: 60`)* | `580, 620` | `--font-heading` / `font-heading` | Judul hero/halaman (`h1` `620`, `-0.025em`) serta heading section (`.section-heading` & `h2` artikel `580`, `-0.02em`) |
-| **Body & UI** | **Google Sans Flex** *(Variable, `ROND: 60`)* | `400, 500, 550` | `--font-body` / `font-body` | Teks paragraf utama (`body` `400`), navigasi/CTA (`500`), sub-heading (`h3`), judul kartu, `strong`, dan `th` tabel (`550`, `-0.015em`) |
-| **Code / Mono** | **Google Sans Code** *(Variable, `preload: false`)* | `300–800` (normal & true italic) | `--font-mono` / `font-mono` | Inline `<code>`, blok `<pre>`, dan elemen monospace teknis agar satu DNA geometris dengan teks utama |
+| **Heading** | **Geist** *(Variable)* | `580, 620` | `--font-heading` / `font-heading` | Judul hero/halaman (`h1` `620`, `-0.025em`) serta heading section (`.section-heading` & `h2` artikel `580`, `-0.02em`) |
+| **Body & UI** | **Geist** *(Variable)* | `400, 500, 550` | `--font-body` / `font-body` | Teks paragraf utama (`body` `400`), navigasi/CTA (`500`), sub-heading (`h3`), judul kartu, `strong`, dan `th` tabel (`550`, `-0.015em`) |
+| **Code / Mono** | **Geist Mono** *(Variable, `preload: false`)* | `100–900` | `--font-mono` / `font-mono` | Inline `<code>`, blok `<pre>`, dan elemen monospace teknis agar satu DNA dengan teks utama |
 | **Accent / Script** | **La Belle Aurore** | `400` (normal) | `--font-script` / `font-script` | Kutipan (`blockquote`), nama di hero, tagline footer, dan highlight personal yang unik |
 
 ### Type Scale (Skala Ukuran & Tangga Bobot Variable)
@@ -37,14 +37,14 @@ Konfigurasi font **Google Sans Flex** (*variable*, axis `ROND`, `display: 'optio
 
 ### Fallback & Code Stack
 
-- **Heading fallback:** `ui-sans-serif, system-ui, sans-serif`
-- **Body fallback:** `ui-sans-serif, system-ui, sans-serif`
+- **Heading fallback:** `Geist Fallback` *(otomatis dari `next/font/google`)*, `ui-sans-serif, system-ui, sans-serif`
+- **Body fallback:** `Geist Fallback` *(otomatis dari `next/font/google`)*, `ui-sans-serif, system-ui, sans-serif`
 - **Accent fallback:** `cursive`
-- **Code fallback (`<code>` & `<pre>`):** `ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace`
+- **Code fallback (`<code>` & `<pre>`):** `Geist Mono Fallback` *(otomatis dari `next/font/google`)*, `ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace`
 
 ### Aturan Penggunaan Tipografi
 
-1. **Jaga tangga bobot *Balanced Editorial Craft* (`620` → `580` → `550` → `500` → `400`) & axis `ROND` (`--font-rond: 60`):** Manfaatkan sumbu kontinu *variable font* `Google Sans Flex` alih-alih `700` (`font-bold`) agar judul tetap tegas namun halus di Dark Mode, dengan ujung sedikit membulat yang presisi (tanpa axis `slnt` agar ukuran font tetap ramping).
+1. **Jaga tangga bobot *Balanced Editorial Craft* (`620` → `580` → `550` → `500` → `400`):** Manfaatkan sumbu kontinu *variable font* `Geist` alih-alih `700` (`font-bold`) agar judul tetap tegas namun halus di Dark Mode tanpa *halation*.
 2. **Jangan** memakai `font-script` (La Belle Aurore) pada ukuran kecil (`< 18px`) atau untuk teks navigasi/UI agar keterbacaan tetap terjaga.
 3. Gunakan `tabular-nums` pada tahun dan angka di daftar proyek/tulisan atau tabel agar sejajar rapi.
 

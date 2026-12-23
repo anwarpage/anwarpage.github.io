@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Google_Sans_Code, Google_Sans_Flex, La_Belle_Aurore } from 'next/font/google';
+import { Geist, Geist_Mono, La_Belle_Aurore } from 'next/font/google';
 import { DeskPet } from '@/components/desk-pet';
 import { Providers } from '@/components/providers';
 import { SiteFooter } from '@/components/site-footer';
@@ -8,30 +8,24 @@ import { profile } from '@/content/site';
 import { escapeScriptJson } from '@/lib/jsonld';
 import './globals.css';
 
-const googleSansFlex = Google_Sans_Flex({
+const geist = Geist({
   subsets: ['latin'],
-  weight: 'variable',
-  axes: ['ROND'],
-  variable: '--font-google-sans-flex',
-  display: 'optional',
-  fallback: ['ui-sans-serif', 'system-ui', 'sans-serif']
+  variable: '--font-geist',
+  display: 'swap'
 });
 
-const googleSansCode = Google_Sans_Code({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  weight: 'variable',
-  style: ['normal', 'italic'],
-  variable: '--font-google-sans-code',
-  display: 'fallback',
-  preload: false,
-  fallback: ['ui-monospace', 'SFMono-Regular', 'SF Mono', 'Menlo', 'Consolas', 'monospace']
+  variable: '--font-geist-mono',
+  display: 'swap',
+  preload: false
 });
 
 const laBelleAurore = La_Belle_Aurore({
   subsets: ['latin'],
   weight: ['400'],
   variable: '--font-la-belle-aurore',
-  display: 'fallback',
+  display: 'swap',
   preload: false
 });
 
@@ -107,7 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${googleSansFlex.variable} ${googleSansCode.variable} ${laBelleAurore.variable}`}
+      className={`${geist.variable} ${geistMono.variable} ${laBelleAurore.variable}`}
     >
       <head>
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />

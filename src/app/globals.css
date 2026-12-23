@@ -3,15 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-heading: var(--font-google-sans-flex);
-  --font-body: var(--font-google-sans-flex);
+  --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-script: var(--font-la-belle-aurore), cursive;
-  --font-mono: var(--font-google-sans-code);
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 :root {
-  --font-rond: 60;
-
   /* Crisp White + Warm Stone editorial light tokens (Scandinavian Minimalist) */
   --bg: #ffffff;
   --surface-subtle: #f6f5f2;
@@ -26,9 +24,9 @@
   --accent: #171715;
   --accent-fg: #ffffff;
 
-  /* Motion tokens (design-taste-frontend curves) */
+  /* Motion tokens */
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* sugar-high light syntax palette (balanced for warm stone) */
   --sh-class: #0070f3;
@@ -112,18 +110,9 @@ body {
   font-family: var(--font-body);
   font-size: 15.5px;
   line-height: 1.7;
-  font-variation-settings: 'ROND' var(--font-rond);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-code,
-pre,
-.font-mono,
-.font-script,
-.editorial-prose blockquote {
-  font-variation-settings: normal;
 }
 
 .site-shell {
@@ -355,16 +344,18 @@ pre,
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: none;
   }
 }
 
 .hero-enter {
-  animation: hero-rise 620ms var(--ease-enter) var(--enter-delay, 0ms) both;
+  animation: hero-rise 950ms var(--ease-enter) var(--enter-delay, 0ms) both;
 }
 
 .gallery-reveal[data-reveal='pending'] {
@@ -486,6 +477,7 @@ pre,
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
   }
 
   .tactile-btn,
