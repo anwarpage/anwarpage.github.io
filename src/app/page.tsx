@@ -98,7 +98,7 @@ export default function HomePage() {
 
         <div
           className="hero-enter mt-6 space-y-3.5 text-[15px] leading-[1.68] text-[var(--text-copy)] sm:space-y-4 sm:text-[15.5px] sm:leading-[1.72]"
-          style={{ ['--enter-delay' as string]: '120ms' }}
+          style={{ ['--enter-delay' as string]: '60ms' }}
         >
           {homePage.introParagraphs.map((paragraph, index) => {
             const isLast = index === homePage.introParagraphs.length - 1;
@@ -125,7 +125,7 @@ export default function HomePage() {
         {/* 2-column editorial directory on desktop; compact action bar + inset grouped surface on mobile */}
         <div
           className="hero-enter mt-7 grid grid-cols-1 gap-6 sm:mt-8 sm:grid-cols-2 sm:gap-4"
-          style={{ ['--enter-delay' as string]: '240ms' }}
+          style={{ ['--enter-delay' as string]: '120ms' }}
         >
           <nav aria-labelledby="explore-label" className="order-last sm:order-none">
             <p
@@ -188,7 +188,7 @@ export default function HomePage() {
       <section
         aria-labelledby="project-heading"
         className="hero-enter mt-14 sm:mt-20"
-        style={{ ['--enter-delay' as string]: '360ms' }}
+        style={{ ['--enter-delay' as string]: '180ms' }}
       >
         <WorkShowcase
           projects={featuredProjects}
@@ -201,7 +201,7 @@ export default function HomePage() {
       <section
         aria-labelledby="writing-heading"
         className="hero-enter mt-14 sm:mt-20"
-        style={{ ['--enter-delay' as string]: '460ms' }}
+        style={{ ['--enter-delay' as string]: '230ms' }}
       >
         <h2 id="writing-heading" className="section-heading mb-5">
           Writing

@@ -26,7 +26,7 @@
 
   /* Motion tokens */
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* sugar-high light syntax palette (balanced for warm stone) */
   --sh-class: #0070f3;
@@ -344,18 +344,16 @@ body {
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
-    filter: blur(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: none;
   }
 }
 
 .hero-enter {
-  animation: hero-rise 950ms var(--ease-enter) var(--enter-delay, 0ms) both;
+  animation: hero-rise 520ms var(--ease-enter) var(--enter-delay, 0ms) both;
 }
 
 .gallery-reveal[data-reveal='pending'] {
@@ -477,7 +475,6 @@ body {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
   }
 
   .tactile-btn,
